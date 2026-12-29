@@ -82,8 +82,11 @@ export const BUILDINGS: Building[] = [
   },
 ]
 
-/** Torre del Bloque A: cilindro de ladrillo con una rampa que lo rodea y la corona abierta. */
-export const TOWER = { center: pt(-15.1, -30), radius: 3.5, rampRadius: 4.8, height: 15.2, crown: 4.4, turns: 2.75 }
+/**
+ * Torre del Bloque A: cilindro de ladrillo con una rampa que lo rodea y la corona abierta. Centro según el plano;
+ * alturas medidas sobre una foto. `arrival` es la fracción de vuelta en la que la rampa llega al Bloque A.
+ */
+export const TOWER = { center: pt(-15.9, -30.5), radius: 3.5, rampRadius: 5, height: 13.9, ring: 2, opening: 2.4, rise: 3.1, floors: 4, arrival: 0.8 }
 
 /** Casetas de portería y cubiertas pequeñas. Posición tomada a ojo de la vista aérea. */
 export const BOOTHS = [

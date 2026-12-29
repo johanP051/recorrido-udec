@@ -27,10 +27,21 @@ test('se recorre solo con teclado y responde dónde estoy', async ({ page }) => 
 
 test('ir a un lugar lleva allí, de frente y con su descripción', async ({ page }) => {
   await page.getByLabel('Ir a').selectOption({ label: 'Biblioteca' })
-  await expect(page.locator('#aviso')).toContainText('anexo bajo de techo curvo')
+  await expect(page.locator('#aviso')).toContainText('fachada norte del Bloque B')
   await expect(page.locator('#escena')).toBeFocused()
   await page.getByRole('button', { name: '¿Dónde estoy?' }).click()
   await expect(page.locator('#aviso')).toContainText(/Biblioteca, a \d+ metros, al frente/)
+})
+
+test('ningún aviso tapa la descripción del lugar elegido', async ({ page }) => {
+  const names = (await page.locator('#ir option:not([value=""])').allTextContents())
+  expect(names).toHaveLength(15)
+  for (const name of names) {
+    await page.getByLabel('Ir a').selectOption({ label: name })
+    await page.waitForTimeout(250)
+    const text = (await page.locator('#aviso').textContent())!
+    expect(text.startsWith(`${name}. `) && text.length > name.length + 15, `${name} → ${text}`).toBe(true)
+  }
 })
 
 test('en celular el panel cabe y se puede avanzar con el dedo', async ({ browser }) => {

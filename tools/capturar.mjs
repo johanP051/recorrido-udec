@@ -18,7 +18,13 @@ const VIEWS = {
   gradas: { at: [-60, -30], to: [-75, -34], pitch: 0.04 },
   zigzag: { at: [-33, -30], to: [-42, -12], pitch: 0.16 },
   cafeteria: { at: [-39.2, -2.5], to: [-37.6, -11], pitch: 0.05 },
-  biblioteca: { at: [34, 24], to: [16, 10], pitch: 0.08 },
+  biblioteca: { at: [7.5, -14.2], to: [6.7, -4], pitch: 0.06 },
+  anexo: { at: [34, 24], to: [16, 10], pitch: 0.08 },
+  pasillo: { at: [30, -4.2], to: [-5, -17.8], pitch: 0.02 },
+  placita: { at: [-4.5, -16], to: [-16, -30], pitch: 0.24 },
+  // Mismo punto, altura y lente de una foto tomada desde la rampa en zigzag. Conviene pedirla de 960 x 1280.
+  foto: { eye: [-42.4, 4.5, -17.5], heading: 1.21, pitch: 0.09, fov: 57.4, near: 7 },
+  jardin: { eye: [30, 11, -20], heading: -1.52, pitch: -0.32, fov: 50 },
   union: { at: [-17, 14.5], to: [-8, 5], pitch: 0.24 },
   sur: { mode: 'maqueta', orbit: { angle: 0.35, tilt: 0.5, range: 90 } },
   corredor: { at: [-36.5, -17], to: [-10, -13.5] },
@@ -38,11 +44,23 @@ page.on('console', (m) => ['error', 'warning'].includes(m.type()) && console.log
 await page.goto('http://localhost:5174/?fijo')
 await page.waitForSelector('#modo:enabled', { timeout: 40_000 })
 for (const name of names) {
-  await page.evaluate(({ mode = 'caminar', at, to, pitch = 0, orbit }) => {
+  await page.evaluate(({ mode = 'caminar', at, to, pitch = 0, orbit, eye, heading, fov, near }) => {
     const { walker, view, setMode } = window.__CAMPUS__
     setMode(mode)
     if (at) walker.goTo({ x: at[0], z: at[1] }, { x: to[0], z: to[1] })
     view.pitch = pitch
+    delete view.update
+    view.camera.fov = fov ?? 58
+    // `near` quita de en medio la propia rampa desde donde se tomó la foto.
+    view.camera.near = near ?? 0.15
+    view.camera.updateProjectionMatrix()
+    if (eye) {
+      const [x, y, z] = eye
+      view.update = () => {
+        view.camera.position.set(x, y, z)
+        view.camera.lookAt(x + Math.sin(heading) * Math.cos(pitch), y + Math.sin(pitch), z - Math.cos(heading) * Math.cos(pitch))
+      }
+    }
     if (orbit) Object.assign(view.orbit, orbit)
   }, VIEWS[name])
   await page.waitForTimeout(1700)

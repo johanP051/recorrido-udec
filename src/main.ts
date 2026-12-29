@@ -58,8 +58,9 @@ async function start(): Promise<void> {
     picker.value = ''
     if (!place) return
     walker.goTo(place.arrival, nearestPoint(place, place.arrival))
-    placeId = place.id
-    facing = cardinal(walker.heading) // que el aviso de rumbo no tape la descripción
+    // Que ni el lugar vecino ni el rumbo tapen la descripción de lo que se eligió.
+    placeId = currentPlace(walker.position)?.id ?? ''
+    facing = cardinal(walker.heading)
     setMode('caminar')
     $('escena').focus()
     announcer.say(`${place.name}. ${place.detail}`, 9)

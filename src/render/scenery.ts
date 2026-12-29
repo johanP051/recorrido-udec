@@ -10,6 +10,7 @@ import { LOT, NEIGHBOURS } from '../campus/terrain.ts'
 import type { Materials } from './buildings.ts'
 import { createCourts } from './courts.ts'
 import { boxes, fuse } from './pieces.ts'
+import { createStakes } from './stakes.ts'
 import { createWorksite } from './worksite.ts'
 import { createZigzag } from './zigzag.ts'
 
@@ -95,7 +96,8 @@ function hills(): Mesh {
   return new Mesh(geometry, material)
 }
 
-const BENCHES: [number, number, number][] = [[20, -2.2, 0.24], [12, -5.2, 0.24], [21, -10.6, 0.24], [9, -14.2, 0.24], [0, -17.5, 0.7]]
+/** Sobre el borde del pasillo y de la placita. El giro dice hacia dónde miran. */
+const BENCHES: [number, number, number][] = [[-8.9, -20.6, -1.45], [-4.2, -22.5, 1.55], [1, -17.1, 0.37], [12.8, -12.5, 0.37], [6.4, -12.2, 3.51], [16, -8.5, 3.51]]
 
 function benches(materials: Materials): Group {
   const wood = new MeshStandardNodeMaterial({ color: 0x6f3f25, roughness: 0.7 })
@@ -115,7 +117,7 @@ function benches(materials: Materials): Group {
 export function createScenery(materials: Materials): Group {
   const group = new Group()
   const own = [...fence(materials), booths(materials), statue(materials), benches(materials),
-    createCourts(materials), createZigzag(materials), createWorksite(materials)]
+    createCourts(materials), createZigzag(materials), createWorksite(materials), createStakes()]
   const drain = new Mesh(new CircleGeometry(0.7, 32).rotateX(-Math.PI / 2), materials.concrete)
   drain.position.set(47, 0.015, 2.6)
   const loose = new Group()

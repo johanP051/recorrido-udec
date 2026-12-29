@@ -1,11 +1,12 @@
 import { describe as group, expect, it } from 'vitest'
-import { atGround, BUILDINGS, volumeOutline } from '../src/campus/buildings.ts'
-import { area, contains, distance, pt, toWorld, type Point } from '../src/campus/geo.ts'
+import { atGround, BUILDINGS, TOWER, volumeOutline } from '../src/campus/buildings.ts'
+import { area, contains, distance, distanceToLine, pt, toWorld, type Point } from '../src/campus/geo.ts'
+import { rampPoint, RAMP_LENGTH } from '../src/campus/helix.ts'
 import { obstacles } from '../src/campus/obstacles.ts'
-import { bearing, cardinal, describe, side } from '../src/campus/orientation.ts'
+import { bearing, cardinal, currentPlace, describe, side } from '../src/campus/orientation.ts'
 import { nearestPoint, PLACES } from '../src/campus/places.ts'
 import { CAFETERIA, corners, COURTS, COURTS_OUTLINE, LAB, ZIGZAG } from '../src/campus/structures.ts'
-import { INNER, LOT, outline } from '../src/campus/terrain.ts'
+import { INNER, LOT, outline, surfaceAt } from '../src/campus/terrain.ts'
 import { resolve, Walker } from '../src/campus/walker.ts'
 
 const builtArea = (floors: boolean) => BUILDINGS.map((b) => b.volumes
@@ -62,7 +63,7 @@ group('caminar', () => {
       for (const o of obstacles()) expect(contains(o, w.position), `rumbo ${i}`).toBe(false)
     }
   })
-  it('avisa cuando choca de frente', () => expect(walk(pt(10, -20), 0, 6).blocked).toBe(true))
+  it('avisa cuando choca de frente', () => expect(walk(pt(9, -28), 0, 6).blocked).toBe(true))
   it('se puede llegar a cada lugar y a cada sendero', () => {
     for (const place of PLACES) expect(distance(resolve(place.arrival), place.arrival), place.name).toBeLessThan(0.6)
     for (const patch of INNER) {
@@ -85,6 +86,27 @@ group('caminar', () => {
     const w = walk(toWorld(COURTS.frame, 36, 15.5), bearing(toWorld(COURTS.frame, 36, 15.5), toWorld(COURTS.frame, 0, 15.5)), 12)
     const seats = PLACES.find((p) => p.id === 'gradas')!
     expect(distance(nearestPoint(seats, w.position), w.position)).toBeLessThan(0.6)
+  })
+  it('el pasillo va recto de la portería a la placita de la torre y ahí termina', () => {
+    const [from, to] = [pt(33, -3.6), pt(-5, -17.8)]
+    const w = walk(from, bearing(from, to), 9)
+    expect(w.position.x).toBeLessThan(-4)
+    expect(surfaceAt(pt(-5, -20))).toBe('concreto')
+    expect(surfaceAt(pt(-20, -22))).toBe('pasto')
+  })
+  it('la rampa de la torre toca un piso del Bloque A en cada vuelta', () => {
+    const { frame } = BUILDINGS[1]
+    for (const floor of [1, 2, 3]) {
+      const [x, y, z] = rampPoint(RAMP_LENGTH - (3 - floor) * Math.PI * 2 * TOWER.rampRadius, TOWER.rampRadius)
+      expect(y).toBeCloseTo(floor * BUILDINGS[1].floorHeight, 2)
+      const wall = [toWorld(frame, 0, 0), toWorld(frame, 0, -13)]
+      expect(distanceToLine(wall, pt(TOWER.center.x + x, TOWER.center.z + z))).toBeLessThan(0.4)
+    }
+  })
+  it('la puerta de la biblioteca queda libre entre dos columnas', () => {
+    const door = PLACES.find((p) => p.id === 'biblioteca')!
+    const w = walk(door.arrival, bearing(door.arrival, nearestPoint(door, door.arrival)), 2)
+    expect(distance(nearestPoint(door, w.position), w.position)).toBeLessThan(0.6)
   })
   it('desde la portería se camina hasta la biblioteca sin tropiezos', () => {
     const w = new Walker()
@@ -110,6 +132,9 @@ group('orientación hablada', () => {
     const text = describe(pt(10, -12), -Math.PI / 2)
     expect(text).toMatch(/Bloque B, a \d+ metros, a la izquierda/)
     expect(text).toMatch(/Bloque A, a \d+ metros, a la derecha/)
+  })
+  it('frente a una puerta se anuncia la puerta y no lo que la rodea', () => {
+    for (const place of PLACES.filter((p) => p.inside)) expect(currentPlace(place.arrival)?.id, place.name).toBe(place.id)
   })
   it('dentro de un lugar la distancia es cero', () => {
     const plaza = PLACES[0]

@@ -172,7 +172,9 @@ function arcade(volume: Volume, height: number, materials: Materials): Group {
 /** Una cruz naranja por piso con cuatro ventanitas en las esquinas. */
 function crosses(face: Face, floors: number, floorHeight: number, materials: Materials): Group {
   const group = new Group()
-  group.position.set((face.from[0] + face.to[0]) / 2 + face.out[0] * 0.02, 0, (face.from[1] + face.to[1]) / 2 + face.out[1] * 0.02)
+  // En el costado de la torre van corridas hacia el norte: lo demás lo tapa la rampa.
+  const shift = face.side === 'oeste' ? 0.36 : 0
+  group.position.set((face.from[0] + face.to[0]) / 2 + face.out[0] * 0.02, 0, (face.from[1] + face.to[1]) / 2 - (face.to[1] - face.from[1]) * shift + face.out[1] * 0.02)
   group.rotation.y = Math.atan2(face.out[0], face.out[1])
   for (let floor = 0; floor < floors; floor++) {
     const y = floor * floorHeight + 1.75

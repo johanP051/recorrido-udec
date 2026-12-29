@@ -4,7 +4,8 @@ import {
 } from 'three/webgpu'
 import { normalViewGeometry, texture, vec3 } from 'three/tsl'
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js'
-import { buildingOutlines } from '../campus/buildings.ts'
+import { buildingOutlines, TOWER } from '../campus/buildings.ts'
+import { CONIFER, GARDEN, GARDEN_TREES, PALMS as GARDEN_PALMS, PLANTER, WEDGE } from '../campus/gardens.ts'
 import { closestOnEdge, contains, distance, fromPairs, pt, type Point } from '../campus/geo.ts'
 import { obstacles } from '../campus/obstacles.ts'
 import { createRng } from '../campus/rng.ts'
@@ -71,9 +72,34 @@ function plant(group: Group, geometry: BufferGeometry, material: Material, spots
 const free = (p: Point, gap: number): boolean => contains(LOT, p) && surfaceAt(p) === 'pasto'
   && obstacles().every((o) => !contains(o, p) && distance(closestOnEdge(o, p), p) > gap)
 
-const PALMS = fromPairs([[24, -9.5], [15.5, -12], [6, -13], [-1.5, -15], [38, 6], [40.5, -4.6], [-12, -21.5], [28, 8.5], [55.5, 12.4]])
-const TREES = fromPairs([[21, -13], [12, -15.5], [2.5, -16.5], [-30, -21], [-26, -32], [33, 13], [36, 16.5], [30, 40],
+const PALMS = fromPairs([[38, 6], [40.5, -4.6], [28, 8.5], [55.5, 12.4]])
+const TREES = fromPairs([[33, 13], [36, 16.5], [30, 40],
   [18, 32], [9, 30.5], [1, 25.5], [-6, 22], [-13, 17], [-20, 16], [12, 34], [24, 37], [-46, 0], [-52, -61], [62, -58], [63, -10]])
+
+/** Puntos por dentro del borde de un jardín. */
+const alongEdge = (polygon: Point[], step: number, inset: number): Point[] => polygon.flatMap((a, i) => {
+  const b = polygon[(i + 1) % polygon.length]
+  const length = distance(a, b)
+  const [ux, uz] = [(b.x - a.x) / length, (b.z - a.z) / length]
+  return Array.from({ length: Math.floor(length / step) }, (_, k) => pt(a.x + ux * (k + 0.5) * step, a.z + uz * (k + 0.5) * step))
+    .map((p) => [pt(p.x + uz * inset, p.z - ux * inset), pt(p.x - uz * inset, p.z + ux * inset)].find((q) => contains(polygon, q)) ?? p)
+})
+
+/** Conífera: ramilletes en cono, más cerrados hacia la punta. */
+function cone(cards: number, height: number, radius: number): BufferGeometry {
+  return mergeGeometries(Array.from({ length: cards }, () => {
+    const t = 1 - Math.sqrt(rng())
+    const a = rng() * Math.PI * 2
+    const r = radius * (1 - t) ** 0.8 * between(0.2, 1)
+    const s = between(0.6, 1) * (1.1 - t * 0.55)
+    const card = new PlaneGeometry(s, s).applyQuaternion(new Object3D().quaternion.setFromEuler(new Euler(between(0, 6), between(0, 6), between(0, 6))))
+    card.translate(Math.cos(a) * r, 0.7 + t * (height - 0.9), Math.sin(a) * r)
+    const normal = card.attributes.normal as BufferAttribute
+    const n = new Vector3(Math.cos(a), 0.45, Math.sin(a)).normalize()
+    for (let i = 0; i < normal.count; i++) normal.setXYZ(i, n.x, n.y, n.z)
+    return card
+  }))
+}
 
 /** Puntos a lo largo del lindero, con salto en las entradas. */
 function alongLot(from: number, to: number, step: number, inset: number): Point[] {
@@ -105,11 +131,11 @@ export function createPlants(): Group {
   const bark = new MeshStandardNodeMaterial({ color: 0x4a3b2e, roughness: 1 })
   const palmBark = new MeshStandardNodeMaterial({ color: 0x6a6052, roughness: 1 })
 
-  const trees: Spot[] = TREES.filter((p) => free(p, 1)).map((p) => ({ ...p, scale: between(0.8, 1.25) }))
+  const trees: Spot[] = [...TREES.filter((p) => free(p, 1)), ...GARDEN_TREES].map((p) => ({ ...p, scale: between(0.8, 1.25) }))
   plant(group, new CylinderGeometry(0.1, 0.17, 2.8, 7).translate(0, 1.4, 0), bark, trees)
   plant(group, crown(150, new Vector3(2, 1.7, 2), 1.15).translate(0, 3.7, 0), foliage, trees, [0x55702f, 0x7f9440])
 
-  const palms: Spot[] = PALMS.filter((p) => free(p, 0.8)).map((p) => ({ ...p, scale: between(0.85, 1.2) }))
+  const palms: Spot[] = [...PALMS.filter((p) => free(p, 0.8)), ...GARDEN_PALMS].map((p) => ({ ...p, scale: between(0.85, 1.2) }))
   plant(group, new CylinderGeometry(0.13, 0.2, 5.2, 9).translate(0, 2.6, 0), palmBark, palms)
   plant(group, palmCrown().translate(0, 5.15, 0), palmLeaf, palms)
 
@@ -119,6 +145,23 @@ export function createPlants(): Group {
   const hedge: Spot[] = [...alongLot(13, 15, 0.75, 0.7), ...alongLot(11, 13, 0.75, 0.7), ...alongLot(7, 11, 0.75, 0.6)]
     .map((p) => ({ ...p, scale: between(0.8, 1.1) }))
   plant(group, crown(42, new Vector3(0.65, 0.95, 0.65), 0.6).translate(0, 0.85, 0), foliage, hedge, [0x3f5a26, 0x64803a])
+
+  // Setos de los jardines: verdes, con matas rojizas entreveradas como en la foto.
+  const low = [...alongEdge(GARDEN, 0.72, 0.5), ...alongEdge(WEDGE, 0.72, 0.5)]
+  const bush = crown(42, new Vector3(0.6, 0.6, 0.6), 0.5).translate(0, 0.5, 0)
+  const sized = (p: Point): Spot => ({ ...p, scale: between(0.8, 1.2) })
+  plant(group, bush, foliage, low.filter((_, i) => i % 5 > 1).map(sized), [0x3f5a26, 0x6d8a3c])
+  plant(group, bush, foliage, low.filter((_, i) => i % 5 <= 1).map(sized), [0x8a5030, 0xa87840])
+
+  plant(group, cone(760, 8.6, 1.6), foliage, [{ ...CONIFER, scale: 1 }], [0x26361c, 0x26361c])
+  plant(group, new CylinderGeometry(0.1, 0.2, 5, 7).translate(0, 2.5, 0), bark, [{ ...CONIFER, scale: 1 }])
+  const bed = Array.from({ length: 16 }, (_, i) => pt(CONIFER.x + Math.cos(i * 0.39) * between(0.6, 1.4), CONIFER.z + Math.sin(i * 0.39) * between(0.6, 1.4)))
+  const planter = Array.from({ length: 120 }, () => {
+    const a = PLANTER.from + (PLANTER.to - PLANTER.from) * rng()
+    const r = between(TOWER.radius + 0.4, PLANTER.radius - 0.25)
+    return pt(TOWER.center.x + Math.cos(a) * r, TOWER.center.z + Math.sin(a) * r)
+  })
+  plant(group, bush, foliage, [...bed, ...planter].map((p) => ({ ...p, scale: between(0.4, 0.6) })), [0x2f4a22, 0x4d6a30])
 
   const shrubs: Spot[] = Array.from({ length: 900 }, () => pt(between(-45, 60), between(-60, 35)))
     .filter((p) => free(p, 0.7) && buildingOutlines().some((o) => distance(closestOnEdge(o, p), p) < 2.4)).slice(0, 90)

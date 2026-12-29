@@ -42,6 +42,8 @@ export const ZIGZAG = {
 
 /** Puerta de la cafetería: planta baja del Bloque B, bajo la rampa. La marcó el usuario sobre la maqueta. */
 export const CAFETERIA: Box = { frame: B, u: [-29.7, -28.7], v: [-0.7, 2.5] }
+/** Puerta de la biblioteca: fachada norte del Bloque B, bajo el corredor. También la marcó el usuario. */
+export const LIBRARY_DOOR: Box = { frame: B, u: [13.7, 15.3], v: [2.6, 3.6] }
 /** Andén entre la rampa y la fachada: por aquí se llega a la cafetería. */
 export const PASSAGE: Box = { frame: B, u: [-31.7, -29.7], v: [-10, 11.3] }
 

@@ -27,10 +27,11 @@ export function nearby(p: Point, heading: number, within = 40): Nearby[] {
   }).filter((n) => n.metres <= within).sort((a, b) => a.metres - b.metres)
 }
 
-/** El lugar en el que se está o al que se puede tocar con pocos pasos. */
+/** El lugar en el que se está o al que se puede tocar con pocos pasos. Una puerta cercana le gana al edificio y a la rampa que la rodean. */
 export function currentPlace(p: Point): Place | null {
   const near = nearby(p, 0, 6)
-  return near[0]?.place ?? null
+  const door = near.find((n) => n.place.inside && n.metres < 4.5)
+  return (door ?? near[0])?.place ?? null
 }
 
 const metresText = (m: number): string => (m < 1.5 ? 'a un metro' : `a ${Math.round(m)} metros`)

@@ -1,6 +1,6 @@
 import { BUILDINGS, volumeOutline } from './buildings.ts'
 import { circle, closestOnEdge, contains, distance, pt, toWorld, type Point } from './geo.ts'
-import { BLEACHERS, CAFETERIA, corners, COURTS, COURTS_OUTLINE, LAB, ZIGZAG } from './structures.ts'
+import { BLEACHERS, CAFETERIA, corners, COURTS, COURTS_OUTLINE, LAB, LIBRARY_DOOR, ZIGZAG } from './structures.ts'
 import { PLAZA, outline } from './terrain.ts'
 
 export interface Place {
@@ -11,6 +11,8 @@ export interface Place {
   outlines: Point[][]
   /** Dónde aparece quien elige "ir a". Se orienta solo hacia el lugar. */
   arrival: Point
+  /** Edificio que lo contiene, si es una puerta o un salón. */
+  inside?: string
 }
 
 const byId = (id: string) => BUILDINGS.find((b) => b.id === id)!
@@ -21,14 +23,14 @@ export const PLACES: Place[] = [
   { id: 'porteria-peatonal', name: 'Portería peatonal', detail: 'Plazoleta redonda por donde se entra a pie desde la Avenida Calle 15.',
     outlines: [circle(PLAZA.center, PLAZA.radius)], arrival: pt(46, 2) },
   { id: 'bloque-b', name: 'Bloque B', detail: 'Reúne laboratorios, biblioteca, auditorios, archivo y cafetería. Tiene cuatro niveles y un corredor de columnas en la planta baja.',
-    outlines: outlinesOf('bloque-b'), arrival: pt(8, -8.4) },
+    outlines: outlinesOf('bloque-b'), arrival: pt(17, -6.3) },
   { id: 'bloque-a', name: 'Bloque A', detail: 'Aulas, en cuatro niveles. En su esquina occidental está la torre redonda con la rampa.',
-    outlines: outlinesOf('bloque-a'), arrival: pt(9, -20) },
-  { id: 'biblioteca', name: 'Biblioteca', detail: 'En el anexo bajo de techo curvo, al costado sur del Bloque B. La puerta exacta está por confirmar.',
-    outlines: [volumeOutline(byId('bloque-b'), byId('bloque-b').volumes[3])], arrival: toWorld(byId('bloque-b').frame, 34, 18) },
-  { id: 'auditorios', name: 'Auditorios', detail: 'Dentro del Bloque B, por el costado norte. La puerta exacta está por confirmar.',
+    outlines: outlinesOf('bloque-a'), arrival: pt(9, -28.2) },
+  { id: 'biblioteca', inside: 'bloque-b', name: 'Biblioteca', detail: 'Se entra por la fachada norte del Bloque B, bajo el corredor de columnas. Llega hasta el anexo de techo curvo del costado sur.',
+    outlines: [corners(LIBRARY_DOOR)], arrival: toWorld(LIBRARY_DOOR.frame, 14.5, -1.4) },
+  { id: 'auditorios', inside: 'bloque-b', name: 'Auditorios', detail: 'Dentro del Bloque B, por el costado norte. La puerta exacta está por confirmar.',
     outlines: spotOnB(4, 0), arrival: toWorld(byId('bloque-b').frame, 4, -4) },
-  { id: 'cafeteria', name: 'Cafetería', detail: 'En la planta baja del Bloque B. Se entra por el extremo occidental, por el andén que pasa bajo la rampa en zigzag.',
+  { id: 'cafeteria', inside: 'bloque-b', name: 'Cafetería', detail: 'En la planta baja del Bloque B. Se entra por el extremo occidental, por el andén que pasa bajo la rampa en zigzag.',
     outlines: [corners(CAFETERIA)], arrival: toWorld(CAFETERIA.frame, -30.7, 5.5) },
   { id: 'zigzag', name: 'Rampa en zigzag', detail: 'En el extremo occidental del Bloque B. Sube a los tres pisos altos, sin escalones. Aquí todavía no se puede subir.',
     outlines: [corners(ZIGZAG.box)], arrival: toWorld(ZIGZAG.box.frame, -30.6, -11.8) },
