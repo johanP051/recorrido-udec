@@ -1,4 +1,4 @@
-import { circle, pt, toWorld, type Frame, type Point } from './geo.ts'
+import { pt, toWorld, type Frame, type Point } from './geo.ts'
 
 export type Roof = 'curvo' | 'plano'
 export type Wall = 'ladrillo' | 'bloque'
@@ -10,12 +10,19 @@ export interface Volume {
   floors: number
   roof: Roof
   roofColor: number
-  /** El último piso va pintado de mostaza, como en las fotos del Bloque A. */
-  accentTop?: boolean
+  /** Lados cuyo último piso va pintado de mostaza. */
+  accentTop?: Side[]
+  /** Corredor de columnas en la planta baja del costado norte, con esta profundidad. */
+  arcade?: number
+  /** Lados sin ventanas. */
+  blind?: Side[]
+  /** Lados con ventanitas agrupadas en cruz sobre un paño naranja. */
+  crosses?: Side[]
   /** Lados en bloque gris a la vista. */
   greySides?: Side[]
 }
 export type Side = 'norte' | 'sur' | 'este' | 'oeste'
+const ALL: Side[] = ['norte', 'sur', 'este', 'oeste']
 
 export interface Building {
   id: string
@@ -39,25 +46,27 @@ export const BUILDINGS: Building[] = [
   {
     id: 'bloque-b', osmId: 1356055261, frame: { origin: pt(-7.3, -7.6), angle: 8.05 * deg }, floorHeight: 3.1, wall: 'ladrillo',
     volumes: [
-      { u: [-29.7, 0], v: [-4.8, 8.4], floors: 3, roof: 'curvo', roofColor: GREEN },
-      { u: [0, 31.4], v: [0, 14.4], floors: 3, roof: 'curvo', roofColor: GREEN },
-      { u: [-4.7, 0], v: [8.4, 14.4], floors: 3, roof: 'plano', roofColor: GREY },
+      { u: [-29.7, 0], v: [-4.8, 8.4], floors: 4, roof: 'curvo', roofColor: GREEN, accentTop: ['norte', 'sur'], arcade: 2.6, blind: ['oeste'] },
+      { u: [0, 31.4], v: [0, 14.4], floors: 4, roof: 'curvo', roofColor: GREEN, accentTop: ['norte', 'sur'], arcade: 2.6 },
+      { u: [-4.7, 0], v: [8.4, 14.4], floors: 4, roof: 'plano', roofColor: GREY },
       { u: [6, 31.4], v: [14.4, 22.8], floors: 2, roof: 'plano', roofColor: PALE },
     ],
   },
   {
     id: 'bloque-a', osmId: 1356055258, frame: { origin: pt(-11, -28.5), angle: -5.02 * deg }, floorHeight: 3.1, wall: 'ladrillo',
     volumes: [
-      { u: [0, 6.75], v: [-13, 0], floors: 4, roof: 'plano', roofColor: GREY, accentTop: true, greySides: ['oeste'] },
-      { u: [6.75, 29.5], v: [-15.1, 0], floors: 4, roof: 'plano', roofColor: GREY, accentTop: true },
+      // El remate junto a la torre es de bloque gris por las tres caras; más allá, solo por el norte.
+      { u: [0, 2.4], v: [-13, 0], floors: 4, roof: 'plano', roofColor: GREY, greySides: ['oeste', 'norte', 'sur'], blind: ['norte', 'sur'], crosses: ['oeste'] },
+      { u: [2.4, 6.75], v: [-13, 0], floors: 4, roof: 'plano', roofColor: GREY, greySides: ['norte'], crosses: ['norte'] },
+      { u: [6.75, 29.5], v: [-15.1, 0], floors: 4, roof: 'plano', roofColor: GREY },
     ],
   },
   {
     id: 'administrativo', osmId: 1356055259, frame: { origin: pt(36, -56), angle: -5.3 * deg }, floorHeight: 3.1, wall: 'ladrillo',
     volumes: [
-      { u: [0, 8.6], v: [-8.6, 0], floors: 3, roof: 'plano', roofColor: GREEN, accentTop: true },
-      { u: [8.6, 19.5], v: [-8.6, 2.05], floors: 3, roof: 'plano', roofColor: GREEN, accentTop: true },
-      { u: [19.5, 22.1], v: [-8.6, -1.45], floors: 3, roof: 'plano', roofColor: GREEN, accentTop: true },
+      { u: [0, 8.6], v: [-8.6, 0], floors: 3, roof: 'plano', roofColor: GREEN, accentTop: ALL },
+      { u: [8.6, 19.5], v: [-8.6, 2.05], floors: 3, roof: 'plano', roofColor: GREEN, accentTop: ALL },
+      { u: [19.5, 22.1], v: [-8.6, -1.45], floors: 3, roof: 'plano', roofColor: GREEN, accentTop: ALL },
     ],
   },
   {
@@ -67,7 +76,7 @@ export const BUILDINGS: Building[] = [
 ]
 
 /** Torre del Bloque A: cilindro de ladrillo con una rampa que lo rodea y la corona abierta. */
-export const TOWER = { center: pt(-15.1, -30), radius: 3.5, rampRadius: 4.8, height: 15.2, crown: 4.4, turns: 3 }
+export const TOWER = { center: pt(-15.1, -30), radius: 3.5, rampRadius: 4.8, height: 15.2, crown: 4.4, turns: 2.75 }
 
 /** Casetas de portería y cubiertas pequeñas. Posición tomada a ojo de la vista aérea. */
 export const BOOTHS = [
@@ -85,11 +94,19 @@ export function volumeOutline(building: Building, { u, v }: Volume): Point[] {
 
 export const heightOf = (building: Building, volume: Volume): number => building.floorHeight * volume.floors
 
-/** Todo lo que detiene a quien camina. */
-export function obstacles(): Point[][] {
-  const walls = BUILDINGS.flatMap((b) => b.volumes.map((v) => volumeOutline(b, v)))
-  const booths = BOOTHS.map(({ center: { x, z }, size: [w, d] }) => [
-    pt(x - w / 2, z - d / 2), pt(x + w / 2, z - d / 2), pt(x + w / 2, z + d / 2), pt(x - w / 2, z + d / 2),
-  ])
-  return [...walls, ...booths, circle(TOWER.center, TOWER.rampRadius), circle(STATUE.center, STATUE.radius, 8)]
+/** Lo que ocupa a ras de piso: con corredor, el muro queda más adentro. */
+export const atGround = (volume: Volume): Volume => ({ ...volume, v: [volume.v[0] + (volume.arcade ?? 0), volume.v[1]] })
+
+const PILLAR = 0.3
+/** Centros de las columnas del corredor, cada 4,3 m más o menos. */
+export function pillars({ u, v, arcade }: Volume): [number, number][] {
+  if (!arcade) return []
+  const count = Math.round((u[1] - u[0]) / 4.3)
+  return Array.from({ length: count + 1 }, (_, i) => [u[0] + PILLAR + ((u[1] - u[0] - PILLAR * 2) * i) / count, v[0] + PILLAR])
 }
+
+/** Muros y columnas a ras de piso. */
+export const buildingOutlines = (): Point[][] => BUILDINGS.flatMap((b) => b.volumes.flatMap((v) => [
+  volumeOutline(b, atGround(v)),
+  ...pillars(v).map(([x, z]) => volumeOutline(b, { ...v, u: [x - PILLAR, x + PILLAR], v: [z - PILLAR, z + PILLAR] })),
+]))

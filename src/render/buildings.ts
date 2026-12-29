@@ -4,7 +4,9 @@ import {
 } from 'three/webgpu'
 import { color, mix, mx_noise_float, normalMap, positionWorld, texture, uv, vec2, vec3 } from 'three/tsl'
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js'
-import { BUILDINGS, heightOf, type Building, type Side, type Volume } from '../campus/buildings.ts'
+import { atGround, BUILDINGS, heightOf, pillars, type Building, type Side, type Volume } from '../campus/buildings.ts'
+import { CAFETERIA, ZIGZAG } from '../campus/structures.ts'
+import { block } from './pieces.ts'
 import { brick, greyBlock, metalRoof, type WallMaps } from './textures.ts'
 
 const TILE = 2
@@ -12,7 +14,7 @@ const MUSTARD = 0xb98524
 const RISE = 1.35
 const EAVE = 0.45
 
-export interface Materials { brick: Material; block: Material; plaster: Material; concrete: Material; dark: Material; roof: (tint: number) => Material }
+export interface Materials { brick: Material; block: Material; plaster: Material; orange: Material; ceiling: Material; concrete: Material; dark: Material; roof: (tint: number) => Material }
 
 export function createMaterials(): Materials {
   const ribs = metalRoof()
@@ -22,7 +24,7 @@ export function createMaterials(): Materials {
     if (!roofs.has(tint)) roofs.set(tint, new MeshStandardNodeMaterial({ color: tint, map: ribs, roughness: 0.55, metalness: 0.15 }))
     return roofs.get(tint)!
   }
-  return { brick: wall(brick()), block: wall(greyBlock()), plaster: plain(MUSTARD), concrete: plain(0x7d786e), dark: plain(0x15181a, 0.6), roof }
+  return { brick: wall(brick()), block: wall(greyBlock()), plaster: plain(MUSTARD), orange: plain(0xb9703f), ceiling: plain(0xb5a995), concrete: plain(0x7d786e), dark: plain(0x15181a, 0.6), roof }
 }
 
 /** Mampostería con manchas grandes de humedad y sol, para que la repetición no se note. */
@@ -58,23 +60,29 @@ function panel({ from, to, out }: Face, y0: number, y1: number): BufferGeometry 
 
 /** Verdadero si ese punto de la fachada queda tapado por otro volumen del mismo edificio. */
 const covered = (building: Building, own: Volume, u: number, v: number, y: number): boolean => building.volumes.some((o) =>
-  o !== own && u > o.u[0] - 0.05 && u < o.u[1] + 0.05 && v > o.v[0] - 0.05 && v < o.v[1] + 0.05 && y < heightOf(building, o) + 0.3)
+  o.u !== own.u && u > o.u[0] - 0.05 && u < o.u[1] + 0.05 && v > o.v[0] - 0.05 && v < o.v[1] + 0.05 && y < heightOf(building, o) + 0.3)
+
+/** Donde otra pieza pone puerta o ventanilla no va ventana. */
+const taken = (building: Building, u: number, v: number, floor: number): boolean => building.frame === CAFETERIA.frame && (
+  (floor === 0 && Math.abs(v - CAFETERIA.v[0]) < 0.5 && u > CAFETERIA.u[0] && u < CAFETERIA.u[1])
+  || (Math.abs(u - ZIGZAG.bridge.u[1]) < 0.5 && v > ZIGZAG.bridge.v[0] - 0.9 && v < ZIGZAG.bridge.v[1] + 0.9))
 
 interface Opening { matrix: Matrix4 }
 
-function openings(building: Building, volume: Volume, face: Face, frame: Matrix4): Opening[] {
+function openings(building: Building, volume: Volume, face: Face, frame: Matrix4, from: number, to: number): Opening[] {
   const length = Math.hypot(face.to[0] - face.from[0], face.to[1] - face.from[1])
   const count = Math.floor((length - 1) / 2.45)
   if (count < 1) return []
   const [dx, dz] = [(face.to[0] - face.from[0]) / length, (face.to[1] - face.from[1]) / length]
   const turn = new Quaternion().setFromAxisAngle(new Vector3(0, 1, 0), Math.atan2(face.out[0], face.out[1]))
   const result: Opening[] = []
-  for (let floor = 0; floor < volume.floors; floor++) {
+  for (let floor = from; floor < to; floor++) {
     for (let i = 0; i < count; i++) {
       // Cada tercer paño queda ciego: en las fotos las ventanas van agrupadas.
       if (count > 5 && i % 5 === 4) continue
       const along = length / 2 + (i - (count - 1) / 2) * 2.45
       const [x, z] = [face.from[0] + dx * along, face.from[1] + dz * along]
+      if (taken(building, x, z, floor)) continue
       const y = floor * building.floorHeight + 1.75
       if (covered(building, volume, x + face.out[0] * 0.4, z + face.out[1] * 0.4, y)) continue
       const tall = floor === 0 && i % 5 === 1
@@ -133,10 +141,44 @@ function roofOf(volume: Volume, height: number, materials: Materials): Object3D 
   const scaled = gable.attributes.uv as BufferAttribute
   for (let i = 0; i < scaled.count; i++) scaled.setXY(i, scaled.getX(i) / TILE, (scaled.getY(i) + height) / TILE)
   for (const end of [-1, 1]) {
-    const mesh = new Mesh(gable, materials.brick)
+    const mesh = new Mesh(gable, volume.accentTop ? materials.plaster : materials.brick)
     mesh.position.x = (end * length) / 2
     mesh.rotation.y = (end * Math.PI) / 2
     group.add(mesh)
+  }
+  return group
+}
+
+/** Cornisa que separa el piso mostaza del ladrillo. */
+const ledge = ({ from, to }: Face, y: number, materials: Materials): Mesh => block(materials.concrete,
+  [Math.min(from[0], to[0]) - 0.05, Math.max(from[0], to[0]) + 0.05], [y - 0.08, y + 0.08], [Math.min(from[1], to[1]) - 0.05, Math.max(from[1], to[1]) + 0.05])
+
+/** Cielo raso claro y columnas de ladrillo del corredor. */
+function arcade(volume: Volume, height: number, materials: Materials): Group {
+  const group = new Group()
+  const { u, v, arcade: depth = 0 } = volume
+  group.add(block(materials.ceiling, u, [height - 0.05, height], [v[0] + 0.02, v[0] + depth]))
+  for (const [x, z] of pillars(volume)) {
+    const pillar = new Mesh(new BoxGeometry(0.6, height, 0.6), materials.brick)
+    const map = pillar.geometry.attributes.uv as BufferAttribute
+    for (let i = 0; i < map.count; i++) map.setXY(i, (map.getX(i) * 0.6) / TILE, (map.getY(i) * height) / TILE)
+    pillar.position.set(x, height / 2, z)
+    group.add(pillar)
+  }
+  return group
+}
+
+/** Una cruz naranja por piso con cuatro ventanitas en las esquinas. */
+function crosses(face: Face, floors: number, floorHeight: number, materials: Materials): Group {
+  const group = new Group()
+  group.position.set((face.from[0] + face.to[0]) / 2 + face.out[0] * 0.02, 0, (face.from[1] + face.to[1]) / 2 + face.out[1] * 0.02)
+  group.rotation.y = Math.atan2(face.out[0], face.out[1])
+  for (let floor = 0; floor < floors; floor++) {
+    const y = floor * floorHeight + 1.75
+    group.add(block(materials.orange, [-0.8, 0.8], [y - 0.55, y + 0.55], [-0.02, 0.02]))
+    for (const x of [-0.58, 0.58]) for (const dy of [-0.36, 0.36]) {
+      group.add(block(materials.dark, [x - 0.22, x + 0.22], [y + dy - 0.19, y + dy + 0.19], [0, 0.04]))
+    }
   }
   return group
 }
@@ -148,17 +190,23 @@ function createBuilding(building: Building, materials: Materials, windows: Matri
   group.updateMatrix()
   for (const volume of building.volumes) {
     const height = heightOf(building, volume)
-    const split = volume.accentTop ? height - building.floorHeight : height
-    for (const face of facesOf(volume)) {
-      const grey = building.wall === 'bloque' || volume.greySides?.includes(face.side)
-      group.add(new Mesh(panel(face, 0, split), grey ? materials.block : materials.brick))
-      if (volume.accentTop) group.add(new Mesh(panel(face, split, height), grey ? materials.block : materials.plaster))
-      windows.push(...openings(building, volume, face, group.matrix).map((o) => o.matrix))
+    const low = volume.arcade ? building.floorHeight : 0
+    const top = height - building.floorHeight
+    const wall = (from: Volume, y0: number, y1: number, floors: [number, number]) => {
+      for (const face of facesOf(from)) {
+        const grey = building.wall === 'bloque' || volume.greySides?.includes(face.side)
+        const accent = volume.accentTop?.includes(face.side) && y1 === height
+        const base = grey ? materials.block : materials.brick
+        group.add(new Mesh(panel(face, y0, accent ? top : y1), base))
+        if (accent) group.add(new Mesh(panel(face, top, height), materials.plaster), ledge(face, top, materials))
+        if (volume.crosses?.includes(face.side)) group.add(crosses(face, volume.floors, building.floorHeight, materials))
+        else if (!volume.blind?.includes(face.side)) windows.push(...openings(building, from, face, group.matrix, ...floors).map((o) => o.matrix))
+      }
     }
-    if (volume.accentTop) {
-      const band = new Mesh(new BoxGeometry(volume.u[1] - volume.u[0] + 0.1, 0.16, volume.v[1] - volume.v[0] + 0.1), materials.concrete)
-      band.position.set((volume.u[0] + volume.u[1]) / 2, split, (volume.v[0] + volume.v[1]) / 2)
-      group.add(band)
+    wall(volume, low, height, [low ? 1 : 0, volume.floors])
+    if (low) {
+      wall(atGround(volume), 0, low, [0, 1])
+      group.add(arcade(volume, low, materials))
     }
     group.add(roofOf(volume, height, materials))
   }

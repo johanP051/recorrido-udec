@@ -4,8 +4,9 @@ import {
 } from 'three/webgpu'
 import { normalViewGeometry, texture, vec3 } from 'three/tsl'
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js'
-import { obstacles } from '../campus/buildings.ts'
+import { buildingOutlines } from '../campus/buildings.ts'
 import { closestOnEdge, contains, distance, fromPairs, pt, type Point } from '../campus/geo.ts'
+import { obstacles } from '../campus/obstacles.ts'
 import { createRng } from '../campus/rng.ts'
 import { LOT, surfaceAt } from '../campus/terrain.ts'
 import { frond, leaves } from './textures.ts'
@@ -120,7 +121,7 @@ export function createPlants(): Group {
   plant(group, crown(42, new Vector3(0.65, 0.95, 0.65), 0.6).translate(0, 0.85, 0), foliage, hedge, [0x3f5a26, 0x64803a])
 
   const shrubs: Spot[] = Array.from({ length: 900 }, () => pt(between(-45, 60), between(-60, 35)))
-    .filter((p) => free(p, 0.7) && obstacles().some((o) => distance(closestOnEdge(o, p), p) < 2.4)).slice(0, 90)
+    .filter((p) => free(p, 0.7) && buildingOutlines().some((o) => distance(closestOnEdge(o, p), p) < 2.4)).slice(0, 90)
     .map((p) => ({ ...p, scale: between(0.45, 0.95) }))
   plant(group, crown(42, new Vector3(0.65, 0.7, 0.65), 0.55).translate(0, 0.55, 0), foliage, shrubs, [0x466428, 0x86974a])
   return group

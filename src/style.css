@@ -54,7 +54,7 @@ dd { margin: 0; }
   position: fixed; left: 0; top: 0; padding: .15rem .5rem; background: var(--tinta); color: var(--cal); font-size: .95rem; font-weight: 700;
   white-space: nowrap; pointer-events: none; transition: opacity .25s;
 }
-#rotulos span::after { content: ''; position: absolute; left: 50%; top: 100%; width: 2px; height: 1.1rem; background: var(--tinta); }
+#rotulos span::after { content: ''; position: absolute; left: 50%; top: 100%; width: 2px; height: var(--linea, 1.1rem); background: var(--tinta); }
 
 #fuente { position: fixed; right: .75rem; bottom: .5rem; margin: 0; padding: .1rem .45rem; font-size: .8rem; background: var(--cal); }
 #fuente a { color: inherit; }

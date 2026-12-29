@@ -8,6 +8,8 @@ Se diseña desde el inicio para que también la use una persona ciega: todo lo q
 - `src/render/`: dibuja los datos. Nunca mueve al `Walker`.
 - `src/ui/`: entradas, avisos, voz y sonido. Todo lo que se dice pasa por `Announcer`.
 - `src/campus/osm.json` lo genera `npm run datos`. No se edita a mano.
+- `structures.ts`: canchas, gradas, rampa, cafetería y laboratorio. `obstacles.ts`: todo lo que detiene al `Walker`.
+- Las fotos del usuario van en `referencias/` (fuera de git: salen personas). `capturas/vistas/` la reescribe la herramienta.
 - Los edificios se arman con rectángulos en ejes propios (`Frame`: `u` y `v`), en `buildings.ts`.
 
 ## Honestidad de los datos
@@ -17,7 +19,7 @@ Se diseña desde el inicio para que también la use una persona ciega: todo lo q
 
 ## Verificación después de cada cambio
 1. `npm run check`: tipos, áreas contra las fuentes, colisiones y textos de orientación.
-2. Si cambió algo visible: `npm run dev -- --port 5174` y `npm run capturar`; mira `capturas/`.
+2. Si cambió algo visible: `npm run dev -- --port 5174` y `npm run capturar`; mira `capturas/vistas/`.
 3. `npm run test:e2e` antes de cada commit.
 
 Las pruebas no reemplazan probarlo con personas ciegas.
@@ -25,6 +27,7 @@ Las pruebas no reemplazan probarlo con personas ciegas.
 ## Trampas conocidas
 - Un aviso nuevo borra el anterior. Al teletransportar hay que fijar también el rumbo, o "Miras al sur" tapa la descripción.
 - Hojas en `DoubleSide`: usa `normalViewGeometry`, o la cara trasera sale negra.
+- Muchas mallas sueltas bajan los cuadros a la mitad: lo quieto pasa por `fuse()` en `pieces.ts`.
 - La sombra se dibuja una sola vez (`autoUpdate = false`). Si algo que proyecta sombra se mueve, hay que cambiarlo.
 - `?webgpu` activa WebGPU; en Chrome sobre Linux dio problemas en el proyecto anterior.
 

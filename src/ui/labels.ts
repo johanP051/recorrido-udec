@@ -6,6 +6,8 @@ import type { CampusView } from '../render/view.ts'
 /** Los espacios dentro de un bloque no llevan rótulo en la maqueta: se amontonan. */
 const HIDDEN = new Set(['biblioteca', 'auditorios', 'cafeteria', 'parqueadero'])
 
+const STEM = 18
+
 interface Label { element: HTMLElement; at: Point; height: number }
 
 /** Rótulos de la vista de maqueta. */
@@ -26,10 +28,20 @@ export class Labels {
   }
 
   update(view: CampusView, visible: boolean): void {
-    for (const { element, at, height } of this.labels) {
+    const placed: { left: number; right: number; top: number; bottom: number }[] = []
+    const shown = this.labels.flatMap(({ element, at, height }) => {
       const p = visible ? view.project(at, height) : null
       element.style.opacity = p ? '1' : '0'
-      if (p) element.style.transform = `translate(${p.x.toFixed(1)}px, ${p.y.toFixed(1)}px) translate(-50%, calc(-100% - 1.1rem))`
+      return p ? [{ element, p, w: element.offsetWidth, h: element.offsetHeight }] : []
+    })
+    // De abajo hacia arriba: el que tropieza con otro sube y alarga su línea.
+    for (const { element, p, w, h } of shown.sort((a, b) => b.p.y - a.p.y)) {
+      let bottom = p.y - STEM
+      const [left, right] = [p.x - w / 2, p.x + w / 2]
+      for (const o of placed) if (left < o.right && right > o.left && bottom > o.top && bottom - h < o.bottom) bottom = o.top - 3
+      placed.push({ left, right, top: bottom - h, bottom })
+      element.style.setProperty('--linea', `${(p.y - bottom).toFixed(1)}px`)
+      element.style.transform = `translate(${left.toFixed(1)}px, ${(bottom - h).toFixed(1)}px)`
     }
   }
 }

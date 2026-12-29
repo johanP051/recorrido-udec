@@ -4,16 +4,18 @@ import {
 } from 'three/webgpu'
 import { TOWER } from '../campus/buildings.ts'
 import type { Materials } from './buildings.ts'
+import { bar } from './pieces.ts'
 
 const { center, radius, rampRadius, height, crown, turns } = TOWER
 const BODY = height - crown
 const STEPS = 150
-/** La rampa arranca del lado opuesto al Bloque A. */
-const START = Math.PI * 0.75
+/** En las fotos la rampa arranca al norte, sube por el occidente y llega al Bloque A por el oriente. */
+const START = -Math.PI / 2
+const RAMP_TOP = 9.3
 
 const helix = (t: number, r: number, lift = 0): Vector3 => {
-  const a = START + t * turns * Math.PI * 2
-  return new Vector3(Math.cos(a) * r, 0.1 + t * (BODY - 0.6) + lift, Math.sin(a) * r)
+  const a = START - t * turns * Math.PI * 2
+  return new Vector3(Math.cos(a) * r, 0.1 + t ** 0.8 * (RAMP_TOP - 0.1) + lift, Math.sin(a) * r)
 }
 
 /** Losa helicoidal con canto visible. */
@@ -50,7 +52,7 @@ function shell(r: number, y0: number, y1: number, material: Materials['brick']):
 export function createTower(materials: Materials): Group {
   const group = new Group()
   group.position.set(center.x, 0, center.z)
-  const ringBase = height - 2
+  const ringBase = height - 2.4
   group.add(shell(radius, 0, BODY, materials.brick), shell(radius, ringBase, height, materials.brick))
   const inner = shell(radius - 0.3, ringBase, height, materials.brick)
   inner.scale.x = -1
@@ -61,12 +63,28 @@ export function createTower(materials: Materials): Group {
     lid.position.y = y + 0.005
     group.add(lid)
   }
+  // Corona: cuatro pilares anchos y una cercha de acero en estrella.
   for (let i = 0; i < 6; i++) {
-    const a = (i / 6) * Math.PI * 2 + 0.3
+    const a = (i / 6) * Math.PI
+    const [x, z] = [Math.cos(a) * (radius - 0.3), Math.sin(a) * (radius - 0.3)]
+    group.add(bar(materials.dark, [-x, ringBase + 0.15, -z], [x, ringBase + 0.15, z], 0.09))
+  }
+  for (let i = 0; i < 4; i++) {
+    const a = (i / 4) * Math.PI * 2 + 0.6
     const post = new Mesh(new BoxGeometry(0.32, ringBase - BODY, 0.9), materials.brick)
     post.position.set(Math.cos(a) * (radius - 0.16), (BODY + ringBase) / 2, Math.sin(a) * (radius - 0.16))
     post.rotation.y = -a
     group.add(post)
+  }
+  // Ventanilla de la base, hacia el patio entre los dos bloques.
+  for (const [a, width] of [[1.25, 1.9], [0.62, 1.1]]) {
+    const opening = new Mesh(new BoxGeometry(0.16, 1.25, width), materials.dark)
+    const sill = new Mesh(new BoxGeometry(0.5, 0.08, width + 0.2), materials.concrete)
+    for (const [mesh, y] of [[opening, 1.75], [sill, 1.08]] as const) {
+      mesh.position.set(Math.cos(a) * (radius - 0.02), y, Math.sin(a) * (radius - 0.02))
+      mesh.rotation.y = -a
+      group.add(mesh)
+    }
   }
   const slab = new MeshStandardNodeMaterial({ color: 0x7d786e, roughness: 0.9, side: DoubleSide })
   group.add(new Mesh(ramp(), slab), ...railing(materials))
@@ -78,7 +96,7 @@ function railing(materials: Materials): Object3D[] {
     const curve = new CatmullRomCurve3(Array.from({ length: 91 }, (_, i) => helix(i / 90, rampRadius - 0.06, lift)))
     return new Mesh(new TubeGeometry(curve, 270, 0.025, 5), materials.dark)
   })
-  const count = turns * 26
+  const count = Math.round(turns * 26)
   const posts = new InstancedMesh(new BoxGeometry(0.035, 1.05, 0.035).translate(0, 0.52, 0), materials.dark, count)
   const dummy = new Object3D()
   for (let i = 0; i < count; i++) {

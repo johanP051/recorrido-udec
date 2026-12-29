@@ -1,13 +1,15 @@
 import { describe as group, expect, it } from 'vitest'
-import { BUILDINGS, obstacles, volumeOutline } from '../src/campus/buildings.ts'
-import { area, contains, distance, pt, type Point } from '../src/campus/geo.ts'
+import { atGround, BUILDINGS, volumeOutline } from '../src/campus/buildings.ts'
+import { area, contains, distance, pt, toWorld, type Point } from '../src/campus/geo.ts'
+import { obstacles } from '../src/campus/obstacles.ts'
 import { bearing, cardinal, describe, side } from '../src/campus/orientation.ts'
 import { nearestPoint, PLACES } from '../src/campus/places.ts'
-import { COURTS_OUTLINE, INNER, LOT, outline } from '../src/campus/terrain.ts'
+import { corners, COURTS, COURTS_OUTLINE, LAB, ZIGZAG } from '../src/campus/structures.ts'
+import { INNER, LOT, outline } from '../src/campus/terrain.ts'
 import { resolve, Walker } from '../src/campus/walker.ts'
 
 const builtArea = (floors: boolean) => BUILDINGS.map((b) => b.volumes
-  .reduce((sum, v) => sum + area(volumeOutline(b, v)) * (floors ? v.floors : 1), 0))
+  .reduce((sum, v) => sum + area(volumeOutline(b, v)) * (floors ? v.floors - 1 : 0) + area(volumeOutline(b, floors ? atGround(v) : v)), 0))
 
 group('la maqueta coincide con las fuentes', () => {
   it('cada edificio ocupa lo mismo que en OpenStreetMap', () => {
@@ -20,15 +22,28 @@ group('la maqueta coincide con las fuentes', () => {
   })
   it('el área construida se acerca a la oficial (6 011 m²)', () => {
     const total = builtArea(true).reduce((a, b) => a + b)
-    expect(Math.abs(total - 6011) / 6011).toBeLessThan(0.08)
+    expect(Math.abs(total - 6011) / 6011, `${Math.round(total)} m²`).toBeLessThan(0.05)
   })
   it('el lote se acerca al oficial (12 577 m²) y contiene todo', () => {
     expect(Math.abs(area(LOT) - 12577) / 12577).toBeLessThan(0.05)
     for (const wall of obstacles()) for (const p of wall) expect(contains(LOT, p), JSON.stringify(p)).toBe(true)
   })
-  it('las canchas no pisan el Bloque B', () => {
-    const b = BUILDINGS[0].volumes.map((v) => volumeOutline(BUILDINGS[0], v))
-    for (const p of COURTS_OUTLINE) for (const o of b) expect(contains(o, p)).toBe(false)
+  it('las canchas están en el lote y no pisan el Bloque B ni su subida', () => {
+    const solid = [...BUILDINGS[0].volumes.map((v) => volumeOutline(BUILDINGS[0], v)), corners(ZIGZAG.box)]
+    for (const p of COURTS_OUTLINE) {
+      expect(contains(LOT, p), JSON.stringify(p)).toBe(true)
+      for (const o of solid) expect(contains(o, p)).toBe(false)
+    }
+    for (const o of solid) for (const p of o) expect(contains(COURTS_OUTLINE, p)).toBe(false)
+  })
+  it('el laboratorio mide lo que dice el contrato y no toca a sus vecinos', () => {
+    expect(Math.abs(area(corners(LAB.building)) - 128.67)).toBeLessThan(0.5)
+    expect(Math.abs(area(corners(LAB.site)) - (128.67 + 203.6)) / 332.27).toBeLessThan(0.02)
+    const others = BUILDINGS.flatMap((b) => b.volumes.map((v) => volumeOutline(b, v)))
+    for (const o of others) {
+      for (const p of corners(LAB.site)) expect(contains(o, p)).toBe(false)
+      for (const p of o) expect(contains(corners(LAB.site), p)).toBe(false)
+    }
   })
 })
 
@@ -54,6 +69,17 @@ group('caminar', () => {
       if (!('line' in patch) || patch.surface !== 'concreto') continue
       for (const p of patch.line) expect(distance(resolve(p), p), JSON.stringify(p)).toBeLessThan(1)
     }
+  })
+  it('se camina bajo el corredor de columnas del Bloque B', () => {
+    const { frame, volumes: [west] } = BUILDINGS[0]
+    const [from, to] = [toWorld(frame, -28, west.v[0] + 1.5), toWorld(frame, -3, west.v[0] + 1.5)]
+    const w = walk(from, bearing(from, to), 4)
+    expect(distance(from, w.position)).toBeGreaterThan(20)
+  })
+  it('desde el sendero se cruza la cancha hasta las gradas', () => {
+    const w = walk(toWorld(COURTS.frame, 36, 15.5), bearing(toWorld(COURTS.frame, 36, 15.5), toWorld(COURTS.frame, 0, 15.5)), 12)
+    const seats = PLACES.find((p) => p.id === 'gradas')!
+    expect(distance(nearestPoint(seats, w.position), w.position)).toBeLessThan(0.6)
   })
   it('desde la portería se camina hasta la biblioteca sin tropiezos', () => {
     const w = new Walker()

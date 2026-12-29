@@ -1,5 +1,7 @@
 import osm from './osm.json'
+import { BUILDINGS, volumeOutline } from './buildings.ts'
 import { circle, contains, distanceToLine, fromPairs, pt, type Point } from './geo.ts'
+import { BLEACHERS, CAFETERIA, corners, COURTS_OUTLINE, LAB, SHED, ZIGZAG } from './structures.ts'
 
 export type Surface = 'pasto' | 'asfalto' | 'concreto' | 'ladrillo' | 'cancha'
 export type Patch = { surface: Surface } & ({ polygon: Point[] } | { line: Point[]; width: number })
@@ -18,19 +20,6 @@ export const LOT: Point[] = fromPairs([
 ])
 
 export const PLAZA = { center: pt(47, 2.6), radius: 6.4 }
-/** Rectángulo de las dos canchas múltiples: esquina, dirección del largo (42 m) y del ancho (32 m). */
-export const COURTS = { corner: pt(-69.6, -51.6), angle: 31.6 * (Math.PI / 180), length: 42, width: 32 }
-
-const courtsOutline = (): Point[] => {
-  const { corner, angle, length, width } = COURTS
-  const at = (u: number, v: number) => pt(
-    corner.x + u * Math.cos(angle) - v * Math.sin(angle), corner.z + u * Math.sin(angle) + v * Math.cos(angle))
-  return [at(0, 0), at(length, 0), at(length, width), at(0, width)]
-}
-export const COURTS_OUTLINE = courtsOutline()
-
-/** Construcción que está en OpenStreetMap pero no en el plano oficial ni en la vista aérea de 2026. */
-export const UNCONFIRMED = outline(1356055263)
 
 /** Dentro del lote, de abajo hacia arriba: el último que contiene un punto manda. */
 export const INNER: Patch[] = [
@@ -41,11 +30,16 @@ export const INNER: Patch[] = [
   ...[27, 32, 37].map((z): Patch => ({ surface: 'asfalto', line: fromPairs([[29, z], [48, z - 1.5]]), width: 1.3 })),
   { surface: 'concreto', line: fromPairs([[46, 2], [28.5, -3.2], [2.8, -9.8], [-7, -17.5], [-24, -21], [-37, -24]]), width: 3.4 },
   { surface: 'concreto', line: fromPairs([[28.5, -3.2], [24, -27], [20.5, -47]]), width: 3 },
-  { surface: 'concreto', line: fromPairs([[26, 4], [29.5, 15], [25.5, 25.5], [10, 25.5], [-1, 21], [-9, 17.5], [-14, 11], [-24, 11], [-32, 8], [-40.5, 2], [-41.5, -10], [-38, -22]]), width: 1.8 },
+  { surface: 'concreto', line: fromPairs([[26, 4], [29.5, 15], [25.5, 25.5], [10, 25.5], [-1, 21], [-9, 17.5], [-14, 11], [-24, 8], [-31, 2.7], [-38, 3.2], [-46.5, 1.6], [-52, -4.5]]), width: 1.8 },
+  { surface: 'ladrillo', line: fromPairs([[-6.4, -13.8], [-36.3, -18]]), width: 2.4 },
+  { surface: 'concreto', line: fromPairs([[-36.3, -18], [-37.3, -24], [-40.5, -27.5]]), width: 1.6 },
   { surface: 'ladrillo', line: fromPairs([[-7.6, -11.4], [-6.8, -9.6], [24.6, -5.1], [25.4, 2]]), width: 2.6 },
+  ...BUILDINGS.flatMap((b) => b.volumes.filter((v) => v.arcade).map((v): Patch => (
+    { surface: 'ladrillo', polygon: volumeOutline(b, { ...v, v: [v.v[0], v.v[0] + v.arcade!] }) }))),
   { surface: 'ladrillo', line: fromPairs([[-10, -26.6], [19.5, -29.2]]), width: 2.8 },
   { surface: 'ladrillo', polygon: circle(PLAZA.center, PLAZA.radius, 40) },
   { surface: 'cancha', polygon: COURTS_OUTLINE },
+  ...[BLEACHERS, CAFETERIA, SHED, LAB.building, ZIGZAG.box, ZIGZAG.bridge].map((box): Patch => ({ surface: 'concreto', polygon: corners(box) })),
 ]
 
 const ROAD_WIDTH: Record<string, number> = {
@@ -60,6 +54,7 @@ export const OUTER: Patch[] = Object.values(ways).flatMap((way): Patch[] => {
   return [{ surface, line: fromPairs(way.points), width }]
 })
 
+/** Incluye 1356055263: una figura de febrero de 2025 junto a las canchas que las fotos desmienten (allí hay pasto). */
 const OWN = new Set(['1356055258', '1356055259', '1356055260', '1356055261', '1356055263'])
 /** Volúmenes vecinos, solo como fondo. */
 export const NEIGHBOURS: Point[][] = Object.entries(ways)

@@ -4,7 +4,7 @@ import {
 } from 'three/webgpu'
 import { abs, float, fract, max, mix, mod, mx_noise_float, positionWorld, smoothstep, step, texture, vec2, vec3 } from 'three/tsl'
 import type { Point } from '../campus/geo.ts'
-import { INNER, LOT, OUTER, UNCONFIRMED, type Patch, type Surface } from '../campus/terrain.ts'
+import { INNER, LOT, OUTER, type Patch, type Surface } from '../campus/terrain.ts'
 
 type Vec2 = Node<'vec2'>
 type Vec3 = Node<'vec3'>
@@ -48,15 +48,6 @@ function rasterize(area: Area, layers: { patches: Patch[]; clip?: Point[] }[]): 
 
 const areaUv = (p: Vec2, { cx, cz, size }: Area): Vec2 => p.sub(vec2(cx, cz)).div(size).add(0.5)
 
-/** Contorno punteado en el piso para lo que falta confirmar en una visita. */
-const dashes = (): Patch[] => UNCONFIRMED.flatMap((a, i) => {
-  const b = UNCONFIRMED[(i + 1) % UNCONFIRMED.length]
-  const length = Math.hypot(b.x - a.x, b.z - a.z)
-  const at = (d: number) => ({ x: a.x + ((b.x - a.x) * d) / length, z: a.z + ((b.z - a.z) * d) / length })
-  return Array.from({ length: Math.floor(length / 2) }, (_, n): Patch => (
-    { surface: 'concreto', line: [at(n * 2 + 0.3), at(n * 2 + 1.2)], width: 0.18 }))
-})
-
 export interface Ground { mesh: Mesh; hardness: (p: Vec2) => Node<'float'> }
 
 export async function createGround(): Promise<Ground> {
@@ -66,7 +57,7 @@ export async function createGround(): Promise<Ground> {
   grassMap.colorSpace = SRGBColorSpace
   grassMap.anisotropy = 8
 
-  const near = rasterize(NEAR, [{ patches: OUTER }, { patches: [...INNER, ...dashes()], clip: LOT }])
+  const near = rasterize(NEAR, [{ patches: OUTER }, { patches: INNER, clip: LOT }])
   const far = rasterize(FAR, [{ patches: OUTER }])
   const p = positionWorld.xz as Vec2
   const nearUv = areaUv(p, NEAR)

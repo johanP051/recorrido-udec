@@ -1,4 +1,4 @@
-import { obstacles } from './buildings.ts'
+import { obstacles } from './obstacles.ts'
 import { closestOnEdge, contains, distance, pt, type Point, type Polygon } from './geo.ts'
 import { LOT } from './terrain.ts'
 
