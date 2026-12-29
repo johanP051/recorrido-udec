@@ -1,5 +1,6 @@
-import { BOOTHS, buildingOutlines, STATUE, TOWER } from './buildings.ts'
+import { BOOTHS, buildingOutlines, TOWER } from './buildings.ts'
 import { circle, pt, type Point } from './geo.ts'
+import { entranceObstacles } from './entrance.ts'
 import { GARDEN, planterOutline, WEDGE } from './gardens.ts'
 import { straightOutline } from './helix.ts'
 import { BLEACHERS, corners, COURT_FENCES, LAB, SHED, ZIGZAG } from './structures.ts'
@@ -11,5 +12,5 @@ export function obstacles(): Point[][] {
   ])
   const structures = [BLEACHERS, SHED, LAB.site, ZIGZAG.box, ...COURT_FENCES].map(corners)
   return [...buildingOutlines(), ...booths, ...structures, GARDEN, WEDGE,
-    circle(TOWER.center, TOWER.rampRadius), planterOutline(), straightOutline(), circle(STATUE.center, STATUE.radius, 8)]
+    circle(TOWER.center, TOWER.rampRadius), planterOutline(), straightOutline(), ...entranceObstacles()]
 }

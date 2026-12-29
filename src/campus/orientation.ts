@@ -7,7 +7,7 @@ const CARDINALS = ['norte', 'nororiente', 'oriente', 'suroriente', 'sur', 'suroc
 const SIDES = ['al frente', 'adelante a la derecha', 'a la derecha', 'atrás a la derecha', 'atrás', 'atrás a la izquierda',
   'a la izquierda', 'adelante a la izquierda']
 const SURFACES: Record<Surface, string> = {
-  pasto: 'sobre pasto', asfalto: 'sobre asfalto', concreto: 'en un sendero de concreto', ladrillo: 'sobre piso de ladrillo',
+  pasto: 'sobre pasto', baldosa: 'sobre baldosa', 'adoquín': 'sobre adoquín calado', asfalto: 'sobre asfalto', concreto: 'en un sendero de concreto', ladrillo: 'sobre piso de ladrillo',
   cancha: 'en las canchas',
 }
 

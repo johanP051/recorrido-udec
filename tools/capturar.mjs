@@ -25,6 +25,17 @@ const VIEWS = {
   // Mismo punto, altura y lente de una foto tomada desde la rampa en zigzag. Conviene pedirla de 960 x 1280.
   foto: { eye: [-42.4, 4.5, -17.5], heading: 1.21, pitch: 0.09, fov: 57.4, near: 7 },
   jardin: { eye: [30, 11, -20], heading: -1.52, pitch: -0.32, fov: 50 },
+  // Las tres siguientes repiten la cámara de tomas de dron publicadas por la universidad.
+  dronOriente: { eye: [74.4, 15.7, 12.3], heading: -0.747, pitch: -0.229, fov: 30.6 },
+  dronSur: { eye: [57.3, 29.1, 43.6], heading: -0.719, pitch: -0.38, fov: 32 },
+  dronOccidente: { eye: [-21.6, 32, -18], heading: 1.552, pitch: -0.426, fov: 32.7 },
+  escultura: { eye: [49.5, 3.2, 4.5], heading: -0.2, pitch: 0.24, fov: 55 },
+  ala: { eye: [51.6, 7.6, -0.6], heading: -0.55, pitch: 0.03, fov: 58 },
+  reja: { eye: [59.6, 1.7, 8], heading: -1.15, pitch: 0.03, fov: 65 },
+  letrero: { eye: [12, 5, -10], heading: 0.08, pitch: 0.06, fov: 62 },
+  corredorA: { eye: [18.5, 1.65, -29.2], heading: -1.62, pitch: 0.03, fov: 65 },
+  parqueo: { eye: [52, 1.7, -26], heading: -2.4, pitch: 0.03, fov: 62 },
+  placitas: { eye: [41, 3.4, 5.4], heading: -1.75, pitch: -0.08, fov: 62 },
   union: { at: [-17, 14.5], to: [-8, 5], pitch: 0.24 },
   sur: { mode: 'maqueta', orbit: { angle: 0.35, tilt: 0.5, range: 90 } },
   corredor: { at: [-36.5, -17], to: [-10, -13.5] },

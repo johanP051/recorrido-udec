@@ -1,7 +1,7 @@
 import { BoxGeometry, CanvasTexture, Group, Mesh, MeshLambertNodeMaterial, MeshStandardNodeMaterial, PlaneGeometry, SRGBColorSpace } from 'three/webgpu'
 import { BLEACHERS, COURT_FENCES, COURTS, SHED } from '../campus/structures.ts'
 import { createRng } from '../campus/rng.ts'
-import type { Materials } from './buildings.ts'
+import type { Materials } from './materials.ts'
 import { bar, block, boxes, framed } from './pieces.ts'
 
 const [LENGTH, WIDTH] = [COURTS.u[1], COURTS.v[1]]

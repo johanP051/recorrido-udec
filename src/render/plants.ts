@@ -2,10 +2,11 @@ import {
   BufferAttribute, BufferGeometry, Color, CylinderGeometry, DoubleSide, Euler, Group, InstancedMesh, MeshLambertNodeMaterial,
   MeshStandardNodeMaterial, Object3D, PlaneGeometry, Vector3, type Material,
 } from 'three/webgpu'
-import { normalViewGeometry, texture, vec3 } from 'three/tsl'
+import { mix, mx_noise_float, normalViewGeometry, positionWorld, smoothstep, texture, vec3 } from 'three/tsl'
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js'
 import { buildingOutlines, TOWER } from '../campus/buildings.ts'
-import { CONIFER, GARDEN, GARDEN_TREES, PALMS as GARDEN_PALMS, PLANTER, WEDGE } from '../campus/gardens.ts'
+import { HEDGES, PLAZA_PALMS } from '../campus/entrance.ts'
+import { CONIFER, GARDEN, TOPIARY, PALMS as GARDEN_PALMS, PLANTER, WEDGE } from '../campus/gardens.ts'
 import { closestOnEdge, contains, distance, fromPairs, pt, type Point } from '../campus/geo.ts'
 import { obstacles } from '../campus/obstacles.ts'
 import { createRng } from '../campus/rng.ts'
@@ -36,17 +37,17 @@ function crown(cards: number, radius: Vector3, size: number): BufferGeometry {
 }
 
 function palmCrown(): BufferGeometry {
-  return mergeGeometries(Array.from({ length: 20 }, (_, i) => {
-    const length = between(2.5, 3.2)
-    const g = new PlaneGeometry(1.15, length, 2, 7).translate(0, length / 2, 0)
+  return mergeGeometries(Array.from({ length: 26 }, (_, i) => {
+    const length = between(2.4, 3.1)
+    const g = new PlaneGeometry(1.25, length, 2, 8).translate(0, length / 2, 0)
     const p = g.attributes.position as BufferAttribute
-    const lift = i < 7 ? between(0.9, 1.25) : between(0.15, 0.75)
+    const lift = i < 9 ? between(0.95, 1.35) : between(0.1, 0.85)
     for (let k = 0; k < p.count; k++) {
       const t = p.getY(k) / length
       const out = Math.cos(lift) * t * length
-      p.setXYZ(k, p.getX(k), Math.sin(lift) * t * length - t * t * length * 0.62 - Math.abs(p.getX(k)) * 0.35, out)
+      p.setXYZ(k, p.getX(k), Math.sin(lift) * t * length - t * t * length * 0.66 - Math.abs(p.getX(k)) * 0.5, out)
     }
-    g.rotateY((i / 20) * Math.PI * 2 * 2.6 + rng())
+    g.rotateY((i / 26) * Math.PI * 2 * 2.6 + rng())
     const n = g.attributes.normal as BufferAttribute
     for (let k = 0; k < n.count; k++) n.setXYZ(k, 0, 1, 0)
     return g
@@ -72,8 +73,7 @@ function plant(group: Group, geometry: BufferGeometry, material: Material, spots
 const free = (p: Point, gap: number): boolean => contains(LOT, p) && surfaceAt(p) === 'pasto'
   && obstacles().every((o) => !contains(o, p) && distance(closestOnEdge(o, p), p) > gap)
 
-const PALMS = fromPairs([[38, 6], [40.5, -4.6], [28, 8.5], [55.5, 12.4]])
-const TREES = fromPairs([[33, 13], [36, 16.5], [30, 40],
+const TREES = fromPairs([[42, 15.5], [44.5, 11.6], [30, 40],
   [18, 32], [9, 30.5], [1, 25.5], [-6, 22], [-13, 17], [-20, 16], [12, 34], [24, 37], [-46, 0], [-52, -61], [62, -58], [63, -10]])
 
 /** Puntos por dentro del borde de un jardín. */
@@ -122,21 +122,28 @@ export function createPlants(): Group {
   const leafMap = leaves()
   const foliage = new MeshLambertNodeMaterial({ map: leafMap, alphaTest: 0.45, side: DoubleSide })
   const palmMap = frond()
-  const palmLeaf = new MeshLambertNodeMaterial({ map: palmMap, alphaTest: 0.4, side: DoubleSide, color: 0x7f9a4a })
+  const palmLeaf = new MeshLambertNodeMaterial({ map: palmMap, alphaTest: 0.4, side: DoubleSide, color: 0x86a05a })
   // Sin esto, la cara trasera de cada carta invierte la normal y la copa se ve negra.
   foliage.normalNode = palmLeaf.normalNode = normalViewGeometry
   // Luz que atraviesa las hojas: evita copas negras a contraluz.
   foliage.emissiveNode = texture(leafMap).rgb.mul(vec3(0.075, 0.1, 0.022))
   palmLeaf.emissiveNode = texture(palmMap).rgb.mul(vec3(0.05, 0.07, 0.016))
   const bark = new MeshStandardNodeMaterial({ color: 0x4a3b2e, roughness: 1 })
-  const palmBark = new MeshStandardNodeMaterial({ color: 0x6a6052, roughness: 1 })
+  const palmBark = new MeshStandardNodeMaterial({ roughness: 1 })
+  // Anillos claros que deja cada hoja caída.
+  const ring = positionWorld.y.mul(7.5).add(mx_noise_float(positionWorld.mul(3)).mul(0.5)).fract()
+  palmBark.colorNode = mix(vec3(0.2, 0.18, 0.155), vec3(0.085, 0.072, 0.06), smoothstep(0.72, 0.9, ring))
 
-  const trees: Spot[] = [...TREES.filter((p) => free(p, 1)), ...GARDEN_TREES].map((p) => ({ ...p, scale: between(0.8, 1.25) }))
+  const trees: Spot[] = TREES.filter((p) => free(p, 1)).map((p) => ({ ...p, scale: between(0.8, 1.25) }))
   plant(group, new CylinderGeometry(0.1, 0.17, 2.8, 7).translate(0, 1.4, 0), bark, trees)
   plant(group, crown(150, new Vector3(2, 1.7, 2), 1.15).translate(0, 3.7, 0), foliage, trees, [0x55702f, 0x7f9440])
 
-  const palms: Spot[] = [...PALMS.filter((p) => free(p, 0.8)), ...GARDEN_PALMS].map((p) => ({ ...p, scale: between(0.85, 1.2) }))
-  plant(group, new CylinderGeometry(0.13, 0.2, 5.2, 9).translate(0, 2.6, 0), palmBark, palms)
+  plant(group, crown(170, new Vector3(0.95, 0.85, 0.95), 0.5).translate(0, 1.15, 0), foliage, TOPIARY.map((p) => ({ ...p, scale: between(0.9, 1.1) })), [0x3f5c26, 0x5a7a34])
+
+  const palms: Spot[] = [...PLAZA_PALMS, ...GARDEN_PALMS].map((p) => ({ ...p, scale: between(0.85, 1.2) }))
+  plant(group, new CylinderGeometry(0.13, 0.21, 4.3, 10).translate(0, 2.15, 0), palmBark, palms)
+  // Capitel: el tramo liso y verdoso donde nacen las hojas.
+  plant(group, new CylinderGeometry(0.09, 0.15, 1, 10).translate(0, 4.75, 0), new MeshStandardNodeMaterial({ color: 0x6b7440, roughness: 0.7 }), palms)
   plant(group, palmCrown().translate(0, 5.15, 0), palmLeaf, palms)
 
   // Costado norte: hilera alta y amarillenta. Sur y occidente: seto espeso.
@@ -152,6 +159,14 @@ export function createPlants(): Group {
   const sized = (p: Point): Spot => ({ ...p, scale: between(0.8, 1.2) })
   plant(group, bush, foliage, low.filter((_, i) => i % 5 > 1).map(sized), [0x3f5a26, 0x6d8a3c])
   plant(group, bush, foliage, low.filter((_, i) => i % 5 <= 1).map(sized), [0x8a5030, 0xa87840])
+
+  // Setos recortados: matas juntas y parejas, para que se lean como un muro verde.
+  const trimmed = HEDGES.flatMap((line) => line.slice(1).flatMap((b, i) => {
+    const a = line[i]
+    const count = Math.max(1, Math.round(distance(a, b) / 0.42))
+    return Array.from({ length: count }, (_, k): Spot => ({ ...pt(a.x + ((b.x - a.x) * (k + 0.5)) / count, a.z + ((b.z - a.z) * (k + 0.5)) / count), scale: between(0.95, 1.08) }))
+  }))
+  plant(group, crown(56, new Vector3(0.42, 0.56, 0.42), 0.42).translate(0, 0.56, 0), foliage, trimmed, [0x3a5424, 0x5f7a36])
 
   plant(group, cone(760, 8.6, 1.6), foliage, [{ ...CONIFER, scale: 1 }], [0x26361c, 0x26361c])
   plant(group, new CylinderGeometry(0.1, 0.2, 5, 7).translate(0, 2.5, 0), bark, [{ ...CONIFER, scale: 1 }])

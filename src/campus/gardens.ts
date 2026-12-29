@@ -18,8 +18,8 @@ export const PALMS: Point[] = fromPairs([
   [20.4, -11.1], [15.1, -13.1], [10.7, -14.7], [6.9, -16.2], [2.4, -17.8], [-2.2, -19.8], [-2.3, -21.5], [-2.2, -23.6], [-2.3, -25.4],
   [20, -16.1], [19.4, -19.8], [25.9, -12.7], [25.4, -17.4], [24.9, -21.5], [24.5, -25.5], [24.2, -30.9],
 ])
-/** Árboles bajos contra el Bloque A. */
-export const GARDEN_TREES: Point[] = fromPairs([[2.5, -25.2], [6.8, -25.6], [11.1, -26], [15.8, -26.3], [18.9, -25.3]])
+/** Arbustos podados en bola: tres frente a la placita y tres hacia el parqueadero. */
+export const TOPIARY: Point[] = fromPairs([[-1.4, -20.9], [-1.3, -22.7], [-1.1, -24.6], [18.6, -12.8], [18, -26], [18.3, -19.4]])
 /** Conífera alta frente a la torre, ubicada con la foto. */
 export const CONIFER = pt(-29.6, -20.9)
 

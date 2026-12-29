@@ -35,7 +35,7 @@ test('ir a un lugar lleva allí, de frente y con su descripción', async ({ page
 
 test('ningún aviso tapa la descripción del lugar elegido', async ({ page }) => {
   const names = (await page.locator('#ir option:not([value=""])').allTextContents())
-  expect(names).toHaveLength(15)
+  expect(names).toHaveLength(16)
   for (const name of names) {
     await page.getByLabel('Ir a').selectOption({ label: name })
     await page.waitForTimeout(250)

@@ -6,7 +6,11 @@ export const EYE_HEIGHT = 1.65
 const BODY = 0.4
 const WALK = 2.1
 const RUN = 5.5
-const WALLS = obstacles()
+/** Cada obstáculo con su recuadro, para no revisar los que están lejos. */
+const WALLS = obstacles().map((shape) => {
+  const [xs, zs] = [shape.map((p) => p.x), shape.map((p) => p.z)]
+  return { shape, west: Math.min(...xs) - BODY, east: Math.max(...xs) + BODY, north: Math.min(...zs) - BODY, south: Math.max(...zs) + BODY }
+})
 
 export interface Steps { forward: number; right: number; run: boolean }
 
@@ -47,7 +51,9 @@ export class Walker {
 export function resolve(p: Point): Point {
   let q = p
   for (let pass = 0; pass < 2; pass++) {
-    for (const wall of WALLS) q = pushOut(wall, q, contains(wall, q))
+    for (const { shape, west, east, north, south } of WALLS) {
+      if (q.x > west && q.x < east && q.z > north && q.z < south) q = pushOut(shape, q, contains(shape, q))
+    }
     if (!contains(LOT, q)) q = pushOut(LOT, q, true)
     else q = pushOut(LOT, q, false)
   }

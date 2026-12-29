@@ -1,9 +1,10 @@
 import { ACESFilmicToneMapping, PCFShadowMap, PerspectiveCamera, Scene, Vector3, WebGPURenderer, type RenderPipeline } from 'three/webgpu'
 import type { Point } from '../campus/geo.ts'
 import { EYE_HEIGHT, type Walker } from '../campus/walker.ts'
-import { createBuildings, createMaterials } from './buildings.ts'
+import { createBuildings } from './buildings.ts'
 import { createGrass } from './grass.ts'
 import { createGround } from './ground.ts'
+import { createMaterials } from './materials.ts'
 import { createPlants } from './plants.ts'
 import { createPost } from './post.ts'
 import { createScenery } from './scenery.ts'
@@ -50,7 +51,7 @@ export class CampusView {
     const materials = createMaterials()
     const built = [createBuildings(materials), createTower(materials)]
     for (const group of built) group.traverse((o) => { o.castShadow = o.receiveShadow = true })
-    scene.add(ground.mesh, ...built, createPlants(), createScenery(materials), createGrass(quality.blades, ground.hardness))
+    scene.add(ground.mesh, ...built, createPlants(), await createScenery(materials), createGrass(quality.blades, ground.hardness))
     return new CampusView(renderer, camera, createPost(renderer, scene, camera, quality.occlusion))
   }
 

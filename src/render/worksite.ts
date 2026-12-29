@@ -1,6 +1,6 @@
 import { CylinderGeometry, DoubleSide, Group, Mesh, MeshStandardNodeMaterial, PlaneGeometry, type BufferAttribute } from 'three/webgpu'
 import { LAB } from '../campus/structures.ts'
-import type { Materials } from './buildings.ts'
+import type { Materials } from './materials.ts'
 import { bar, block, framed } from './pieces.ts'
 
 type Side = { from: [number, number]; to: [number, number] }

@@ -9,7 +9,7 @@ import { CAFETERIA, corners, COURTS, COURTS_OUTLINE, LAB, ZIGZAG } from '../src/
 import { INNER, LOT, outline, surfaceAt } from '../src/campus/terrain.ts'
 import { resolve, Walker } from '../src/campus/walker.ts'
 
-const builtArea = (floors: boolean) => BUILDINGS.map((b) => b.volumes
+const builtArea = (floors: boolean) => BUILDINGS.map((b) => b.volumes.filter((v) => floors || !v.beyondMap)
   .reduce((sum, v) => sum + area(volumeOutline(b, v)) * (floors ? v.floors - 1 : 0) + area(volumeOutline(b, floors ? atGround(v) : v)), 0))
 
 group('la maqueta coincide con las fuentes', () => {

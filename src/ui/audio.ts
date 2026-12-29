@@ -6,6 +6,8 @@ const STEP: Record<Surface, { frequency: number; q: number; length: number; gain
   asfalto: { frequency: 950, q: 0.8, length: 0.08, gain: 0.2 },
   concreto: { frequency: 1500, q: 1.1, length: 0.06, gain: 0.2 },
   ladrillo: { frequency: 1900, q: 1.6, length: 0.055, gain: 0.2 },
+  baldosa: { frequency: 2100, q: 1.8, length: 0.05, gain: 0.2 },
+  'adoquín': { frequency: 1200, q: 0.9, length: 0.09, gain: 0.2 },
   cancha: { frequency: 700, q: 1.4, length: 0.09, gain: 0.22 },
 }
 

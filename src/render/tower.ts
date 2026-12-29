@@ -4,7 +4,7 @@ import {
 } from 'three/webgpu'
 import { BUILDINGS, TOWER } from '../campus/buildings.ts'
 import { rampHeight, rampPoint, RAMP_LENGTH, STRAIGHT } from '../campus/helix.ts'
-import type { Materials } from './buildings.ts'
+import type { Materials } from './materials.ts'
 import { MURALS, muralMaterial, type Mural } from './murals.ts'
 import { bar, block, framed, fuse } from './pieces.ts'
 

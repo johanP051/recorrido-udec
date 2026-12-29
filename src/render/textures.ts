@@ -62,7 +62,13 @@ function toNormals(source: HTMLCanvasElement): HTMLCanvasElement {
 
 export const brick = (): WallMaps => masonry({
   columns: 8, rows: 26, joint: 6, mortar: '#8d7666',
-  tone: (r) => `hsl(${13 + r() * 7} ${50 + r() * 14}% ${33 + r() * 11}%)`,
+  tone: (r) => `hsl(${10 + r() * 7} ${40 + r() * 12}% ${33 + r() * 10}%)`,
+})
+
+/** Ladrillo alargado y claro del Bloque B, con piezas tostadas entreveradas. */
+export const paleBrick = (): WallMaps => masonry({
+  columns: 6, rows: 28, joint: 5, mortar: '#a08a76',
+  tone: (r) => (r() < 0.14 ? `hsl(${12 + r() * 6} 30% ${36 + r() * 8}%)` : `hsl(${14 + r() * 7} ${31 + r() * 9}% ${42 + r() * 10}%)`),
 })
 
 export const greyBlock = (): WallMaps => masonry({
@@ -109,29 +115,31 @@ export const leaves = (): Texture => {
   return map
 }
 
-/** Hoja de palma: el nervio va a lo largo de V. */
+/** Hoja de palma: el nervio va a lo largo de V y las hojuelas, finas y sueltas, cuelgan hacia la punta. */
 export const frond = (): Texture => {
-  const map = new CanvasTexture(draw(256, (ctx, size) => {
+  const map = new CanvasTexture(draw(512, (ctx, size) => {
     const rng = createRng(5)
     ctx.lineCap = 'round'
-    for (let i = 0; i < 46; i++) {
-      const t = i / 46
-      const y = size * (1 - t * 0.96)
-      const reach = size * 0.47 * Math.sin(Math.PI * (0.16 + t * 0.8))
+    const leaflets = 64
+    for (let i = 0; i < leaflets; i++) {
+      const t = i / leaflets
+      const y = size * (0.99 - t * 0.93)
+      const reach = size * 0.47 * Math.sin(Math.PI * (0.2 + t * 0.76))
       for (const dir of [-1, 1]) {
-        ctx.strokeStyle = `hsl(${82 + rng() * 14} 34% ${54 + rng() * 24}%)`
-        ctx.lineWidth = 4.2
+        const slack = rng() * 26
+        ctx.strokeStyle = `hsl(${84 + rng() * 16} 30% ${50 + rng() * 26}%)`
+        ctx.lineWidth = 5.2
         ctx.beginPath()
         ctx.moveTo(size / 2, y)
-        ctx.quadraticCurveTo(size / 2 + dir * reach * 0.6, y - 16, size / 2 + dir * reach, y - 26 + rng() * 14)
+        ctx.quadraticCurveTo(size / 2 + dir * reach * 0.55, y - 42, size / 2 + dir * reach * (0.86 + rng() * 0.14), y - 34 + slack)
         ctx.stroke()
       }
     }
-    ctx.strokeStyle = '#b9b57c'
-    ctx.lineWidth = 6
+    ctx.strokeStyle = '#a9a873'
+    ctx.lineWidth = 9
     ctx.beginPath()
     ctx.moveTo(size / 2, size)
-    ctx.lineTo(size / 2, 10)
+    ctx.lineTo(size / 2, 16)
     ctx.stroke()
   }))
   map.colorSpace = SRGBColorSpace

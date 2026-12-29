@@ -13,5 +13,8 @@ Media mañana en la Sabana: sol limpio, nubes altas y ladrillo encendido. La sed
 | Ladrillo, acción principal | `#8f3a1c` |
 | Mostaza, filo y avanzar | `#e3a72f` |
 
-**No usar:** escudo o marca de la universidad, degradados, esquinas redondas, emojis, tarjetas flotantes ni texto de menos de 13 px.
+**No usar:** el escudo de la universidad, degradados, esquinas redondas, emojis, tarjetas flotantes ni texto de menos de 13 px.
+El nombre de la universidad aparece solo donde está en la sede: las letras del Bloque A y el pendón del B, compuestos con tipografía libre (Cinzel) y sin escudo.
+La interfaz no lo usa como marca. La inscripción del pedestal se insinúa con renglones; no se copia.
+
 Los edificios vecinos van en gris claro y sin detalle, para que se entienda que no son de la sede.

@@ -9,8 +9,8 @@ import { INNER, LOT, OUTER, type Patch, type Surface } from '../campus/terrain.t
 type Vec2 = Node<'vec2'>
 type Vec3 = Node<'vec3'>
 
-/** Cada superficie dura ocupa un canal; donde no hay ninguna, es pasto. */
-const CHANNEL: Partial<Record<Surface, string>> = { asfalto: '#f00', concreto: '#0f0', ladrillo: '#00f', cancha: '#0f0' }
+/** Cada superficie dura ocupa un canal o la mezcla de dos; donde no hay ninguna, es pasto. */
+const CHANNEL: Partial<Record<Surface, string>> = { asfalto: '#f00', concreto: '#0f0', ladrillo: '#00f', cancha: '#0f0', pasto: '#000', 'adoquín': '#ff0', baldosa: '#0ff' }
 
 interface Area { cx: number; cz: number; size: number; pixels: number }
 const NEAR: Area = { cx: -20, cz: -6, size: 190, pixels: 2048 }
@@ -62,8 +62,8 @@ export async function createGround(): Promise<Ground> {
   const p = positionWorld.xz as Vec2
   const nearUv = areaUv(p, NEAR)
   const edge = max(abs(nearUv.x.sub(0.5)), abs(nearUv.y.sub(0.5))) as Node<'float'>
-  // Bordes comidos por el pasto, no cortados con regla.
-  const wobble = vec2(mx_noise_float(p.mul(2.3)), mx_noise_float(p.mul(2.3).add(40))).mul(0.07)
+  // Bordes apenas comidos por el pasto, no cortados con regla.
+  const wobble = vec2(mx_noise_float(p.mul(2.3)), mx_noise_float(p.mul(2.3).add(40))).mul(0.028)
   const masks = mix(texture(near, areaUv(p.add(wobble), NEAR)), texture(far, areaUv(p, FAR)), step(0.498, edge)).rgb
 
   const material = new MeshLambertNodeMaterial()
@@ -71,6 +71,9 @@ export async function createGround(): Promise<Ground> {
   color = mix(color, asphalt(p), smoothstep(0.35, 0.65, masks.r))
   color = mix(color, slabs(p), smoothstep(0.35, 0.65, masks.g))
   color = mix(color, pavers(p), smoothstep(0.35, 0.65, masks.b))
+  const both = (a: Node<'float'>, b: Node<'float'>) => smoothstep(0.55, 0.75, a.mul(b))
+  color = mix(color, openPavers(p), both(masks.r, masks.g))
+  color = mix(color, tiles(p), both(masks.g, masks.b))
   material.colorNode = color
   const mesh = new Mesh(new PlaneGeometry(5000, 5000).rotateX(-Math.PI / 2), material)
   mesh.receiveShadow = true
@@ -94,12 +97,28 @@ function asphalt(p: Vec2): Vec3 {
   return vec3(0.245, 0.24, 0.23).add(grain).add(stains)
 }
 
-/** Losas de concreto con cintas de ladrillo, como en el sendero principal. */
+/** Losas de concreto escobillado con juntas finas, como en el pasillo de entrada. */
 function slabs(p: Vec2): Vec3 {
   const cell = abs(fract(p.div(2.4)).sub(0.5)).mul(2.4)
-  const band = step(1.08, max(cell.x, cell.y))
-  const base = vec3(0.4, 0.38, 0.345).add(mx_noise_float(p.mul(1.1)).mul(0.045)).add(mx_noise_float(p.mul(24)).mul(0.03))
-  return mix(base, vec3(0.3, 0.145, 0.09).add(mx_noise_float(p.mul(9)).mul(0.03)), band.mul(0.8))
+  const joint = smoothstep(1.17, 1.195, max(cell.x, cell.y))
+  const base = vec3(0.41, 0.395, 0.37).add(mx_noise_float(p.mul(0.9)).mul(0.05)).add(mx_noise_float(p.mul(24)).mul(0.03))
+  return mix(base, vec3(0.2, 0.19, 0.17), joint.mul(0.65))
+}
+
+/** Adoquín calado: rombos de concreto con pasto en los huecos. */
+function openPavers(p: Vec2): Vec3 {
+  const q = vec2(p.x.add(p.y), p.x.sub(p.y)).div(0.42)
+  const cell = abs(fract(q).sub(0.5))
+  const hole = smoothstep(0.34, 0.28, max(cell.x, cell.y))
+  return mix(vec3(0.36, 0.345, 0.32).add(mx_noise_float(p.mul(14)).mul(0.04)), vec3(0.115, 0.15, 0.05), hole.mul(0.85))
+}
+
+/** Baldosa roja del corredor del Bloque A. */
+function tiles(p: Vec2): Vec3 {
+  const q = p.div(0.33)
+  const cell = abs(fract(q).sub(0.5))
+  const tone = mx_noise_float(q.floor().mul(3.1)).mul(0.03)
+  return mix(vec3(0.3, 0.075, 0.05).add(tone), vec3(0.2, 0.12, 0.09), smoothstep(0.46, 0.49, max(cell.x, cell.y)))
 }
 
 function pavers(p: Vec2): Vec3 {

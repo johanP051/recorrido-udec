@@ -9,6 +9,7 @@ Se diseña desde el inicio para que también la use una persona ciega: todo lo q
 - `src/ui/`: entradas, avisos, voz y sonido. Todo lo que se dice pasa por `Announcer`.
 - `src/campus/osm.json` lo genera `npm run datos`. No se edita a mano.
 - `structures.ts`: canchas, gradas, rampa, cafetería y laboratorio. `obstacles.ts`: todo lo que detiene al `Walker`.
+- `entrance.ts`: plaza, reja, escultura, setos, carros y mobiliario de la entrada. Lo que no sigue la regla general de muros va en `render/facades.ts`.
 - Las fotos del usuario van en `referencias/` (fuera de git: salen personas). `capturas/vistas/` la reescribe la herramienta.
 - Los edificios se arman con rectángulos en ejes propios (`Frame`: `u` y `v`), en `buildings.ts`.
 
@@ -29,6 +30,7 @@ Las pruebas no reemplazan probarlo con personas ciegas.
 - Hojas en `DoubleSide`: usa `normalViewGeometry`, o la cara trasera sale negra.
 - Muchas mallas sueltas bajan los cuadros a la mitad: lo quieto pasa por `fuse()` en `pieces.ts`.
 - La sombra se dibuja una sola vez (`autoUpdate = false`). Si algo que proyecta sombra se mueve, hay que cambiarlo.
+- `fuse()` conserva solo posición, normal y uv: toda geometría quieta necesita uv.
 - `?webgpu` activa WebGPU; en Chrome sobre Linux dio problemas en el proyecto anterior.
 
 ## Parámetros de la URL

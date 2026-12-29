@@ -1,5 +1,5 @@
 import { BufferAttribute, BufferGeometry, DoubleSide, InstancedBufferAttribute, Mesh, MeshLambertNodeMaterial, type Node } from 'three/webgpu'
-import { cameraPosition, cos, instancedBufferAttribute, length, mix, mod, positionGeometry, sin, smoothstep, time, varying, vec2, vec3 } from 'three/tsl'
+import { cameraPosition, cos, instancedBufferAttribute, length, mix, mod, normalViewGeometry, positionGeometry, sin, smoothstep, time, varying, vec2, vec3 } from 'three/tsl'
 import { createRng } from '../campus/rng.ts'
 import { grassColor, type Ground } from './ground.ts'
 
@@ -29,6 +29,9 @@ export function createGrass(count: number, hardness: Ground['hardness']): Mesh {
     root.y.sub(sin(blade.z).mul(across)).add(cos(blade.z).mul(lean)),
   )
   material.colorNode = varying(grassColor(vec2(root))).mul(mix(0.75, 2.3, t)).mul(varying(blade.w).mul(0.4).add(0.6))
+
+  // Sin esto, la cara trasera de cada hoja sale negra.
+  material.normalNode = normalViewGeometry
 
   const geometry = new BufferGeometry()
   const w = 0.0045

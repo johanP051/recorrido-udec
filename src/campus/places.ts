@@ -1,7 +1,8 @@
 import { BUILDINGS, volumeOutline } from './buildings.ts'
 import { circle, closestOnEdge, contains, distance, pt, toWorld, type Point } from './geo.ts'
+import { PLAZA, STATUE, statueOutline } from './entrance.ts'
 import { BLEACHERS, CAFETERIA, corners, COURTS, COURTS_OUTLINE, LAB, LIBRARY_DOOR, ZIGZAG } from './structures.ts'
-import { PLAZA, outline } from './terrain.ts'
+import { outline } from './terrain.ts'
 
 export interface Place {
   id: string
@@ -20,11 +21,13 @@ const outlinesOf = (id: string) => byId(id).volumes.map((v) => volumeOutline(byI
 const spotOnB = (u: number, v: number, radius = 1.5) => [circle(toWorld(byId('bloque-b').frame, u, v), radius, 8)]
 
 export const PLACES: Place[] = [
-  { id: 'porteria-peatonal', name: 'Portería peatonal', detail: 'Plazoleta redonda por donde se entra a pie desde la Avenida Calle 15.',
-    outlines: [circle(PLAZA.center, PLAZA.radius)], arrival: pt(46, 2) },
+  { id: 'porteria-peatonal', name: 'Portería peatonal', detail: 'Plazoleta redonda de ladrillo, con reja y una carpa de registro. Por aquí se entra a pie desde la Avenida Calle 15.',
+    outlines: [circle(PLAZA.center, PLAZA.radius)], arrival: pt(46.5, 1.6) },
+  { id: 'escultura', name: 'Escultura', detail: 'Al norte de la plazoleta, sobre un pedestal alto. Una figura de pie levanta un brazo ante un ala de láminas oxidadas y con el otro sostiene a una figura caída.',
+    outlines: [statueOutline()], arrival: pt(STATUE.center.x, STATUE.center.z + 4.2) },
   { id: 'bloque-b', name: 'Bloque B', detail: 'Reúne laboratorios, biblioteca, auditorios, archivo y cafetería. Tiene cuatro niveles y un corredor de columnas en la planta baja.',
     outlines: outlinesOf('bloque-b'), arrival: pt(17, -6.3) },
-  { id: 'bloque-a', name: 'Bloque A', detail: 'Aulas, en cuatro niveles. En su esquina occidental está la torre redonda con la rampa.',
+  { id: 'bloque-a', name: 'Bloque A', detail: 'Aulas, en cuatro niveles. En la fachada sur lleva el nombre de la universidad en letras de metal. En su esquina occidental está la torre redonda con la rampa.',
     outlines: outlinesOf('bloque-a'), arrival: pt(9, -28.2) },
   { id: 'biblioteca', inside: 'bloque-b', name: 'Biblioteca', detail: 'Se entra por la fachada norte del Bloque B, bajo el corredor de columnas. Llega hasta el anexo de techo curvo del costado sur.',
     outlines: [corners(LIBRARY_DOOR)], arrival: toWorld(LIBRARY_DOOR.frame, 14.5, -1.4) },
@@ -46,8 +49,8 @@ export const PLACES: Place[] = [
     outlines: [corners(LAB.site)], arrival: toWorld(LAB.site.frame, -9, -25) },
   { id: 'parqueadero', name: 'Parqueadero', detail: 'Patio de vehículos frente al Bloque Administrativo.',
     outlines: [outline(413717551)], arrival: pt(38, -38) },
-  { id: 'porteria-vehicular', name: 'Portería vehicular', detail: 'Entrada de carros, al oriente.',
-    outlines: [circle(pt(62, -27), 2.5, 10)], arrival: pt(54, -30) },
+  { id: 'porteria-vehicular', name: 'Portería vehicular', detail: 'Entrada de carros, al oriente, con caseta y talanquera.',
+    outlines: [circle(pt(60.5, -30.8), 2.5, 10)], arrival: pt(54, -31.5) },
   { id: 'porteria-motos', name: 'Portería de motocicletas', detail: 'Entrada de motos, al suroriente.',
     outlines: [circle(pt(53.5, 28), 2, 10)], arrival: pt(46, 23) },
 ]

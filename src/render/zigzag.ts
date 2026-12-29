@@ -1,6 +1,6 @@
 import { Group, MeshStandardNodeMaterial } from 'three/webgpu'
 import { ZIGZAG } from '../campus/structures.ts'
-import type { Materials } from './buildings.ts'
+import type { Materials } from './materials.ts'
 import { bar, block, framed } from './pieces.ts'
 
 type P3 = [number, number, number]
