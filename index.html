@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="Maqueta 3D a escala de la sede Facatativá, para recorrer a pie o desde arriba." />
+    <link rel="icon" href="/icono.svg" />
+    <title>Sede Facatativá, maqueta para recorrer</title>
+  </head>
+  <body data-modo="maqueta">
+    <div id="escena" tabindex="0" role="application" aria-describedby="ayuda"
+      aria-label="Recorrido de la sede. Flechas arriba y abajo para caminar, izquierda y derecha para girar, E para saber dónde estás.">
+      <canvas id="lienzo" aria-hidden="true"></canvas>
+    </div>
+    <div id="rotulos" aria-hidden="true"></div>
+
+    <main id="panel">
+      <h1>Sede Facatativá</h1>
+      <p id="entrada">Maqueta a escala de la Universidad de Cundinamarca. Las alturas son estimadas y faltan los interiores.</p>
+      <button id="modo" type="button" disabled>Preparando la maqueta…</button>
+      <button id="donde" type="button">¿Dónde estoy?</button>
+      <label for="ir">Ir a</label>
+      <select id="ir"><option value="">Elige un lugar</option></select>
+      <label class="casilla"><input id="voz" type="checkbox" /> Leer en voz alta</label>
+      <details>
+        <summary>Controles</summary>
+        <dl id="ayuda">
+          <div><dt>Caminar</dt><dd>Flechas arriba y abajo, o W y S</dd></div>
+          <div><dt>Girar</dt><dd>Flechas izquierda y derecha, o arrastrar</dd></div>
+          <div><dt>De lado</dt><dd>A y D</dd></div>
+          <div><dt>Rápido</dt><dd>Mayúsculas</dd></div>
+          <div><dt>¿Dónde estoy?</dt><dd>E</dd></div>
+          <div><dt>Maqueta o a pie</dt><dd>M</dd></div>
+        </dl>
+      </details>
+    </main>
+
+    <p id="aviso" role="status" aria-live="polite"></p>
+    <button id="avanzar" type="button">Avanzar</button>
+    <p id="fuente">Plantas: © <a href="https://www.openstreetmap.org/copyright">colaboradores de OpenStreetMap</a></p>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

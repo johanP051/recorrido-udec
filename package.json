@@ -1,0 +1,26 @@
+{
+  "name": "recorrido-udec",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc && vite build",
+    "preview": "vite preview",
+    "check": "tsc && vitest run tests/campus.test.ts",
+    "test:e2e": "playwright test",
+    "capturar": "node tools/capturar.mjs",
+    "datos": "node tools/extraer-osm.mjs"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.66.1",
+    "@types/three": "^0.188.0",
+    "typescript": "~7.1.2",
+    "vite": "^8.4.5",
+    "vitest": "^5.1.2"
+  },
+  "dependencies": {
+    "@fontsource/atkinson-hyperlegible-next": "^5.0.0",
+    "three": "^0.188.0"
+  }
+}

@@ -1,0 +1,127 @@
+import {
+  BufferAttribute, BufferGeometry, Color, CylinderGeometry, DoubleSide, Euler, Group, InstancedMesh, MeshLambertNodeMaterial,
+  MeshStandardNodeMaterial, Object3D, PlaneGeometry, Vector3, type Material,
+} from 'three/webgpu'
+import { normalViewGeometry, texture, vec3 } from 'three/tsl'
+import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js'
+import { obstacles } from '../campus/buildings.ts'
+import { closestOnEdge, contains, distance, fromPairs, pt, type Point } from '../campus/geo.ts'
+import { createRng } from '../campus/rng.ts'
+import { LOT, surfaceAt } from '../campus/terrain.ts'
+import { frond, leaves } from './textures.ts'
+
+const rng = createRng(2026)
+const between = (a: number, b: number) => a + rng() * (b - a)
+const dummy = new Object3D()
+
+/** Copa hecha de ramilletes. Las normales salen del centro: así la luz la lee como un volumen y no como cartas. */
+function crown(cards: number, radius: Vector3, size: number): BufferGeometry {
+  const parts = Array.from({ length: cards }, () => {
+    const a = rng() * Math.PI * 2
+    const y = between(-0.85, 1)
+    const r = Math.cbrt(between(0.35, 1))
+    const flat = Math.sqrt(Math.max(0, 1 - y * y))
+    const dir = new Vector3(Math.cos(a) * flat, y, Math.sin(a) * flat)
+    const s = size * between(0.75, 1.25)
+    const card = new PlaneGeometry(s, s).applyQuaternion(new Object3D().quaternion.setFromEuler(new Euler(between(0, 6), between(0, 6), between(0, 6))))
+    card.translate(dir.x * r * radius.x, dir.y * r * radius.y, dir.z * r * radius.z)
+    const normal = card.attributes.normal as BufferAttribute
+    const up = dir.clone().add(new Vector3(0, 0.35, 0)).normalize()
+    for (let i = 0; i < normal.count; i++) normal.setXYZ(i, up.x, up.y, up.z)
+    return card
+  })
+  return mergeGeometries(parts)
+}
+
+function palmCrown(): BufferGeometry {
+  return mergeGeometries(Array.from({ length: 20 }, (_, i) => {
+    const length = between(2.5, 3.2)
+    const g = new PlaneGeometry(1.15, length, 2, 7).translate(0, length / 2, 0)
+    const p = g.attributes.position as BufferAttribute
+    const lift = i < 7 ? between(0.9, 1.25) : between(0.15, 0.75)
+    for (let k = 0; k < p.count; k++) {
+      const t = p.getY(k) / length
+      const out = Math.cos(lift) * t * length
+      p.setXYZ(k, p.getX(k), Math.sin(lift) * t * length - t * t * length * 0.62 - Math.abs(p.getX(k)) * 0.35, out)
+    }
+    g.rotateY((i / 20) * Math.PI * 2 * 2.6 + rng())
+    const n = g.attributes.normal as BufferAttribute
+    for (let k = 0; k < n.count; k++) n.setXYZ(k, 0, 1, 0)
+    return g
+  }))
+}
+
+interface Spot extends Point { scale: number; lift?: number }
+
+function plant(group: Group, geometry: BufferGeometry, material: Material, spots: Spot[], tint?: [number, number]): void {
+  const mesh = new InstancedMesh(geometry, material, spots.length)
+  spots.forEach((s, i) => {
+    dummy.position.set(s.x, s.lift ?? 0, s.z)
+    dummy.rotation.y = s.x * 7.3 + s.z * 3.1
+    dummy.scale.setScalar(s.scale)
+    dummy.updateMatrix()
+    mesh.setMatrixAt(i, dummy.matrix)
+    if (tint) mesh.setColorAt(i, new Color(tint[0]).lerp(new Color(tint[1]), rng()))
+  })
+  mesh.castShadow = mesh.receiveShadow = true
+  group.add(mesh)
+}
+
+const free = (p: Point, gap: number): boolean => contains(LOT, p) && surfaceAt(p) === 'pasto'
+  && obstacles().every((o) => !contains(o, p) && distance(closestOnEdge(o, p), p) > gap)
+
+const PALMS = fromPairs([[24, -9.5], [15.5, -12], [6, -13], [-1.5, -15], [38, 6], [40.5, -4.6], [-12, -21.5], [28, 8.5], [55.5, 12.4]])
+const TREES = fromPairs([[21, -13], [12, -15.5], [2.5, -16.5], [-30, -21], [-26, -32], [33, 13], [36, 16.5], [30, 40],
+  [18, 32], [9, 30.5], [1, 25.5], [-6, 22], [-13, 17], [-20, 16], [12, 34], [24, 37], [-46, 0], [-52, -61], [62, -58], [63, -10]])
+
+/** Puntos a lo largo del lindero, con salto en las entradas. */
+function alongLot(from: number, to: number, step: number, inset: number): Point[] {
+  const points: Point[] = []
+  for (let i = from; i < to; i++) {
+    const [a, b] = [LOT[i % LOT.length], LOT[(i + 1) % LOT.length]]
+    const length = distance(a, b)
+    const [nx, nz] = [-(b.z - a.z) / length, (b.x - a.x) / length]
+    for (let d = step / 2; d < length; d += step) {
+      const t = d / length
+      const p = pt(a.x + (b.x - a.x) * t + nx * inset, a.z + (b.z - a.z) * t + nz * inset)
+      if (contains(LOT, p) && surfaceAt(p) === 'pasto') points.push(p)
+    }
+  }
+  return points
+}
+
+export function createPlants(): Group {
+  const group = new Group()
+  const leafMap = leaves()
+  const foliage = new MeshLambertNodeMaterial({ map: leafMap, alphaTest: 0.45, side: DoubleSide })
+  const palmMap = frond()
+  const palmLeaf = new MeshLambertNodeMaterial({ map: palmMap, alphaTest: 0.4, side: DoubleSide, color: 0x7f9a4a })
+  // Sin esto, la cara trasera de cada carta invierte la normal y la copa se ve negra.
+  foliage.normalNode = palmLeaf.normalNode = normalViewGeometry
+  // Luz que atraviesa las hojas: evita copas negras a contraluz.
+  foliage.emissiveNode = texture(leafMap).rgb.mul(vec3(0.075, 0.1, 0.022))
+  palmLeaf.emissiveNode = texture(palmMap).rgb.mul(vec3(0.05, 0.07, 0.016))
+  const bark = new MeshStandardNodeMaterial({ color: 0x4a3b2e, roughness: 1 })
+  const palmBark = new MeshStandardNodeMaterial({ color: 0x6a6052, roughness: 1 })
+
+  const trees: Spot[] = TREES.filter((p) => free(p, 1)).map((p) => ({ ...p, scale: between(0.8, 1.25) }))
+  plant(group, new CylinderGeometry(0.1, 0.17, 2.8, 7).translate(0, 1.4, 0), bark, trees)
+  plant(group, crown(150, new Vector3(2, 1.7, 2), 1.15).translate(0, 3.7, 0), foliage, trees, [0x55702f, 0x7f9440])
+
+  const palms: Spot[] = PALMS.filter((p) => free(p, 0.8)).map((p) => ({ ...p, scale: between(0.85, 1.2) }))
+  plant(group, new CylinderGeometry(0.13, 0.2, 5.2, 9).translate(0, 2.6, 0), palmBark, palms)
+  plant(group, palmCrown().translate(0, 5.15, 0), palmLeaf, palms)
+
+  // Costado norte: hilera alta y amarillenta. Sur y occidente: seto espeso.
+  const north: Spot[] = alongLot(1, 3, 2.1, 1.6).map((p) => ({ ...p, scale: between(0.85, 1.25) }))
+  plant(group, crown(120, new Vector3(1.4, 2.3, 1.4), 1).translate(0, 2.2, 0), foliage, north, [0x7d8a35, 0xa7a04a])
+  const hedge: Spot[] = [...alongLot(13, 15, 0.75, 0.7), ...alongLot(11, 13, 0.75, 0.7), ...alongLot(7, 11, 0.75, 0.6)]
+    .map((p) => ({ ...p, scale: between(0.8, 1.1) }))
+  plant(group, crown(42, new Vector3(0.65, 0.95, 0.65), 0.6).translate(0, 0.85, 0), foliage, hedge, [0x3f5a26, 0x64803a])
+
+  const shrubs: Spot[] = Array.from({ length: 900 }, () => pt(between(-45, 60), between(-60, 35)))
+    .filter((p) => free(p, 0.7) && obstacles().some((o) => distance(closestOnEdge(o, p), p) < 2.4)).slice(0, 90)
+    .map((p) => ({ ...p, scale: between(0.45, 0.95) }))
+  plant(group, crown(42, new Vector3(0.65, 0.7, 0.65), 0.55).translate(0, 0.55, 0), foliage, shrubs, [0x466428, 0x86974a])
+  return group
+}
