@@ -1,0 +1,156 @@
+# Guion de las dos versiones. `t` es el texto (subtítulos); `d`, cómo se dicta si la voz lo pronuncia mal.
+# v: n = narración (la maqueta cuenta su historia) · r = voz del recorrido (avisos reales de la maqueta).
+# p = pausa después, en segundos. pan = posición estéreo (-1 izquierda, 1 derecha).
+youtube:
+  - escena: oscuro
+    lineas:
+      - {id: a1, v: r, t: "Estás en Portería peatonal, sobre piso de ladrillo, mirando al occidente.", p: 0.5}
+      - {id: a2, v: r, t: "Cerca: Bloque B, a 23 metros, al frente.", d: "Cerca: Bloque Be, a veintitrés metros, al frente.", p: 0.35}
+      - {id: a3, v: r, pan: -0.8, t: "Portería de motocicletas, a 25 metros, a la izquierda.", d: "Portería de motocicletas, a veinticinco metros, a la izquierda.", p: 0.35}
+      - {id: a4, v: r, pan: 0.8, t: "Parqueadero, a 31 metros, a la derecha.", d: "Parqueadero, a treinta y un metros, a la derecha.", p: 0.9}
+      - {id: a5, v: n, t: "Tu pantalla no se dañó. Así me describo para quien no puede verme.", p: 0.5}
+      - {id: a6, v: n, t: "Ahora sí: abre los ojos.", p: 6.2}
+  - escena: soy
+    lineas:
+      - {id: b1, v: n, t: "Soy una maqueta en tres dimensiones de la sede Facatativá de la Universidad de Cundinamarca. Se camina desde el navegador.", p: 0.5}
+      - {id: b2, v: n, t: "Me construyó una persona conversando con Claude Code, un agente de inteligencia artificial. Tú le pides algo con tus palabras; él busca, escribe el programa y lo prueba.", d: "Me construyó una persona conversando con Clod Coud, un agente de inteligencia artificial. Tú le pides algo con tus palabras; él busca, escribe el programa y lo prueba.", p: 0.6}
+      - {id: b3, v: n, t: "Empezamos sin medidas ni planos en la mano. Y claro, salí mal.", p: 0.4}
+      - {id: b4, v: n, t: "Tuve una terraza que nadie construyó.", p: 0.3}
+      - {id: b5, v: n, t: "Un pasillo pegado al edificio equivocado.", p: 0.3}
+      - {id: b6, v: n, t: "Y una torre con alturas supuestas.", p: 0.6}
+      - {id: b7, v: n, t: "Te cuento cómo me corrigieron, porque ese es el método. Y sirve para cualquier edificio que conozcas.", p: 0.9}
+  - escena: buscar
+    paso: [1, "Busca antes de dibujar"]
+    lineas:
+      - {id: c1, v: n, t: "Paso uno: antes de dibujar, busca.", p: 0.5}
+      - {id: c2, v: n, t: "OpenStreetMap es un mapa del mundo que dibujan voluntarios y que cualquiera puede usar. Yo ya estaba ahí.", d: "Oupen Strit Map es un mapa del mundo que dibujan voluntarios y que cualquiera puede usar. Yo ya estaba ahí.", p: 0.5}
+      - {id: c3, v: n, t: "El lote.", p: 0.75}
+      - {id: c4, v: n, t: "Cuatro edificios.", p: 0.75}
+      - {id: c5, v: n, t: "Las calles.", p: 0.6}
+      - {id: c6, v: n, t: "Los vecinos.", p: 0.7}
+      - {id: c7, v: n, t: "Y no es un dibujo: son puntos con coordenadas. Por eso ya vienen a escala.", p: 0.5}
+      - {id: c8, v: n, t: "La universidad también publica documentos. Uno dice cuántos metros construidos tiene la sede. Guarda ese dato: lo vamos a necesitar.", p: 0.9}
+  - escena: supuesto
+    paso: [2, "Separa lo medido de lo supuesto"]
+    lineas:
+      - {id: d1, v: n, t: "Paso dos: separa lo que sabes de lo que supones.", p: 0.5}
+      - {id: d2, v: n, t: "El mapa dice dónde va cada pared. No dice qué tan alta es.", p: 0.5}
+      - {id: d3, v: n, t: "Los pisos se contaron en fotos. Y la altura de cada piso, tres metros con diez, se supuso.", p: 0.5}
+      - {id: d4, v: n, t: "Suponer no es malo. Lo malo es olvidar que era un supuesto.", p: 0.6}
+      - {id: d5, v: n, t: "Por eso existe un archivo que dice de dónde salió cada cosa. Las plantas: del mapa. Las ventanas: aproximadas.", p: 0.4}
+      - {id: d6, v: n, t: "¿Y esos cerros del fondo? Inventados. Así está escrito: inventados.", p: 0.9}
+  - escena: piezas
+    paso: [3, "Construye con piezas simples"]
+    lineas:
+      - {id: e1, v: n, t: "Paso tres: construye con piezas simples.", p: 0.4}
+      - {id: e2, v: n, t: "El Bloque B parece complicado, pero son cuatro cajas.", d: "El Bloque Be parece complicado, pero son cuatro cajas.", p: 0.2}
+      - {id: e3, v: n, t: "Una. Dos. Tres. Cuatro.", d: "Una. Dos. Tres. Cuatro.", p: 0.6}
+      - {id: e4, v: n, t: "Está girado ocho grados, pero nadie dibuja torcido: se mide derecho, y al final se gira el edificio entero.", p: 0.5}
+      - {id: e5, v: n, t: "Once cajas y un cilindro. Con eso ya están los cuatro edificios y la torre.", p: 0.6}
+      - {id: e6, v: n, t: "Y ahora, por capas.", p: 0.35}
+      - {id: e7, v: n, t: "Los techos.", p: 0.9}
+      - {id: e8, v: n, t: "Las ventanas.", p: 0.9}
+      - {id: e9, v: n, t: "El ladrillo.", p: 1.0}
+      - {id: e10, v: n, t: "El sol.", p: 1.2}
+      - {id: e11, v: n, t: "Y los árboles.", p: 2.0}
+      - {id: e12, v: n, t: "El orden importa. Si la caja está mal puesta, no hay ladrillo que la arregle.", p: 0.9}
+  - escena: comprobar
+    paso: [4, "Comprueba con un dato oficial"]
+    lineas:
+      - {id: f1, v: n, t: "Paso cuatro: compruébate con un número que no hayas usado para construir.", p: 0.4}
+      - {id: f2, v: n, t: "¿Recuerdas los metros construidos? La universidad reporta 6011.", d: "¿Recuerdas los metros construidos? La universidad reporta seis mil once.", p: 0.5}
+      - {id: f3, v: n, t: "Entonces, desármame y suma mis pisos.", p: 1.6}
+      - {id: f4, v: n, t: "Mi primera versión sumaba 5545. Faltaban metros.", d: "Mi primera versión sumaba cinco mil quinientos cuarenta y cinco. Faltaban metros.", p: 0.5}
+      - {id: f5, v: n, t: "La segunda, 6259. Sobraban.", d: "La segunda, seis mil doscientos cincuenta y nueve. Sobraban.", p: 0.5}
+      - {id: f6, v: n, t: "A la biblioteca le habíamos puesto dos pisos, y es de uno solo. Al corregirla quedé en 6045.", d: "A la biblioteca le habíamos puesto dos pisos, y es de uno solo. Al corregirla quedé en seis mil cuarenta y cinco.", p: 0.4}
+      - {id: f7, v: n, t: "Cero coma seis por ciento de diferencia.", p: 0.6}
+      - {id: f8, v: n, t: "Eso no demuestra que todo esté bien. Pero si ese número se aleja, algo se dañó.", p: 0.9}
+  - escena: rayar
+    paso: [5, "Corrige rayando la imagen"]
+    lineas:
+      - {id: g1, v: n, t: "Paso cinco, mi favorito: raya la imagen.", p: 0.4}
+      - {id: g2, v: n, t: "Esta es la terraza de la cafetería. Techo, mesas, bancas rojas. La inteligencia artificial la supuso. No existe.", p: 0.5}
+      - {id: g3, v: n, t: "¿Cómo se corrigió? Con una captura, unas flechas", p: 0.9}
+      - {id: g4, v: n, t: "y una palabra.", p: 2.0}
+      - {id: g5, v: n, t: "La entrada era por acá, bajo la rampa. Y la terraza, afuera.", p: 1.3}
+      - {id: g6, v: n, t: "Ahora el pasillo de entrada. Dos líneas, un garabato", p: 1.6}
+      - {id: g7, v: n, t: "y el pasillo cae en su sitio.", p: 1.8}
+      - {id: g8, v: n, t: "¿La puerta de la biblioteca? Otra flecha.", p: 1.6}
+      - {id: g9, v: n, t: "Nadie tuvo que saber de programación para decir «esto va aquí».", p: 0.9}
+  - escena: foto
+    paso: [6, "Mide con una sola foto"]
+    lineas:
+      - {id: h1, v: n, t: "Paso seis. Este parece magia: medir un edificio con una sola foto.", p: 0.4}
+      - {id: h2, v: n, t: "Esta foto de la torre es real. Nadie anotó desde dónde se tomó.", p: 0.5}
+      - {id: h3, v: n, t: "Pero cada esquina que reconoces es una línea que apunta de vuelta a la cámara. Y hay un solo punto donde todas se juntan.", p: 0.5}
+      - {id: h4, v: n, t: "La primera respuesta fue esta: la cámara, flotando en el aire.", p: 1.5}
+      - {id: h5, v: n, t: "Algo no cuadraba. La pista estaba en el borde de la foto: esa punta oscura era el alero del Bloque B.", d: "Algo no cuadraba. La pista estaba en el borde de la foto: esa punta oscura era el alero del Bloque Be.", p: 0.5}
+      - {id: h6, v: n, t: "Entonces la foto se tomó desde la rampa en zigzag, justo enfrente.", p: 0.8}
+      - {id: h7, v: n, t: "Con la cámara en su lugar, la foto y yo coincidimos.", p: 3.0}
+      - {id: h8, v: n, t: "Y ahora las alturas de la torre se pueden leer.", p: 1.4}
+      - {id: h9, v: n, t: "¿Será cierto? Se probó con el edificio de al lado. La foto dijo doce metros con seis. Yo tenía doce con cuatro. Dos caminos distintos, casi el mismo número.", p: 0.9}
+  - escena: pruebas
+    paso: [7, "Deja pruebas que vigilen"]
+    lineas:
+      - {id: i1, v: n, t: "Paso siete: deja pruebas que vigilen. Una prueba es una pregunta que el computador repite cada vez que algo cambia.", p: 0.5}
+      - {id: i2, v: n, t: "¿Alguien puede atravesar una pared? Salen 48 caminantes, uno en cada dirección.", d: "¿Alguien puede atravesar una pared? Salen cuarenta y ocho caminantes, uno en cada dirección.", p: 3.2}
+      - {id: i3, v: n, t: "Nadie pasó.", p: 0.7}
+      - {id: i4, v: n, t: "¿La rampa de la torre llega a cada piso? No: le sobraba una vuelta.", p: 1.6}
+      - {id: i5, v: n, t: "Y hay un error que no se ve. Se oye. Pedías ir a la cafetería, y yo te decía:", p: 0.4}
+      - {id: i6, v: r, pan: -0.6, t: "Rampa en zigzag, a la izquierda.", p: 0.7}
+      - {id: i7, v: n, t: "Anunciaba al vecino. Si ves la pantalla, es un detalle. Si no la ves, llegaste a otro lugar.", p: 0.25}
+      - {id: i8, v: n, t: "Ahora hay una prueba que se para frente a cada puerta y revisa que yo diga el nombre correcto.", p: 0.33}
+      - {id: i9, v: r, t: "Cafetería. En la planta baja del Bloque B.", d: "Cafetería. En la planta baja del Bloque Be.", p: 0.8}
+  - escena: falta
+    lineas:
+      - {id: j1, v: n, t: "¿Ya estoy terminada? No.", p: 0.5}
+      - {id: j2, v: n, t: "Mis alturas siguen siendo estimadas. Por dentro estoy vacía. Y todavía no me ha probado una persona ciega. Esa es la prueba que más me importa.", p: 1.1}
+  - escena: turno
+    lineas:
+      - {id: k1, v: n, t: "Ahora te toca a ti. Piensa en un edificio que conozcas: tu colegio, tu casa, la biblioteca del barrio.", p: 0.5}
+      - {id: k2, v: n, t: "Busca. Separa. Arma con cajas. Comprueba. Raya. Mide. Y deja pruebas.", d: "Busca. Separa. Arma con cajas. Comprueba. Raya. Mide. Y deja pruebas.", p: 0.6}
+      - {id: k3, v: n, t: "Para empezar, pídeselo así a Claude Code:", d: "Para empezar, pídeselo así a Clod Coud:", p: 0.4}
+      - {id: k4, v: n, t: "«Quiero una maqueta 3D de este edificio, para recorrerla en el navegador.", d: "Quiero una maqueta tres de de este edificio, para recorrerla en el navegador.", p: 0.25}
+      - {id: k5, v: n, t: "Antes de modelar, busca su contorno en OpenStreetMap y los documentos públicos que existan.", d: "Antes de modelar, busca su contorno en Oupen Strit Map, y los documentos públicos que existan.", p: 0.25}
+      - {id: k6, v: n, t: "Anota en un archivo qué está medido y qué es supuesto.", p: 0.25}
+      - {id: k7, v: n, t: "Empieza con cajas a escala, muéstrame una captura y espera mis correcciones».", d: "Empieza con cajas a escala, muéstrame una captura, y espera mis correcciones.", p: 0.6}
+      - {id: k8, v: n, t: "Lo dejamos en la descripción, para copiar y pegar.", p: 1.2}
+  - escena: cierre
+    lineas:
+      - {id: l1, v: n, t: "Y antes de irte, cierra los ojos un segundo.", p: 1.6}
+      - {id: l2, v: r, t: "Estás en un lugar que conoces, mirando al frente.", p: 0.9}
+      - {id: l3, v: r, t: "¿Qué hay cerca?", p: 7.0}
+reel:
+  - escena: gancho
+    lineas:
+      - {id: r1, v: n, t: "Esta terraza no existe.", p: 0.25}
+      - {id: r2, v: n, t: "La inventó una inteligencia artificial.", p: 0.35}
+  - escena: quien
+    lineas:
+      - {id: r3, v: n, t: "Soy la maqueta 3D de una universidad. Me hicieron conversando con Claude Code, sin medidas en la mano.", d: "Soy la maqueta tres de, de una universidad. Me hicieron conversando con Clod Coud, sin medidas en la mano.", p: 0.25}
+      - {id: r4, v: n, t: "Salí con errores. Mira cómo se arreglan.", p: 0.35}
+  - escena: raya
+    lineas:
+      - {id: r5, v: n, t: "Uno: raya la imagen.", p: 0.9}
+      - {id: r6, v: n, t: "Unas flechas y una palabra.", p: 0.9}
+      - {id: r7, v: n, t: "La entrada era bajo la rampa. Terraza, afuera.", p: 0.6}
+  - escena: foto
+    lineas:
+      - {id: r8, v: n, t: "Dos: mide con una foto.", p: 0.3}
+      - {id: r9, v: n, t: "Encuentra desde dónde se tomó", p: 1.0}
+      - {id: r10, v: n, t: "y la foto y la maqueta encajan.", p: 1.7}
+      - {id: r11, v: n, t: "Así salió la altura de la torre.", p: 0.5}
+  - escena: suma
+    lineas:
+      - {id: r12, v: n, t: "Tres: busca un número oficial.", p: 0.3}
+      - {id: r13, v: n, t: "La universidad reporta 6011 metros construidos. Mis pisos suman 6045.", d: "La universidad reporta seis mil once metros construidos. Mis pisos suman seis mil cuarenta y cinco.", p: 0.6}
+  - escena: ojos
+    lineas:
+      - {id: r14, v: n, t: "Y cuatro: cierra los ojos.", p: 0.8}
+      - {id: r15, v: r, pan: -0.5, t: "Rampa en zigzag, a la izquierda.", p: 0.5}
+      - {id: r16, v: n, t: "Pediste la cafetería, y te anuncié al vecino. Ese error solo se oye. Ahora una prueba lo vigila.", p: 0.5}
+      - {id: r17, v: r, t: "Cafetería. En la planta baja del Bloque B.", d: "Cafetería. En la planta baja del Bloque Be.", p: 0.5}
+  - escena: turno
+    lineas:
+      - {id: r18, v: n, t: "Ahora tú. Elige un edificio, busca su contorno en OpenStreetMap, pide cajas a escala", d: "Ahora tú. Elige un edificio, busca su contorno en Oupen Strit Map, pide cajas a escala.", p: 0.3}
+      - {id: r19, v: n, t: "y raya todo lo que no exista.", p: 1.6}

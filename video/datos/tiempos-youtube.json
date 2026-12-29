@@ -1,0 +1,4932 @@
+{
+ "duracion": 464.228,
+ "escenas": [
+  {
+   "escena": "oscuro",
+   "paso": null,
+   "ini": 0,
+   "fin": 35.517
+  },
+  {
+   "escena": "soy",
+   "paso": null,
+   "ini": 35.517,
+   "fin": 76.97
+  },
+  {
+   "escena": "buscar",
+   "paso": [
+    1,
+    "Busca antes de dibujar"
+   ],
+   "ini": 76.97,
+   "fin": 110.15
+  },
+  {
+   "escena": "supuesto",
+   "paso": [
+    2,
+    "Separa lo medido de lo supuesto"
+   ],
+   "ini": 110.15,
+   "fin": 144.538
+  },
+  {
+   "escena": "piezas",
+   "paso": [
+    3,
+    "Construye con piezas simples"
+   ],
+   "ini": 144.538,
+   "fin": 187.488
+  },
+  {
+   "escena": "comprobar",
+   "paso": [
+    4,
+    "Comprueba con un dato oficial"
+   ],
+   "ini": 187.488,
+   "fin": 229.708
+  },
+  {
+   "escena": "rayar",
+   "paso": [
+    5,
+    "Corrige rayando la imagen"
+   ],
+   "ini": 229.708,
+   "fin": 276.427
+  },
+  {
+   "escena": "foto",
+   "paso": [
+    6,
+    "Mide con una sola foto"
+   ],
+   "ini": 276.427,
+   "fin": 336.884
+  },
+  {
+   "escena": "pruebas",
+   "paso": [
+    7,
+    "Deja pruebas que vigilen"
+   ],
+   "ini": 336.884,
+   "fin": 389.902
+  },
+  {
+   "escena": "falta",
+   "paso": null,
+   "ini": 389.902,
+   "fin": 404.099
+  },
+  {
+   "escena": "turno",
+   "paso": null,
+   "ini": 404.099,
+   "fin": 447.22
+  },
+  {
+   "escena": "cierre",
+   "paso": null,
+   "ini": 447.22,
+   "fin": 464.228
+  }
+ ],
+ "lineas": [
+  {
+   "id": "a1",
+   "v": "r",
+   "pan": 0,
+   "t": "Estás en Portería peatonal, sobre piso de ladrillo, mirando al occidente.",
+   "ini": 2.6,
+   "fin": 8.018,
+   "wav": "a1-465145d7.wav",
+   "pal": [
+    [
+     "Estás",
+     2.6
+    ],
+    [
+     "en",
+     2.98
+    ],
+    [
+     "Portería",
+     3.12
+    ],
+    [
+     "peatonal,",
+     3.64
+    ],
+    [
+     "sobre",
+     4.44
+    ],
+    [
+     "piso",
+     4.94
+    ],
+    [
+     "de",
+     5.34
+    ],
+    [
+     "ladrillo,",
+     5.54
+    ],
+    [
+     "mirando",
+     6.52
+    ],
+    [
+     "al",
+     7.0
+    ],
+    [
+     "occidente.",
+     7.12
+    ]
+   ],
+   "oido": "0.99 Estás en portería peatonal, sobrepiso del ladrillo, mirando al occidente."
+  },
+  {
+   "id": "a2",
+   "v": "r",
+   "pan": 0,
+   "t": "Cerca: Bloque B, a 23 metros, al frente.",
+   "ini": 8.518,
+   "fin": 12.709,
+   "wav": "a2-3e1f31e3.wav",
+   "pal": [
+    [
+     "Cerca:",
+     8.518
+    ],
+    [
+     "Bloque",
+     9.438
+    ],
+    [
+     "B,",
+     9.758
+    ],
+    [
+     "a",
+     10.418
+    ],
+    [
+     "23",
+     10.578
+    ],
+    [
+     "metros,",
+     10.898
+    ],
+    [
+     "al",
+     11.458
+    ],
+    [
+     "frente.",
+     12.118
+    ]
+   ],
+   "oido": "0.95 Seca, bloque B, a 23 metros al frente."
+  },
+  {
+   "id": "a3",
+   "v": "r",
+   "pan": -0.8,
+   "t": "Portería de motocicletas, a 25 metros, a la izquierda.",
+   "ini": 13.059,
+   "fin": 17.536,
+   "wav": "a3-7f1cff90.wav",
+   "pal": [
+    [
+     "Portería",
+     13.059
+    ],
+    [
+     "de",
+     13.599
+    ],
+    [
+     "motocicletas,",
+     13.719
+    ],
+    [
+     "a",
+     14.699
+    ],
+    [
+     "25",
+     15.059
+    ],
+    [
+     "metros,",
+     15.499
+    ],
+    [
+     "a",
+     16.119
+    ],
+    [
+     "la",
+     16.619
+    ],
+    [
+     "izquierda.",
+     16.719
+    ]
+   ],
+   "oido": "1.00 portería de motocicletas a 25 metros a la izquierda."
+  },
+  {
+   "id": "a4",
+   "v": "r",
+   "pan": 0.8,
+   "t": "Parqueadero, a 31 metros, a la derecha.",
+   "ini": 17.886,
+   "fin": 21.585,
+   "wav": "a4-36695d83.wav",
+   "pal": [
+    [
+     "Parqueadero,",
+     17.886
+    ],
+    [
+     "a",
+     18.606
+    ],
+    [
+     "31",
+     19.086
+    ],
+    [
+     "metros,",
+     19.686
+    ],
+    [
+     "a",
+     20.286
+    ],
+    [
+     "la",
+     20.866
+    ],
+    [
+     "derecha.",
+     20.946
+    ]
+   ],
+   "oido": "1.00 parqueadero a 31 metros a la derecha."
+  },
+  {
+   "id": "a5",
+   "v": "n",
+   "pan": 0,
+   "t": "Tu pantalla no se dañó. Así me describo para quien no puede verme.",
+   "ini": 22.485,
+   "fin": 26.758,
+   "wav": "a5-22d91bef.wav",
+   "pal": [
+    [
+     "Tu",
+     22.485
+    ],
+    [
+     "pantalla",
+     22.585
+    ],
+    [
+     "no",
+     22.945
+    ],
+    [
+     "se",
+     23.265
+    ],
+    [
+     "dañó.",
+     23.405
+    ],
+    [
+     "Así",
+     24.205
+    ],
+    [
+     "me",
+     24.505
+    ],
+    [
+     "describo",
+     24.725
+    ],
+    [
+     "para",
+     25.225
+    ],
+    [
+     "quien",
+     25.425
+    ],
+    [
+     "no",
+     25.645
+    ],
+    [
+     "puede",
+     25.865
+    ],
+    [
+     "verme.",
+     26.145
+    ]
+   ],
+   "oido": "1.00 Tu pantalla no se daño. Así me describo para quien no puede verme."
+  },
+  {
+   "id": "a6",
+   "v": "n",
+   "pan": 0,
+   "t": "Ahora sí: abre los ojos.",
+   "ini": 27.258,
+   "fin": 29.317,
+   "wav": "a6-2cd62e5a.wav",
+   "pal": [
+    [
+     "Ahora",
+     27.258
+    ],
+    [
+     "sí:",
+     27.558
+    ],
+    [
+     "abre",
+     28.238
+    ],
+    [
+     "los",
+     28.398
+    ],
+    [
+     "ojos.",
+     28.598
+    ]
+   ],
+   "oido": "1.00 Ahora sí, abre los ojos."
+  },
+  {
+   "id": "b1",
+   "v": "n",
+   "pan": 0,
+   "t": "Soy una maqueta en tres dimensiones de la sede Facatativá de la Universidad de Cundinamarca. Se camina desde el navegador.",
+   "ini": 35.517,
+   "fin": 42.901,
+   "wav": "b1-f19d9680.wav",
+   "pal": [
+    [
+     "Soy",
+     35.517
+    ],
+    [
+     "una",
+     35.757
+    ],
+    [
+     "maqueta",
+     35.977
+    ],
+    [
+     "en",
+     36.457
+    ],
+    [
+     "tres",
+     36.577
+    ],
+    [
+     "dimensiones",
+     36.797
+    ],
+    [
+     "de",
+     37.617
+    ],
+    [
+     "la",
+     37.697
+    ],
+    [
+     "sede",
+     37.797
+    ],
+    [
+     "Facatativá",
+     38.057
+    ],
+    [
+     "de",
+     38.757
+    ],
+    [
+     "la",
+     38.957
+    ],
+    [
+     "Universidad",
+     39.057
+    ],
+    [
+     "de",
+     39.797
+    ],
+    [
+     "Cundinamarca.",
+     39.937
+    ],
+    [
+     "Se",
+     41.077
+    ],
+    [
+     "camina",
+     41.337
+    ],
+    [
+     "desde",
+     41.757
+    ],
+    [
+     "el",
+     41.937
+    ],
+    [
+     "navegador.",
+     42.137
+    ]
+   ],
+   "oido": "1.00 Soy una maqueta en tres dimensiones de la sede facatativa de la Universidad de Cundinamarca. Se camina desde el navegador."
+  },
+  {
+   "id": "b2",
+   "v": "n",
+   "pan": 0,
+   "t": "Me construyó una persona conversando con Claude Code, un agente de inteligencia artificial. Tú le pides algo con tus palabras; él busca, escribe el programa y lo prueba.",
+   "ini": 43.401,
+   "fin": 55.323,
+   "wav": "b2-66a5bb72.wav",
+   "pal": [
+    [
+     "Me",
+     43.401
+    ],
+    [
+     "construyó",
+     43.541
+    ],
+    [
+     "una",
+     44.101
+    ],
+    [
+     "persona",
+     44.241
+    ],
+    [
+     "conversando",
+     44.641
+    ],
+    [
+     "con",
+     45.381
+    ],
+    [
+     "Claude",
+     45.641
+    ],
+    [
+     "Code,",
+     46.161
+    ],
+    [
+     "un",
+     46.821
+    ],
+    [
+     "agente",
+     46.901
+    ],
+    [
+     "de",
+     47.301
+    ],
+    [
+     "inteligencia",
+     47.461
+    ],
+    [
+     "artificial.",
+     48.121
+    ],
+    [
+     "Tú",
+     49.221
+    ],
+    [
+     "le",
+     49.341
+    ],
+    [
+     "pides",
+     49.521
+    ],
+    [
+     "algo",
+     49.841
+    ],
+    [
+     "con",
+     50.881
+    ],
+    [
+     "tus",
+     50.981
+    ],
+    [
+     "palabras;",
+     51.141
+    ],
+    [
+     "él",
+     52.101
+    ],
+    [
+     "busca,",
+     52.241
+    ],
+    [
+     "escribe",
+     53.101
+    ],
+    [
+     "el",
+     53.581
+    ],
+    [
+     "programa",
+     53.721
+    ],
+    [
+     "y",
+     54.161
+    ],
+    [
+     "lo",
+     54.661
+    ],
+    [
+     "prueba.",
+     54.781
+    ]
+   ],
+   "oido": "0.98 Me construyó una persona conversando con Club, Code, un agente de inteligencia artificial. Tú le pides algo, con tus palabras, él busca, escribe el programa y lo prueba."
+  },
+  {
+   "id": "b3",
+   "v": "n",
+   "pan": 0,
+   "t": "Empezamos sin medidas ni planos en la mano. Y claro, salí mal.",
+   "ini": 55.923,
+   "fin": 60.685,
+   "wav": "b3-6f7d0293.wav",
+   "pal": [
+    [
+     "Empezamos",
+     55.923
+    ],
+    [
+     "sin",
+     56.483
+    ],
+    [
+     "medidas",
+     56.743
+    ],
+    [
+     "ni",
+     57.103
+    ],
+    [
+     "planos",
+     57.423
+    ],
+    [
+     "en",
+     57.943
+    ],
+    [
+     "la",
+     58.103
+    ],
+    [
+     "mano.",
+     58.203
+    ],
+    [
+     "Y",
+     58.963
+    ],
+    [
+     "claro,",
+     59.043
+    ],
+    [
+     "salí",
+     59.843
+    ],
+    [
+     "mal.",
+     60.223
+    ]
+   ],
+   "oido": "1.00 Empezamos sin medidas ni planos en la mano, y claro, salí mal."
+  },
+  {
+   "id": "b4",
+   "v": "n",
+   "pan": 0,
+   "t": "Tuve una terraza que nadie construyó.",
+   "ini": 61.085,
+   "fin": 63.361,
+   "wav": "b4-58f86bb4.wav",
+   "pal": [
+    [
+     "Tuve",
+     61.085
+    ],
+    [
+     "una",
+     61.365
+    ],
+    [
+     "terraza",
+     61.565
+    ],
+    [
+     "que",
+     62.065
+    ],
+    [
+     "nadie",
+     62.205
+    ],
+    [
+     "construyó.",
+     62.485
+    ]
+   ],
+   "oido": "1.00 Tuve una terraza que nadie construyó."
+  },
+  {
+   "id": "b5",
+   "v": "n",
+   "pan": 0,
+   "t": "Un pasillo pegado al edificio equivocado.",
+   "ini": 63.661,
+   "fin": 66.897,
+   "wav": "b5-ce532389.wav",
+   "pal": [
+    [
+     "Un",
+     63.661
+    ],
+    [
+     "pasillo",
+     63.821
+    ],
+    [
+     "pegado",
+     64.281
+    ],
+    [
+     "al",
+     64.821
+    ],
+    [
+     "edificio",
+     65.061
+    ],
+    [
+     "equivocado.",
+     65.821
+    ]
+   ],
+   "oido": "1.00 un pasillo pegado al edificio equivocado."
+  },
+  {
+   "id": "b6",
+   "v": "n",
+   "pan": 0,
+   "t": "Y una torre con alturas supuestas.",
+   "ini": 67.197,
+   "fin": 69.319,
+   "wav": "b6-7011f1da.wav",
+   "pal": [
+    [
+     "Y",
+     67.197
+    ],
+    [
+     "una",
+     67.337
+    ],
+    [
+     "torre",
+     67.497
+    ],
+    [
+     "con",
+     67.877
+    ],
+    [
+     "alturas",
+     68.017
+    ],
+    [
+     "supuestas.",
+     68.477
+    ]
+   ],
+   "oido": "1.00 y una torre con alturas supuestas."
+  },
+  {
+   "id": "b7",
+   "v": "n",
+   "pan": 0,
+   "t": "Te cuento cómo me corrigieron, porque ese es el método. Y sirve para cualquier edificio que conozcas.",
+   "ini": 69.919,
+   "fin": 76.07,
+   "wav": "b7-3591f9c5.wav",
+   "pal": [
+    [
+     "Te",
+     69.919
+    ],
+    [
+     "cuento",
+     70.039
+    ],
+    [
+     "cómo",
+     70.379
+    ],
+    [
+     "me",
+     70.619
+    ],
+    [
+     "corrigieron,",
+     70.799
+    ],
+    [
+     "porque",
+     71.359
+    ],
+    [
+     "ese",
+     71.759
+    ],
+    [
+     "es",
+     72.099
+    ],
+    [
+     "el",
+     72.479
+    ],
+    [
+     "método.",
+     72.619
+    ],
+    [
+     "Y",
+     73.059
+    ],
+    [
+     "sirve",
+     73.519
+    ],
+    [
+     "para",
+     73.859
+    ],
+    [
+     "cualquier",
+     74.039
+    ],
+    [
+     "edificio",
+     74.359
+    ],
+    [
+     "que",
+     75.079
+    ],
+    [
+     "conozcas.",
+     75.199
+    ]
+   ],
+   "oido": "1.00 Te cuento cómo me corrigieron porque ese es el método y sirve para cualquier edificio que conozcas."
+  },
+  {
+   "id": "c1",
+   "v": "n",
+   "pan": 0,
+   "t": "Paso uno: antes de dibujar, busca.",
+   "ini": 76.97,
+   "fin": 79.715,
+   "wav": "c1-690a08af.wav",
+   "pal": [
+    [
+     "Paso",
+     76.97
+    ],
+    [
+     "uno:",
+     77.484
+    ],
+    [
+     "antes",
+     77.87
+    ],
+    [
+     "de",
+     78.15
+    ],
+    [
+     "dibujar,",
+     78.33
+    ],
+    [
+     "busca.",
+     79.21
+    ]
+   ],
+   "oido": "0.92 Paso 1. Antes de dibujar. Busca."
+  },
+  {
+   "id": "c2",
+   "v": "n",
+   "pan": 0,
+   "t": "OpenStreetMap es un mapa del mundo que dibujan voluntarios y que cualquiera puede usar. Yo ya estaba ahí.",
+   "ini": 80.215,
+   "fin": 87.047,
+   "wav": "c2-d22c4775.wav",
+   "pal": [
+    [
+     "OpenStreetMap",
+     80.215
+    ],
+    [
+     "es",
+     81.255
+    ],
+    [
+     "un",
+     81.455
+    ],
+    [
+     "mapa",
+     81.655
+    ],
+    [
+     "del",
+     81.935
+    ],
+    [
+     "mundo",
+     82.155
+    ],
+    [
+     "que",
+     82.395
+    ],
+    [
+     "dibujan",
+     82.615
+    ],
+    [
+     "voluntarios",
+     83.095
+    ],
+    [
+     "y",
+     83.795
+    ],
+    [
+     "que",
+     83.975
+    ],
+    [
+     "cualquiera",
+     84.095
+    ],
+    [
+     "puede",
+     84.635
+    ],
+    [
+     "usar.",
+     84.895
+    ],
+    [
+     "Yo",
+     85.515
+    ],
+    [
+     "ya",
+     85.935
+    ],
+    [
+     "estaba",
+     86.195
+    ],
+    [
+     "ahí.",
+     86.595
+    ]
+   ],
+   "oido": "1.00 OpenStreetMap es un mapa del mundo que dibujan voluntarios y que cualquiera puede usar. Yo ya estaba ahí."
+  },
+  {
+   "id": "c3",
+   "v": "n",
+   "pan": 0,
+   "t": "El lote.",
+   "ini": 87.547,
+   "fin": 88.249,
+   "wav": "c3-b83fb9d5.wav",
+   "pal": [
+    [
+     "El",
+     87.547
+    ],
+    [
+     "lote.",
+     87.707
+    ]
+   ],
+   "oido": "1.00 el lote."
+  },
+  {
+   "id": "c4",
+   "v": "n",
+   "pan": 0,
+   "t": "Cuatro edificios.",
+   "ini": 88.999,
+   "fin": 90.147,
+   "wav": "c4-3f7d18b6.wav",
+   "pal": [
+    [
+     "Cuatro",
+     88.999
+    ],
+    [
+     "edificios.",
+     89.199
+    ]
+   ],
+   "oido": "0.72 4 edificios."
+  },
+  {
+   "id": "c5",
+   "v": "n",
+   "pan": 0,
+   "t": "Las calles.",
+   "ini": 90.897,
+   "fin": 91.787,
+   "wav": "c5-2e145e7d.wav",
+   "pal": [
+    [
+     "Las",
+     90.897
+    ],
+    [
+     "calles.",
+     91.077
+    ]
+   ],
+   "oido": "1.00 las calles."
+  },
+  {
+   "id": "c6",
+   "v": "n",
+   "pan": 0,
+   "t": "Los vecinos.",
+   "ini": 92.387,
+   "fin": 93.321,
+   "wav": "c6-e64c9733.wav",
+   "pal": [
+    [
+     "Los",
+     92.387
+    ],
+    [
+     "vecinos.",
+     92.547
+    ]
+   ],
+   "oido": "1.00 los vecinos."
+  },
+  {
+   "id": "c7",
+   "v": "n",
+   "pan": 0,
+   "t": "Y no es un dibujo: son puntos con coordenadas. Por eso ya vienen a escala.",
+   "ini": 94.021,
+   "fin": 99.183,
+   "wav": "c7-23841e8c.wav",
+   "pal": [
+    [
+     "Y",
+     94.021
+    ],
+    [
+     "no",
+     94.141
+    ],
+    [
+     "es",
+     94.261
+    ],
+    [
+     "un",
+     94.461
+    ],
+    [
+     "dibujo:",
+     94.641
+    ],
+    [
+     "son",
+     95.441
+    ],
+    [
+     "puntos",
+     95.701
+    ],
+    [
+     "con",
+     96.223
+    ],
+    [
+     "coordenadas.",
+     96.484
+    ],
+    [
+     "Por",
+     97.441
+    ],
+    [
+     "eso",
+     97.681
+    ],
+    [
+     "ya",
+     97.881
+    ],
+    [
+     "vienen",
+     98.141
+    ],
+    [
+     "a",
+     98.421
+    ],
+    [
+     "escala.",
+     98.581
+    ]
+   ],
+   "oido": "0.99 y no es un dibujo, son puntos concordenadas, por eso ya vienen a escala."
+  },
+  {
+   "id": "c8",
+   "v": "n",
+   "pan": 0,
+   "t": "La universidad también publica documentos. Uno dice cuántos metros construidos tiene la sede. Guarda ese dato: lo vamos a necesitar.",
+   "ini": 99.683,
+   "fin": 109.25,
+   "wav": "c8-cde23bf3.wav",
+   "pal": [
+    [
+     "La",
+     99.683
+    ],
+    [
+     "universidad",
+     99.803
+    ],
+    [
+     "también",
+     100.603
+    ],
+    [
+     "publica",
+     100.943
+    ],
+    [
+     "documentos.",
+     101.643
+    ],
+    [
+     "Uno",
+     103.003
+    ],
+    [
+     "dice",
+     103.223
+    ],
+    [
+     "cuántos",
+     103.503
+    ],
+    [
+     "metros",
+     104.143
+    ],
+    [
+     "construidos",
+     104.423
+    ],
+    [
+     "tiene",
+     105.343
+    ],
+    [
+     "la",
+     105.643
+    ],
+    [
+     "sede.",
+     105.803
+    ],
+    [
+     "Guarda",
+     106.483
+    ],
+    [
+     "ese",
+     106.923
+    ],
+    [
+     "dato:",
+     107.083
+    ],
+    [
+     "lo",
+     107.883
+    ],
+    [
+     "vamos",
+     107.983
+    ],
+    [
+     "a",
+     108.283
+    ],
+    [
+     "necesitar.",
+     108.443
+    ]
+   ],
+   "oido": "1.00 La universidad también publica documentos, uno dice cuántos metros construidos tiene la sede. Guarda ese dato, lo vamos a necesitar."
+  },
+  {
+   "id": "d1",
+   "v": "n",
+   "pan": 0,
+   "t": "Paso dos: separa lo que sabes de lo que supones.",
+   "ini": 110.15,
+   "fin": 113.056,
+   "wav": "d1-08214f32.wav",
+   "pal": [
+    [
+     "Paso",
+     110.15
+    ],
+    [
+     "dos:",
+     110.63
+    ],
+    [
+     "separa",
+     110.99
+    ],
+    [
+     "lo",
+     111.41
+    ],
+    [
+     "que",
+     111.55
+    ],
+    [
+     "sabes",
+     111.67
+    ],
+    [
+     "de",
+     111.95
+    ],
+    [
+     "lo",
+     112.15
+    ],
+    [
+     "que",
+     112.25
+    ],
+    [
+     "supones.",
+     112.37
+    ]
+   ],
+   "oido": "0.94 Paso 2. Separa lo que sabes de lo que supones."
+  },
+  {
+   "id": "d2",
+   "v": "n",
+   "pan": 0,
+   "t": "El mapa dice dónde va cada pared. No dice qué tan alta es.",
+   "ini": 113.556,
+   "fin": 117.832,
+   "wav": "d2-6b535548.wav",
+   "pal": [
+    [
+     "El",
+     113.556
+    ],
+    [
+     "mapa",
+     113.696
+    ],
+    [
+     "dice",
+     113.896
+    ],
+    [
+     "dónde",
+     114.236
+    ],
+    [
+     "va",
+     114.476
+    ],
+    [
+     "cada",
+     114.796
+    ],
+    [
+     "pared.",
+     115.096
+    ],
+    [
+     "No",
+     115.756
+    ],
+    [
+     "dice",
+     116.136
+    ],
+    [
+     "qué",
+     116.436
+    ],
+    [
+     "tan",
+     116.676
+    ],
+    [
+     "alta",
+     117.036
+    ],
+    [
+     "es.",
+     117.376
+    ]
+   ],
+   "oido": "1.00 El mapa dice dónde va cada pared, no dice qué tan alta es."
+  },
+  {
+   "id": "d3",
+   "v": "n",
+   "pan": 0,
+   "t": "Los pisos se contaron en fotos. Y la altura de cada piso, tres metros con diez, se supuso.",
+   "ini": 118.332,
+   "fin": 124.377,
+   "wav": "d3-b125ef80.wav",
+   "pal": [
+    [
+     "Los",
+     118.332
+    ],
+    [
+     "pisos",
+     118.472
+    ],
+    [
+     "se",
+     118.892
+    ],
+    [
+     "contaron",
+     119.032
+    ],
+    [
+     "en",
+     119.492
+    ],
+    [
+     "fotos.",
+     119.632
+    ],
+    [
+     "Y",
+     119.932
+    ],
+    [
+     "la",
+     120.652
+    ],
+    [
+     "altura",
+     120.772
+    ],
+    [
+     "de",
+     121.012
+    ],
+    [
+     "cada",
+     121.252
+    ],
+    [
+     "piso,",
+     121.492
+    ],
+    [
+     "tres",
+     121.932
+    ],
+    [
+     "metros",
+     122.372
+    ],
+    [
+     "con",
+     122.672
+    ],
+    [
+     "diez,",
+     123.066
+    ],
+    [
+     "se",
+     123.592
+    ],
+    [
+     "supuso.",
+     123.692
+    ]
+   ],
+   "oido": "0.92 Los pisos se contaron en fotos y la altura de cada piso, 3 metros con 10, se supuso."
+  },
+  {
+   "id": "d4",
+   "v": "n",
+   "pan": 0,
+   "t": "Suponer no es malo. Lo malo es olvidar que era un supuesto.",
+   "ini": 124.877,
+   "fin": 129.127,
+   "wav": "d4-f0cd7495.wav",
+   "pal": [
+    [
+     "Suponer",
+     124.877
+    ],
+    [
+     "no",
+     125.337
+    ],
+    [
+     "es",
+     125.577
+    ],
+    [
+     "malo.",
+     125.737
+    ],
+    [
+     "Lo",
+     126.537
+    ],
+    [
+     "malo",
+     126.657
+    ],
+    [
+     "es",
+     126.997
+    ],
+    [
+     "olvidar",
+     127.097
+    ],
+    [
+     "que",
+     127.617
+    ],
+    [
+     "era",
+     127.797
+    ],
+    [
+     "un",
+     128.197
+    ],
+    [
+     "supuesto.",
+     128.377
+    ]
+   ],
+   "oido": "1.00 Suponer no es malo, lo malo es olvidar que era un supuesto."
+  },
+  {
+   "id": "d5",
+   "v": "n",
+   "pan": 0,
+   "t": "Por eso existe un archivo que dice de dónde salió cada cosa. Las plantas: del mapa. Las ventanas: aproximadas.",
+   "ini": 129.727,
+   "fin": 137.946,
+   "wav": "d5-cfabcbaa.wav",
+   "pal": [
+    [
+     "Por",
+     129.727
+    ],
+    [
+     "eso",
+     129.887
+    ],
+    [
+     "existe",
+     130.087
+    ],
+    [
+     "un",
+     130.607
+    ],
+    [
+     "archivo",
+     130.887
+    ],
+    [
+     "que",
+     131.347
+    ],
+    [
+     "dice",
+     131.527
+    ],
+    [
+     "de",
+     131.787
+    ],
+    [
+     "dónde",
+     131.947
+    ],
+    [
+     "salió",
+     132.127
+    ],
+    [
+     "cada",
+     132.587
+    ],
+    [
+     "cosa.",
+     132.807
+    ],
+    [
+     "Las",
+     133.667
+    ],
+    [
+     "plantas:",
+     133.867
+    ],
+    [
+     "del",
+     134.767
+    ],
+    [
+     "mapa.",
+     135.027
+    ],
+    [
+     "Las",
+     135.887
+    ],
+    [
+     "ventanas:",
+     136.007
+    ],
+    [
+     "aproximadas.",
+     136.927
+    ]
+   ],
+   "oido": "1.00 Por eso existe un archivo que dice de dónde salió cada cosa, las plantas, del mapa, las ventanas, aproximadas."
+  },
+  {
+   "id": "d6",
+   "v": "n",
+   "pan": 0,
+   "t": "¿Y esos cerros del fondo? Inventados. Así está escrito: inventados.",
+   "ini": 138.346,
+   "fin": 143.638,
+   "wav": "d6-27bd5c83.wav",
+   "pal": [
+    [
+     "¿Y",
+     138.346
+    ],
+    [
+     "esos",
+     138.506
+    ],
+    [
+     "cerros",
+     138.754
+    ],
+    [
+     "del",
+     139.126
+    ],
+    [
+     "fondo?",
+     139.246
+    ],
+    [
+     "Inventados.",
+     140.026
+    ],
+    [
+     "Así",
+     141.206
+    ],
+    [
+     "está",
+     141.446
+    ],
+    [
+     "escrito:",
+     141.846
+    ],
+    [
+     "inventados.",
+     142.826
+    ]
+   ],
+   "oido": "0.99 y esos ceros del fondo, inventados, así está escrito, inventados."
+  },
+  {
+   "id": "e1",
+   "v": "n",
+   "pan": 0,
+   "t": "Paso tres: construye con piezas simples.",
+   "ini": 144.538,
+   "fin": 147.309,
+   "wav": "e1-017a8c9a.wav",
+   "pal": [
+    [
+     "Paso",
+     144.538
+    ],
+    [
+     "tres:",
+     145.008
+    ],
+    [
+     "construye",
+     145.478
+    ],
+    [
+     "con",
+     146.078
+    ],
+    [
+     "piezas",
+     146.238
+    ],
+    [
+     "simples.",
+     146.658
+    ]
+   ],
+   "oido": "0.92 Paso 3. Construye con piezas simples."
+  },
+  {
+   "id": "e2",
+   "v": "n",
+   "pan": 0,
+   "t": "El Bloque B parece complicado, pero son cuatro cajas.",
+   "ini": 147.709,
+   "fin": 151.209,
+   "wav": "e2-5a95e94e.wav",
+   "pal": [
+    [
+     "El",
+     147.709
+    ],
+    [
+     "Bloque",
+     147.849
+    ],
+    [
+     "B",
+     148.089
+    ],
+    [
+     "parece",
+     148.349
+    ],
+    [
+     "complicado,",
+     148.669
+    ],
+    [
+     "pero",
+     149.689
+    ],
+    [
+     "son",
+     149.829
+    ],
+    [
+     "cuatro",
+     150.109
+    ],
+    [
+     "cajas.",
+     150.469
+    ]
+   ],
+   "oido": "1.00 El bloque B parece complicado, pero son cuatro cajas."
+  },
+  {
+   "id": "e3",
+   "v": "n",
+   "pan": 0,
+   "t": "Una. Dos. Tres. Cuatro.",
+   "ini": 151.409,
+   "fin": 154.126,
+   "wav": "e3-99ff3d6c.wav",
+   "pal": [
+    [
+     "Una.",
+     151.409
+    ],
+    [
+     "Dos.",
+     151.889
+    ],
+    [
+     "Tres.",
+     152.769
+    ],
+    [
+     "Cuatro.",
+     153.509
+    ]
+   ],
+   "oido": "1.00 Una, dos, tres, cuatro."
+  },
+  {
+   "id": "e4",
+   "v": "n",
+   "pan": 0,
+   "t": "Está girado ocho grados, pero nadie dibuja torcido: se mide derecho, y al final se gira el edificio entero.",
+   "ini": 154.726,
+   "fin": 162.557,
+   "wav": "e4-23435415.wav",
+   "pal": [
+    [
+     "Está",
+     154.726
+    ],
+    [
+     "girado",
+     154.966
+    ],
+    [
+     "ocho",
+     155.526
+    ],
+    [
+     "grados,",
+     155.946
+    ],
+    [
+     "pero",
+     156.646
+    ],
+    [
+     "nadie",
+     156.826
+    ],
+    [
+     "dibuja",
+     157.166
+    ],
+    [
+     "torcido:",
+     157.606
+    ],
+    [
+     "se",
+     158.546
+    ],
+    [
+     "mide",
+     158.766
+    ],
+    [
+     "derecho,",
+     159.026
+    ],
+    [
+     "y",
+     159.806
+    ],
+    [
+     "al",
+     160.026
+    ],
+    [
+     "final",
+     160.146
+    ],
+    [
+     "se",
+     160.426
+    ],
+    [
+     "gira",
+     160.626
+    ],
+    [
+     "el",
+     160.946
+    ],
+    [
+     "edificio",
+     161.046
+    ],
+    [
+     "entero.",
+     161.746
+    ]
+   ],
+   "oido": "1.00 Está girado ocho grados, pero nadie dibuja torcido, se mide derecho, y al final se gira el edificio entero."
+  },
+  {
+   "id": "e5",
+   "v": "n",
+   "pan": 0,
+   "t": "Once cajas y un cilindro. Con eso ya están los cuatro edificios y la torre.",
+   "ini": 163.057,
+   "fin": 168.174,
+   "wav": "e5-1ed9f483.wav",
+   "pal": [
+    [
+     "Once",
+     163.057
+    ],
+    [
+     "cajas",
+     163.317
+    ],
+    [
+     "y",
+     163.917
+    ],
+    [
+     "un",
+     164.137
+    ],
+    [
+     "cilindro.",
+     164.257
+    ],
+    [
+     "Con",
+     165.217
+    ],
+    [
+     "eso",
+     165.397
+    ],
+    [
+     "ya",
+     165.617
+    ],
+    [
+     "están",
+     165.857
+    ],
+    [
+     "los",
+     166.157
+    ],
+    [
+     "cuatro",
+     166.324
+    ],
+    [
+     "edificios",
+     166.657
+    ],
+    [
+     "y",
+     167.377
+    ],
+    [
+     "la",
+     167.477
+    ],
+    [
+     "torre.",
+     167.577
+    ]
+   ],
+   "oido": "0.88 11 cajas y un cilindro. Con eso ya están los 4 edificios y la torre."
+  },
+  {
+   "id": "e6",
+   "v": "n",
+   "pan": 0,
+   "t": "Y ahora, por capas.",
+   "ini": 168.774,
+   "fin": 170.36,
+   "wav": "e6-ca1be7a4.wav",
+   "pal": [
+    [
+     "Y",
+     168.774
+    ],
+    [
+     "ahora,",
+     168.914
+    ],
+    [
+     "por",
+     169.594
+    ],
+    [
+     "capas.",
+     169.754
+    ]
+   ],
+   "oido": "1.00 y ahora, por capas."
+  },
+  {
+   "id": "e7",
+   "v": "n",
+   "pan": 0,
+   "t": "Los techos.",
+   "ini": 170.71,
+   "fin": 171.546,
+   "wav": "e7-4ee79e5b.wav",
+   "pal": [
+    [
+     "Los",
+     170.71
+    ],
+    [
+     "techos.",
+     170.87
+    ]
+   ],
+   "oido": "1.00 los techos."
+  },
+  {
+   "id": "e8",
+   "v": "n",
+   "pan": 0,
+   "t": "Las ventanas.",
+   "ini": 172.446,
+   "fin": 173.429,
+   "wav": "e8-a7252588.wav",
+   "pal": [
+    [
+     "Las",
+     172.446
+    ],
+    [
+     "ventanas.",
+     172.606
+    ]
+   ],
+   "oido": "1.00 las ventanas."
+  },
+  {
+   "id": "e9",
+   "v": "n",
+   "pan": 0,
+   "t": "El ladrillo.",
+   "ini": 174.329,
+   "fin": 175.195,
+   "wav": "e9-67591963.wav",
+   "pal": [
+    [
+     "El",
+     174.329
+    ],
+    [
+     "ladrillo.",
+     174.489
+    ]
+   ],
+   "oido": "1.00 el ladrillo."
+  },
+  {
+   "id": "e10",
+   "v": "n",
+   "pan": 0,
+   "t": "El sol.",
+   "ini": 176.195,
+   "fin": 176.865,
+   "wav": "e10-60f01394.wav",
+   "pal": [
+    [
+     "El",
+     176.195
+    ],
+    [
+     "sol.",
+     176.355
+    ]
+   ],
+   "oido": "1.00 el sol."
+  },
+  {
+   "id": "e11",
+   "v": "n",
+   "pan": 0,
+   "t": "Y los árboles.",
+   "ini": 178.065,
+   "fin": 179.136,
+   "wav": "e11-258f111a.wav",
+   "pal": [
+    [
+     "Y",
+     178.065
+    ],
+    [
+     "los",
+     178.185
+    ],
+    [
+     "árboles.",
+     178.305
+    ]
+   ],
+   "oido": "1.00 y los árboles."
+  },
+  {
+   "id": "e12",
+   "v": "n",
+   "pan": 0,
+   "t": "El orden importa. Si la caja está mal puesta, no hay ladrillo que la arregle.",
+   "ini": 181.136,
+   "fin": 186.588,
+   "wav": "e12-1373d6cc.wav",
+   "pal": [
+    [
+     "El",
+     181.136
+    ],
+    [
+     "orden",
+     181.296
+    ],
+    [
+     "importa.",
+     181.576
+    ],
+    [
+     "Si",
+     182.596
+    ],
+    [
+     "la",
+     182.816
+    ],
+    [
+     "caja",
+     182.956
+    ],
+    [
+     "está",
+     183.296
+    ],
+    [
+     "mal",
+     183.556
+    ],
+    [
+     "puesta,",
+     183.836
+    ],
+    [
+     "no",
+     184.656
+    ],
+    [
+     "hay",
+     184.804
+    ],
+    [
+     "ladrillo",
+     185.025
+    ],
+    [
+     "que",
+     185.616
+    ],
+    [
+     "la",
+     185.836
+    ],
+    [
+     "arregle.",
+     185.976
+    ]
+   ],
+   "oido": "0.97 El orden importa, si la caja está mal puesta, no da el adrillo que la arregle."
+  },
+  {
+   "id": "f1",
+   "v": "n",
+   "pan": 0,
+   "t": "Paso cuatro: compruébate con un número que no hayas usado para construir.",
+   "ini": 187.488,
+   "fin": 192.124,
+   "wav": "f1-9b28d80a.wav",
+   "pal": [
+    [
+     "Paso",
+     187.488
+    ],
+    [
+     "cuatro:",
+     187.797
+    ],
+    [
+     "compruébate",
+     188.259
+    ],
+    [
+     "con",
+     189.108
+    ],
+    [
+     "un",
+     189.348
+    ],
+    [
+     "número",
+     189.508
+    ],
+    [
+     "que",
+     189.848
+    ],
+    [
+     "no",
+     190.088
+    ],
+    [
+     "hayas",
+     190.288
+    ],
+    [
+     "usado",
+     190.668
+    ],
+    [
+     "para",
+     191.028
+    ],
+    [
+     "construir.",
+     191.248
+    ]
+   ],
+   "oido": "0.92 Paso 4. Compruévate con un número que no hayas usado para construir."
+  },
+  {
+   "id": "f2",
+   "v": "n",
+   "pan": 0,
+   "t": "¿Recuerdas los metros construidos? La universidad reporta 6011.",
+   "ini": 192.524,
+   "fin": 197.466,
+   "wav": "f2-47bf2452.wav",
+   "pal": [
+    [
+     "¿Recuerdas",
+     192.524
+    ],
+    [
+     "los",
+     193.124
+    ],
+    [
+     "metros",
+     193.264
+    ],
+    [
+     "construidos?",
+     193.624
+    ],
+    [
+     "La",
+     194.744
+    ],
+    [
+     "universidad",
+     194.984
+    ],
+    [
+     "reporta",
+     195.704
+    ],
+    [
+     "6011.",
+     196.825
+    ]
+   ],
+   "oido": "0.99 Recuerdas los metros construidos, la Universidad reporta 611."
+  },
+  {
+   "id": "f3",
+   "v": "n",
+   "pan": 0,
+   "t": "Entonces, desármame y suma mis pisos.",
+   "ini": 197.966,
+   "fin": 200.764,
+   "wav": "f3-f40c36ab.wav",
+   "pal": [
+    [
+     "Entonces,",
+     197.966
+    ],
+    [
+     "desármame",
+     198.906
+    ],
+    [
+     "y",
+     199.426
+    ],
+    [
+     "suma",
+     199.586
+    ],
+    [
+     "mis",
+     199.906
+    ],
+    [
+     "pisos.",
+     200.046
+    ]
+   ],
+   "oido": "1.00 Entonces, desármame y suma mis pisos."
+  },
+  {
+   "id": "f4",
+   "v": "n",
+   "pan": 0,
+   "t": "Mi primera versión sumaba 5545. Faltaban metros.",
+   "ini": 202.364,
+   "fin": 207.535,
+   "wav": "f4-501d62e5.wav",
+   "pal": [
+    [
+     "Mi",
+     202.364
+    ],
+    [
+     "primera",
+     202.484
+    ],
+    [
+     "versión",
+     202.804
+    ],
+    [
+     "sumaba",
+     203.224
+    ],
+    [
+     "5545.",
+     205.036
+    ],
+    [
+     "Faltaban",
+     206.244
+    ],
+    [
+     "metros.",
+     206.864
+    ]
+   ],
+   "oido": "1.00 Mi primera versión sumaba 5 .545. Faltaban metros..."
+  },
+  {
+   "id": "f5",
+   "v": "n",
+   "pan": 0,
+   "t": "La segunda, 6259. Sobraban.",
+   "ini": 208.035,
+   "fin": 212.232,
+   "wav": "f5-88d11fe6.wav",
+   "pal": [
+    [
+     "La",
+     208.035
+    ],
+    [
+     "segunda,",
+     208.175
+    ],
+    [
+     "6259.",
+     208.955
+    ],
+    [
+     "Sobraban.",
+     211.335
+    ]
+   ],
+   "oido": "1.00 La segunda, 6259, sobraban."
+  },
+  {
+   "id": "f6",
+   "v": "n",
+   "pan": 0,
+   "t": "A la biblioteca le habíamos puesto dos pisos, y es de uno solo. Al corregirla quedé en 6045.",
+   "ini": 212.732,
+   "fin": 219.947,
+   "wav": "f6-edff45cf.wav",
+   "pal": [
+    [
+     "A",
+     212.732
+    ],
+    [
+     "la",
+     212.852
+    ],
+    [
+     "biblioteca",
+     212.932
+    ],
+    [
+     "le",
+     213.592
+    ],
+    [
+     "habíamos",
+     213.752
+    ],
+    [
+     "puesto",
+     214.172
+    ],
+    [
+     "dos",
+     214.472
+    ],
+    [
+     "pisos,",
+     214.872
+    ],
+    [
+     "y",
+     215.612
+    ],
+    [
+     "es",
+     215.812
+    ],
+    [
+     "de",
+     215.952
+    ],
+    [
+     "uno",
+     216.092
+    ],
+    [
+     "solo.",
+     216.232
+    ],
+    [
+     "Al",
+     216.992
+    ],
+    [
+     "corregirla",
+     217.152
+    ],
+    [
+     "quedé",
+     217.752
+    ],
+    [
+     "en",
+     218.052
+    ],
+    [
+     "6045.",
+     218.172
+    ]
+   ],
+   "oido": "1.00 A la biblioteca le habíamos puesto dos pisos, y es de uno solo, al corregirla que deen 6045."
+  },
+  {
+   "id": "f7",
+   "v": "n",
+   "pan": 0,
+   "t": "Cero coma seis por ciento de diferencia.",
+   "ini": 220.347,
+   "fin": 222.931,
+   "wav": "f7-4618a676.wav",
+   "pal": [
+    [
+     "Cero",
+     220.347
+    ],
+    [
+     "coma",
+     220.595
+    ],
+    [
+     "seis",
+     220.842
+    ],
+    [
+     "por",
+     221.09
+    ],
+    [
+     "ciento",
+     221.276
+    ],
+    [
+     "de",
+     221.647
+    ],
+    [
+     "diferencia.",
+     221.987
+    ]
+   ],
+   "oido": "0.51 0 ,6 % de diferencia."
+  },
+  {
+   "id": "f8",
+   "v": "n",
+   "pan": 0,
+   "t": "Eso no demuestra que todo esté bien. Pero si ese número se aleja, algo se dañó.",
+   "ini": 223.531,
+   "fin": 228.808,
+   "wav": "f8-0a55f7b8.wav",
+   "pal": [
+    [
+     "Eso",
+     223.531
+    ],
+    [
+     "no",
+     223.751
+    ],
+    [
+     "demuestra",
+     223.951
+    ],
+    [
+     "que",
+     224.511
+    ],
+    [
+     "todo",
+     224.631
+    ],
+    [
+     "esté",
+     224.911
+    ],
+    [
+     "bien.",
+     225.211
+    ],
+    [
+     "Pero",
+     225.951
+    ],
+    [
+     "si",
+     226.151
+    ],
+    [
+     "ese",
+     226.351
+    ],
+    [
+     "número",
+     226.571
+    ],
+    [
+     "se",
+     226.831
+    ],
+    [
+     "aleja,",
+     227.111
+    ],
+    [
+     "algo",
+     227.911
+    ],
+    [
+     "se",
+     228.071
+    ],
+    [
+     "dañó.",
+     228.251
+    ]
+   ],
+   "oido": "1.00 Eso no demuestra que todo esté bien, pero si ese número se aleja, algo se daño."
+  },
+  {
+   "id": "g1",
+   "v": "n",
+   "pan": 0,
+   "t": "Paso cinco, mi favorito: raya la imagen.",
+   "ini": 229.708,
+   "fin": 233.26,
+   "wav": "g1-8432736e.wav",
+   "pal": [
+    [
+     "Paso",
+     229.708
+    ],
+    [
+     "cinco,",
+     230.126
+    ],
+    [
+     "mi",
+     230.648
+    ],
+    [
+     "favorito:",
+     230.828
+    ],
+    [
+     "raya",
+     231.668
+    ],
+    [
+     "la",
+     232.428
+    ],
+    [
+     "imagen.",
+     232.568
+    ]
+   ],
+   "oido": "0.90 Paso 5. Mi favorito. Raya. La imagen."
+  },
+  {
+   "id": "g2",
+   "v": "n",
+   "pan": 0,
+   "t": "Esta es la terraza de la cafetería. Techo, mesas, bancas rojas. La inteligencia artificial la supuso. No existe.",
+   "ini": 233.66,
+   "fin": 242.927,
+   "wav": "g2-2c832daa.wav",
+   "pal": [
+    [
+     "Esta",
+     233.66
+    ],
+    [
+     "es",
+     234.0
+    ],
+    [
+     "la",
+     234.28
+    ],
+    [
+     "terraza",
+     234.8
+    ],
+    [
+     "de",
+     235.3
+    ],
+    [
+     "la",
+     235.44
+    ],
+    [
+     "cafetería.",
+     235.54
+    ],
+    [
+     "Techo,",
+     236.6
+    ],
+    [
+     "mesas,",
+     237.28
+    ],
+    [
+     "bancas",
+     237.62
+    ],
+    [
+     "rojas.",
+     238.14
+    ],
+    [
+     "La",
+     239.14
+    ],
+    [
+     "inteligencia",
+     239.22
+    ],
+    [
+     "artificial",
+     239.92
+    ],
+    [
+     "la",
+     241.02
+    ],
+    [
+     "supuso.",
+     241.12
+    ],
+    [
+     "No",
+     242.02
+    ],
+    [
+     "existe.",
+     242.2
+    ]
+   ],
+   "oido": "1.00 Esta es la terraza de la cafetería, techo, mesas bancas rojas, la inteligencia artificial, la supuso, no existe."
+  },
+  {
+   "id": "g3",
+   "v": "n",
+   "pan": 0,
+   "t": "¿Cómo se corrigió? Con una captura, unas flechas",
+   "ini": 243.427,
+   "fin": 247.077,
+   "wav": "g3-3eb8416d.wav",
+   "pal": [
+    [
+     "¿Cómo",
+     243.427
+    ],
+    [
+     "se",
+     243.667
+    ],
+    [
+     "corrigió?",
+     243.827
+    ],
+    [
+     "Con",
+     244.787
+    ],
+    [
+     "una",
+     244.947
+    ],
+    [
+     "captura,",
+     245.127
+    ],
+    [
+     "unas",
+     246.107
+    ],
+    [
+     "flechas",
+     246.267
+    ]
+   ],
+   "oido": "1.00 cómo se corrigió, con una captura, unas flechas."
+  },
+  {
+   "id": "g4",
+   "v": "n",
+   "pan": 0,
+   "t": "y una palabra.",
+   "ini": 247.977,
+   "fin": 249.131,
+   "wav": "g4-492b9a09.wav",
+   "pal": [
+    [
+     "y",
+     247.977
+    ],
+    [
+     "una",
+     248.117
+    ],
+    [
+     "palabra.",
+     248.297
+    ]
+   ],
+   "oido": "1.00 y una palabra."
+  },
+  {
+   "id": "g5",
+   "v": "n",
+   "pan": 0,
+   "t": "La entrada era por acá, bajo la rampa. Y la terraza, afuera.",
+   "ini": 251.131,
+   "fin": 256.441,
+   "wav": "g5-4b40ed18.wav",
+   "pal": [
+    [
+     "La",
+     251.131
+    ],
+    [
+     "entrada",
+     251.271
+    ],
+    [
+     "era",
+     251.611
+    ],
+    [
+     "por",
+     252.111
+    ],
+    [
+     "acá,",
+     252.371
+    ],
+    [
+     "bajo",
+     253.191
+    ],
+    [
+     "la",
+     253.511
+    ],
+    [
+     "rampa.",
+     253.851
+    ],
+    [
+     "Y",
+     254.471
+    ],
+    [
+     "la",
+     254.831
+    ],
+    [
+     "terraza,",
+     254.971
+    ],
+    [
+     "afuera.",
+     255.851
+    ]
+   ],
+   "oido": "1.00 La entrada era por acá, bajo la rampa y la terraza, afuera."
+  },
+  {
+   "id": "g6",
+   "v": "n",
+   "pan": 0,
+   "t": "Ahora el pasillo de entrada. Dos líneas, un garabato",
+   "ini": 257.741,
+   "fin": 261.811,
+   "wav": "g6-bce3039d.wav",
+   "pal": [
+    [
+     "Ahora",
+     257.741
+    ],
+    [
+     "el",
+     258.021
+    ],
+    [
+     "pasillo",
+     258.201
+    ],
+    [
+     "de",
+     258.661
+    ],
+    [
+     "entrada.",
+     258.781
+    ],
+    [
+     "Dos",
+     259.721
+    ],
+    [
+     "líneas,",
+     259.901
+    ],
+    [
+     "un",
+     260.881
+    ],
+    [
+     "garabato",
+     261.067
+    ]
+   ],
+   "oido": "0.98 Ahora el pasillo de entrada, dos líneas, un carabato."
+  },
+  {
+   "id": "g7",
+   "v": "n",
+   "pan": 0,
+   "t": "y el pasillo cae en su sitio.",
+   "ini": 263.411,
+   "fin": 265.644,
+   "wav": "g7-aa9a1c53.wav",
+   "pal": [
+    [
+     "y",
+     263.411
+    ],
+    [
+     "el",
+     263.511
+    ],
+    [
+     "pasillo",
+     263.631
+    ],
+    [
+     "cae",
+     264.071
+    ],
+    [
+     "en",
+     264.551
+    ],
+    [
+     "su",
+     264.851
+    ],
+    [
+     "sitio.",
+     265.031
+    ]
+   ],
+   "oido": "1.00 y el pasillo cae en su sitio."
+  },
+  {
+   "id": "g8",
+   "v": "n",
+   "pan": 0,
+   "t": "¿La puerta de la biblioteca? Otra flecha.",
+   "ini": 267.444,
+   "fin": 270.221,
+   "wav": "g8-6e5cbe3a.wav",
+   "pal": [
+    [
+     "¿La",
+     267.444
+    ],
+    [
+     "puerta",
+     267.564
+    ],
+    [
+     "de",
+     267.844
+    ],
+    [
+     "la",
+     268.064
+    ],
+    [
+     "biblioteca?",
+     268.164
+    ],
+    [
+     "Otra",
+     269.304
+    ],
+    [
+     "flecha.",
+     269.484
+    ]
+   ],
+   "oido": "1.00 la puerta de la biblioteca, otra flecha."
+  },
+  {
+   "id": "g9",
+   "v": "n",
+   "pan": 0,
+   "t": "Nadie tuvo que saber de programación para decir «esto va aquí».",
+   "ini": 271.821,
+   "fin": 275.527,
+   "wav": "g9-71dfcf5a.wav",
+   "pal": [
+    [
+     "Nadie",
+     271.821
+    ],
+    [
+     "tuvo",
+     272.181
+    ],
+    [
+     "que",
+     272.461
+    ],
+    [
+     "saber",
+     272.641
+    ],
+    [
+     "de",
+     272.921
+    ],
+    [
+     "programación",
+     273.121
+    ],
+    [
+     "para",
+     273.841
+    ],
+    [
+     "decir",
+     274.141
+    ],
+    [
+     "«esto",
+     274.441
+    ],
+    [
+     "va",
+     274.761
+    ],
+    [
+     "aquí».",
+     275.001
+    ]
+   ],
+   "oido": "1.00 Nadie tuvo que saber de programación para decir esto va aquí."
+  },
+  {
+   "id": "h1",
+   "v": "n",
+   "pan": 0,
+   "t": "Paso seis. Este parece magia: medir un edificio con una sola foto.",
+   "ini": 276.427,
+   "fin": 281.546,
+   "wav": "h1-9562d87c.wav",
+   "pal": [
+    [
+     "Paso",
+     276.427
+    ],
+    [
+     "seis.",
+     276.887
+    ],
+    [
+     "Este",
+     277.347
+    ],
+    [
+     "parece",
+     277.687
+    ],
+    [
+     "magia:",
+     278.007
+    ],
+    [
+     "medir",
+     278.927
+    ],
+    [
+     "un",
+     279.347
+    ],
+    [
+     "edificio",
+     279.527
+    ],
+    [
+     "con",
+     280.147
+    ],
+    [
+     "una",
+     280.367
+    ],
+    [
+     "sola",
+     280.547
+    ],
+    [
+     "foto.",
+     280.847
+    ]
+   ],
+   "oido": "0.95 Paso 6. Este parece magia. Medir un edificio con una sola foto."
+  },
+  {
+   "id": "h2",
+   "v": "n",
+   "pan": 0,
+   "t": "Esta foto de la torre es real. Nadie anotó desde dónde se tomó.",
+   "ini": 281.946,
+   "fin": 286.365,
+   "wav": "h2-aaa0cda1.wav",
+   "pal": [
+    [
+     "Esta",
+     281.946
+    ],
+    [
+     "foto",
+     282.206
+    ],
+    [
+     "de",
+     282.506
+    ],
+    [
+     "la",
+     282.666
+    ],
+    [
+     "torre",
+     282.786
+    ],
+    [
+     "es",
+     283.206
+    ],
+    [
+     "real.",
+     283.566
+    ],
+    [
+     "Nadie",
+     284.366
+    ],
+    [
+     "anotó",
+     284.686
+    ],
+    [
+     "desde",
+     285.146
+    ],
+    [
+     "dónde",
+     285.286
+    ],
+    [
+     "se",
+     285.606
+    ],
+    [
+     "tomó.",
+     285.846
+    ]
+   ],
+   "oido": "1.00 Esta foto de la torre es real, nadie anotó desde donde se tomó."
+  },
+  {
+   "id": "h3",
+   "v": "n",
+   "pan": 0,
+   "t": "Pero cada esquina que reconoces es una línea que apunta de vuelta a la cámara. Y hay un solo punto donde todas se juntan.",
+   "ini": 286.865,
+   "fin": 294.626,
+   "wav": "h3-93ae19d5.wav",
+   "pal": [
+    [
+     "Pero",
+     286.865
+    ],
+    [
+     "cada",
+     287.025
+    ],
+    [
+     "esquina",
+     287.345
+    ],
+    [
+     "que",
+     287.905
+    ],
+    [
+     "reconoces",
+     288.065
+    ],
+    [
+     "es",
+     288.725
+    ],
+    [
+     "una",
+     289.025
+    ],
+    [
+     "línea",
+     289.245
+    ],
+    [
+     "que",
+     289.545
+    ],
+    [
+     "apunta",
+     289.805
+    ],
+    [
+     "de",
+     290.225
+    ],
+    [
+     "vuelta",
+     290.385
+    ],
+    [
+     "a",
+     290.705
+    ],
+    [
+     "la",
+     290.925
+    ],
+    [
+     "cámara.",
+     291.025
+    ],
+    [
+     "Y",
+     291.385
+    ],
+    [
+     "hay",
+     292.045
+    ],
+    [
+     "un",
+     292.205
+    ],
+    [
+     "solo",
+     292.365
+    ],
+    [
+     "punto",
+     292.625
+    ],
+    [
+     "donde",
+     293.025
+    ],
+    [
+     "todas",
+     293.305
+    ],
+    [
+     "se",
+     293.645
+    ],
+    [
+     "juntan.",
+     293.925
+    ]
+   ],
+   "oido": "1.00 Pero cada esquina que reconoces es una línea que apunta de vuelta a la cámara y hay un solo punto donde todas se juntan."
+  },
+  {
+   "id": "h4",
+   "v": "n",
+   "pan": 0,
+   "t": "La primera respuesta fue esta: la cámara, flotando en el aire.",
+   "ini": 295.126,
+   "fin": 299.648,
+   "wav": "h4-aef1b7ae.wav",
+   "pal": [
+    [
+     "La",
+     295.126
+    ],
+    [
+     "primera",
+     295.266
+    ],
+    [
+     "respuesta",
+     295.546
+    ],
+    [
+     "fue",
+     296.206
+    ],
+    [
+     "esta:",
+     296.506
+    ],
+    [
+     "la",
+     297.486
+    ],
+    [
+     "cámara,",
+     297.566
+    ],
+    [
+     "flotando",
+     298.386
+    ],
+    [
+     "en",
+     298.926
+    ],
+    [
+     "el",
+     299.066
+    ],
+    [
+     "aire.",
+     299.186
+    ]
+   ],
+   "oido": "1.00 La primera respuesta fue esta, la cámara, flotando en el aire."
+  },
+  {
+   "id": "h5",
+   "v": "n",
+   "pan": 0,
+   "t": "Algo no cuadraba. La pista estaba en el borde de la foto: esa punta oscura era el alero del Bloque B.",
+   "ini": 301.148,
+   "fin": 308.514,
+   "wav": "h5-630862a6.wav",
+   "pal": [
+    [
+     "Algo",
+     301.148
+    ],
+    [
+     "no",
+     301.428
+    ],
+    [
+     "cuadraba.",
+     301.588
+    ],
+    [
+     "La",
+     302.608
+    ],
+    [
+     "pista",
+     302.788
+    ],
+    [
+     "estaba",
+     303.108
+    ],
+    [
+     "en",
+     304.048
+    ],
+    [
+     "el",
+     304.168
+    ],
+    [
+     "borde",
+     304.268
+    ],
+    [
+     "de",
+     304.608
+    ],
+    [
+     "la",
+     304.728
+    ],
+    [
+     "foto:",
+     304.828
+    ],
+    [
+     "esa",
+     305.528
+    ],
+    [
+     "punta",
+     305.688
+    ],
+    [
+     "oscura",
+     306.088
+    ],
+    [
+     "era",
+     306.808
+    ],
+    [
+     "el",
+     307.108
+    ],
+    [
+     "alero",
+     307.268
+    ],
+    [
+     "del",
+     307.608
+    ],
+    [
+     "Bloque",
+     307.788
+    ],
+    [
+     "B.",
+     308.068
+    ]
+   ],
+   "oido": "1.00 Algo no cuadraba, la pista estaba, en el borde de la foto, esa punta oscura, era el alero del bloque B."
+  },
+  {
+   "id": "h6",
+   "v": "n",
+   "pan": 0,
+   "t": "Entonces la foto se tomó desde la rampa en zigzag, justo enfrente.",
+   "ini": 309.014,
+   "fin": 313.604,
+   "wav": "h6-7e17c440.wav",
+   "pal": [
+    [
+     "Entonces",
+     309.014
+    ],
+    [
+     "la",
+     309.834
+    ],
+    [
+     "foto",
+     309.974
+    ],
+    [
+     "se",
+     310.214
+    ],
+    [
+     "tomó",
+     310.454
+    ],
+    [
+     "desde",
+     310.834
+    ],
+    [
+     "la",
+     310.974
+    ],
+    [
+     "rampa",
+     311.214
+    ],
+    [
+     "en",
+     311.654
+    ],
+    [
+     "zigzag,",
+     311.814
+    ],
+    [
+     "justo",
+     312.494
+    ],
+    [
+     "enfrente.",
+     312.774
+    ]
+   ],
+   "oido": "1.00 Entonces, la foto se tomó desde la rampa en zigzag, justo enfrente."
+  },
+  {
+   "id": "h7",
+   "v": "n",
+   "pan": 0,
+   "t": "Con la cámara en su lugar, la foto y yo coincidimos.",
+   "ini": 314.404,
+   "fin": 317.859,
+   "wav": "h7-865cf903.wav",
+   "pal": [
+    [
+     "Con",
+     314.404
+    ],
+    [
+     "la",
+     314.544
+    ],
+    [
+     "cámara",
+     314.664
+    ],
+    [
+     "en",
+     314.984
+    ],
+    [
+     "su",
+     315.184
+    ],
+    [
+     "lugar,",
+     315.324
+    ],
+    [
+     "la",
+     316.184
+    ],
+    [
+     "foto",
+     316.264
+    ],
+    [
+     "y",
+     316.564
+    ],
+    [
+     "yo",
+     316.744
+    ],
+    [
+     "coincidimos.",
+     316.884
+    ]
+   ],
+   "oido": "1.00 con la cámara en su lugar, la foto y yo coincidimos."
+  },
+  {
+   "id": "h8",
+   "v": "n",
+   "pan": 0,
+   "t": "Y ahora las alturas de la torre se pueden leer.",
+   "ini": 320.859,
+   "fin": 323.547,
+   "wav": "h8-8af5e265.wav",
+   "pal": [
+    [
+     "Y",
+     320.859
+    ],
+    [
+     "ahora",
+     320.999
+    ],
+    [
+     "las",
+     321.159
+    ],
+    [
+     "alturas",
+     321.359
+    ],
+    [
+     "de",
+     321.819
+    ],
+    [
+     "la",
+     321.979
+    ],
+    [
+     "torre",
+     322.099
+    ],
+    [
+     "se",
+     322.419
+    ],
+    [
+     "pueden",
+     322.579
+    ],
+    [
+     "leer.",
+     322.939
+    ]
+   ],
+   "oido": "1.00 Y ahora las alturas de la torre se pueden leer."
+  },
+  {
+   "id": "h9",
+   "v": "n",
+   "pan": 0,
+   "t": "¿Será cierto? Se probó con el edificio de al lado. La foto dijo doce metros con seis. Yo tenía doce con cuatro. Dos caminos distintos, casi el mismo número.",
+   "ini": 324.947,
+   "fin": 335.984,
+   "wav": "h9-3484c531.wav",
+   "pal": [
+    [
+     "¿Será",
+     324.947
+    ],
+    [
+     "cierto?",
+     325.167
+    ],
+    [
+     "Se",
+     326.107
+    ],
+    [
+     "probó",
+     326.287
+    ],
+    [
+     "con",
+     326.687
+    ],
+    [
+     "el",
+     326.867
+    ],
+    [
+     "edificio",
+     326.967
+    ],
+    [
+     "de",
+     327.547
+    ],
+    [
+     "al",
+     327.627
+    ],
+    [
+     "lado.",
+     327.727
+    ],
+    [
+     "La",
+     328.467
+    ],
+    [
+     "foto",
+     328.687
+    ],
+    [
+     "dijo",
+     328.947
+    ],
+    [
+     "doce",
+     329.237
+    ],
+    [
+     "metros",
+     329.527
+    ],
+    [
+     "con",
+     329.867
+    ],
+    [
+     "seis.",
+     330.338
+    ],
+    [
+     "Yo",
+     330.967
+    ],
+    [
+     "tenía",
+     331.107
+    ],
+    [
+     "doce",
+     331.451
+    ],
+    [
+     "con",
+     331.727
+    ],
+    [
+     "cuatro.",
+     332.107
+    ],
+    [
+     "Dos",
+     332.867
+    ],
+    [
+     "caminos",
+     333.087
+    ],
+    [
+     "distintos,",
+     333.547
+    ],
+    [
+     "casi",
+     334.507
+    ],
+    [
+     "el",
+     334.747
+    ],
+    [
+     "mismo",
+     334.947
+    ],
+    [
+     "número.",
+     335.227
+    ]
+   ],
+   "oido": "0.90 Será cierto, se probó con el edificio de al lado. La foto dijo 12 metros con 6, yo tenía 12 con 4, dos caminos distintos, casi el mismo número."
+  },
+  {
+   "id": "i1",
+   "v": "n",
+   "pan": 0,
+   "t": "Paso siete: deja pruebas que vigilen. Una prueba es una pregunta que el computador repite cada vez que algo cambia.",
+   "ini": 336.884,
+   "fin": 345.138,
+   "wav": "i1-02bf2d76.wav",
+   "pal": [
+    [
+     "Paso",
+     336.884
+    ],
+    [
+     "siete:",
+     337.337
+    ],
+    [
+     "deja",
+     337.904
+    ],
+    [
+     "pruebas",
+     338.224
+    ],
+    [
+     "que",
+     338.664
+    ],
+    [
+     "vigilen.",
+     338.824
+    ],
+    [
+     "Una",
+     339.724
+    ],
+    [
+     "prueba",
+     339.944
+    ],
+    [
+     "es",
+     340.384
+    ],
+    [
+     "una",
+     340.844
+    ],
+    [
+     "pregunta",
+     341.104
+    ],
+    [
+     "que",
+     341.464
+    ],
+    [
+     "el",
+     341.784
+    ],
+    [
+     "computador",
+     341.884
+    ],
+    [
+     "repite",
+     342.524
+    ],
+    [
+     "cada",
+     342.944
+    ],
+    [
+     "vez",
+     343.204
+    ],
+    [
+     "que",
+     343.524
+    ],
+    [
+     "algo",
+     343.724
+    ],
+    [
+     "cambia.",
+     344.284
+    ]
+   ],
+   "oido": "0.97 Paso 7. Deja pruebas que vigilen. Una prueba es una pregunta que el computador repite cada vez que algo cambia."
+  },
+  {
+   "id": "i2",
+   "v": "n",
+   "pan": 0,
+   "t": "¿Alguien puede atravesar una pared? Salen 48 caminantes, uno en cada dirección.",
+   "ini": 345.638,
+   "fin": 351.529,
+   "wav": "i2-d1b1f9e5.wav",
+   "pal": [
+    [
+     "¿Alguien",
+     345.638
+    ],
+    [
+     "puede",
+     345.978
+    ],
+    [
+     "atravesar",
+     346.198
+    ],
+    [
+     "una",
+     346.858
+    ],
+    [
+     "pared?",
+     346.998
+    ],
+    [
+     "Salen",
+     347.678
+    ],
+    [
+     "48",
+     348.138
+    ],
+    [
+     "caminantes,",
+     348.598
+    ],
+    [
+     "uno",
+     349.998
+    ],
+    [
+     "en",
+     350.218
+    ],
+    [
+     "cada",
+     350.418
+    ],
+    [
+     "dirección.",
+     350.618
+    ]
+   ],
+   "oido": "1.00 Alguien puede atravesar una pared, salen 48 caminantes, uno en cada dirección."
+  },
+  {
+   "id": "i3",
+   "v": "n",
+   "pan": 0,
+   "t": "Nadie pasó.",
+   "ini": 354.729,
+   "fin": 355.765,
+   "wav": "i3-94a92ec1.wav",
+   "pal": [
+    [
+     "Nadie",
+     354.729
+    ],
+    [
+     "pasó.",
+     355.069
+    ]
+   ],
+   "oido": "1.00 Nadie pasó."
+  },
+  {
+   "id": "i4",
+   "v": "n",
+   "pan": 0,
+   "t": "¿La rampa de la torre llega a cada piso? No: le sobraba una vuelta.",
+   "ini": 356.465,
+   "fin": 361.306,
+   "wav": "i4-516e7267.wav",
+   "pal": [
+    [
+     "¿La",
+     356.465
+    ],
+    [
+     "rampa",
+     356.605
+    ],
+    [
+     "de",
+     357.005
+    ],
+    [
+     "la",
+     357.085
+    ],
+    [
+     "torre",
+     357.185
+    ],
+    [
+     "llega",
+     357.565
+    ],
+    [
+     "a",
+     357.945
+    ],
+    [
+     "cada",
+     358.085
+    ],
+    [
+     "piso?",
+     358.245
+    ],
+    [
+     "No:",
+     358.985
+    ],
+    [
+     "le",
+     359.705
+    ],
+    [
+     "sobraba",
+     359.845
+    ],
+    [
+     "una",
+     360.365
+    ],
+    [
+     "vuelta.",
+     360.605
+    ]
+   ],
+   "oido": "0.98 La rampa de la torre llena a cada piso. No, le sobraba una vuelta."
+  },
+  {
+   "id": "i5",
+   "v": "n",
+   "pan": 0,
+   "t": "Y hay un error que no se ve. Se oye. Pedías ir a la cafetería, y yo te decía:",
+   "ini": 362.906,
+   "fin": 368.77,
+   "wav": "i5-81083165.wav",
+   "pal": [
+    [
+     "Y",
+     362.906
+    ],
+    [
+     "hay",
+     363.05
+    ],
+    [
+     "un",
+     363.266
+    ],
+    [
+     "error",
+     363.386
+    ],
+    [
+     "que",
+     363.626
+    ],
+    [
+     "no",
+     363.826
+    ],
+    [
+     "se",
+     364.006
+    ],
+    [
+     "ve.",
+     364.186
+    ],
+    [
+     "Se",
+     364.586
+    ],
+    [
+     "oye.",
+     364.986
+    ],
+    [
+     "Pedías",
+     365.586
+    ],
+    [
+     "ir",
+     366.106
+    ],
+    [
+     "a",
+     366.346
+    ],
+    [
+     "la",
+     366.466
+    ],
+    [
+     "cafetería,",
+     366.566
+    ],
+    [
+     "y",
+     367.686
+    ],
+    [
+     "yo",
+     367.786
+    ],
+    [
+     "te",
+     367.946
+    ],
+    [
+     "decía:",
+     368.086
+    ]
+   ],
+   "oido": "0.96 y ha ir un error que no se ve, ser oye, pedías ir a la cafetería, y yo te decía."
+  },
+  {
+   "id": "i6",
+   "v": "r",
+   "pan": -0.6,
+   "t": "Rampa en zigzag, a la izquierda.",
+   "ini": 369.17,
+   "fin": 371.557,
+   "wav": "i6-7ac1787e.wav",
+   "pal": [
+    [
+     "Rampa",
+     369.17
+    ],
+    [
+     "en",
+     369.63
+    ],
+    [
+     "zigzag,",
+     369.71
+    ],
+    [
+     "a",
+     370.19
+    ],
+    [
+     "la",
+     370.59
+    ],
+    [
+     "izquierda.",
+     370.67
+    ]
+   ],
+   "oido": "1.00 rampa en zigzag a la izquierda."
+  },
+  {
+   "id": "i7",
+   "v": "n",
+   "pan": 0,
+   "t": "Anunciaba al vecino. Si ves la pantalla, es un detalle. Si no la ves, llegaste a otro lugar.",
+   "ini": 372.257,
+   "fin": 379.356,
+   "wav": "i7-01e8080b.wav",
+   "pal": [
+    [
+     "Anunciaba",
+     372.257
+    ],
+    [
+     "al",
+     372.817
+    ],
+    [
+     "vecino.",
+     372.997
+    ],
+    [
+     "Si",
+     373.797
+    ],
+    [
+     "ves",
+     374.017
+    ],
+    [
+     "la",
+     374.257
+    ],
+    [
+     "pantalla,",
+     374.477
+    ],
+    [
+     "es",
+     375.477
+    ],
+    [
+     "un",
+     375.677
+    ],
+    [
+     "detalle.",
+     375.837
+    ],
+    [
+     "Si",
+     376.737
+    ],
+    [
+     "no",
+     376.997
+    ],
+    [
+     "la",
+     377.137
+    ],
+    [
+     "ves,",
+     377.277
+    ],
+    [
+     "llegaste",
+     377.997
+    ],
+    [
+     "a",
+     378.437
+    ],
+    [
+     "otro",
+     378.597
+    ],
+    [
+     "lugar.",
+     378.777
+    ]
+   ],
+   "oido": "1.00 anunciaba al vecino, si ves la pantalla, es un detalle, si no la ves, llegaste a otro lugar."
+  },
+  {
+   "id": "i8",
+   "v": "n",
+   "pan": 0,
+   "t": "Ahora hay una prueba que se para frente a cada puerta y revisa que yo diga el nombre correcto.",
+   "ini": 379.606,
+   "fin": 385.632,
+   "wav": "i8-c9440a9a.wav",
+   "pal": [
+    [
+     "Ahora",
+     379.606
+    ],
+    [
+     "hay",
+     379.966
+    ],
+    [
+     "una",
+     380.466
+    ],
+    [
+     "prueba",
+     380.726
+    ],
+    [
+     "que",
+     381.046
+    ],
+    [
+     "se",
+     381.286
+    ],
+    [
+     "para",
+     381.446
+    ],
+    [
+     "frente",
+     381.646
+    ],
+    [
+     "a",
+     381.946
+    ],
+    [
+     "cada",
+     382.146
+    ],
+    [
+     "puerta",
+     382.346
+    ],
+    [
+     "y",
+     382.866
+    ],
+    [
+     "revisa",
+     383.386
+    ],
+    [
+     "que",
+     383.786
+    ],
+    [
+     "yo",
+     383.946
+    ],
+    [
+     "diga",
+     384.166
+    ],
+    [
+     "el",
+     384.506
+    ],
+    [
+     "nombre",
+     384.586
+    ],
+    [
+     "correcto.",
+     384.846
+    ]
+   ],
+   "oido": "1.00 Ahora hay una prueba que se para frente a cada puerta y revisa que yo diga el nombre correcto."
+  },
+  {
+   "id": "i9",
+   "v": "r",
+   "pan": 0,
+   "t": "Cafetería. En la planta baja del Bloque B.",
+   "ini": 385.962,
+   "fin": 389.102,
+   "wav": "i9-4cef949e.wav",
+   "pal": [
+    [
+     "Cafetería.",
+     385.962
+    ],
+    [
+     "En",
+     386.722
+    ],
+    [
+     "la",
+     387.262
+    ],
+    [
+     "planta",
+     387.362
+    ],
+    [
+     "baja",
+     387.862
+    ],
+    [
+     "del",
+     388.082
+    ],
+    [
+     "Bloque",
+     388.322
+    ],
+    [
+     "B.",
+     388.622
+    ]
+   ],
+   "oido": "1.00 Cafetería en la planta baja del bloque B."
+  },
+  {
+   "id": "j1",
+   "v": "n",
+   "pan": 0,
+   "t": "¿Ya estoy terminada? No.",
+   "ini": 389.902,
+   "fin": 391.979,
+   "wav": "j1-6b94d6af.wav",
+   "pal": [
+    [
+     "¿Ya",
+     389.902
+    ],
+    [
+     "estoy",
+     390.122
+    ],
+    [
+     "terminada?",
+     390.442
+    ],
+    [
+     "No.",
+     391.7
+    ]
+   ],
+   "oido": "0.94 Ya estoy terminada."
+  },
+  {
+   "id": "j2",
+   "v": "n",
+   "pan": 0,
+   "t": "Mis alturas siguen siendo estimadas. Por dentro estoy vacía. Y todavía no me ha probado una persona ciega. Esa es la prueba que más me importa.",
+   "ini": 392.479,
+   "fin": 402.999,
+   "wav": "j2-35813149.wav",
+   "pal": [
+    [
+     "Mis",
+     392.479
+    ],
+    [
+     "alturas",
+     392.639
+    ],
+    [
+     "siguen",
+     393.159
+    ],
+    [
+     "siendo",
+     393.519
+    ],
+    [
+     "estimadas.",
+     393.779
+    ],
+    [
+     "Por",
+     394.899
+    ],
+    [
+     "dentro",
+     395.099
+    ],
+    [
+     "estoy",
+     395.359
+    ],
+    [
+     "vacía.",
+     395.719
+    ],
+    [
+     "Y",
+     396.519
+    ],
+    [
+     "todavía",
+     396.639
+    ],
+    [
+     "no",
+     396.959
+    ],
+    [
+     "me",
+     397.279
+    ],
+    [
+     "ha",
+     397.419
+    ],
+    [
+     "probado",
+     397.548
+    ],
+    [
+     "una",
+     397.999
+    ],
+    [
+     "persona",
+     398.339
+    ],
+    [
+     "ciega.",
+     398.799
+    ],
+    [
+     "Esa",
+     399.759
+    ],
+    [
+     "es",
+     400.159
+    ],
+    [
+     "la",
+     400.439
+    ],
+    [
+     "prueba",
+     400.839
+    ],
+    [
+     "que",
+     401.179
+    ],
+    [
+     "más",
+     401.559
+    ],
+    [
+     "me",
+     401.819
+    ],
+    [
+     "importa.",
+     402.039
+    ]
+   ],
+   "oido": "1.00 Mis alturas siguen siendo estimadas, por dentro estoy vacía, y todavía no me ha aprobado una persona ciega. Esa es la prueba que más me importa."
+  },
+  {
+   "id": "k1",
+   "v": "n",
+   "pan": 0,
+   "t": "Ahora te toca a ti. Piensa en un edificio que conozcas: tu colegio, tu casa, la biblioteca del barrio.",
+   "ini": 404.099,
+   "fin": 411.275,
+   "wav": "k1-f7badcbf.wav",
+   "pal": [
+    [
+     "Ahora",
+     404.099
+    ],
+    [
+     "te",
+     404.319
+    ],
+    [
+     "toca",
+     404.519
+    ],
+    [
+     "a",
+     404.779
+    ],
+    [
+     "ti.",
+     405.039
+    ],
+    [
+     "Piensa",
+     405.519
+    ],
+    [
+     "en",
+     405.979
+    ],
+    [
+     "un",
+     406.099
+    ],
+    [
+     "edificio",
+     406.259
+    ],
+    [
+     "que",
+     406.799
+    ],
+    [
+     "conozcas:",
+     406.899
+    ],
+    [
+     "tu",
+     407.839
+    ],
+    [
+     "colegio,",
+     407.959
+    ],
+    [
+     "tu",
+     408.779
+    ],
+    [
+     "casa,",
+     408.899
+    ],
+    [
+     "la",
+     409.759
+    ],
+    [
+     "biblioteca",
+     409.859
+    ],
+    [
+     "del",
+     410.439
+    ],
+    [
+     "barrio.",
+     410.619
+    ]
+   ],
+   "oido": "1.00 Ahora te toca a ti, piensa en un edificio que conozcas, tu colegio, tu casa, la biblioteca del barrio."
+  },
+  {
+   "id": "k2",
+   "v": "n",
+   "pan": 0,
+   "t": "Busca. Separa. Arma con cajas. Comprueba. Raya. Mide. Y deja pruebas.",
+   "ini": 411.775,
+   "fin": 418.575,
+   "wav": "k2-e36e1f91.wav",
+   "pal": [
+    [
+     "Busca.",
+     411.775
+    ],
+    [
+     "Separa.",
+     412.455
+    ],
+    [
+     "Arma",
+     413.415
+    ],
+    [
+     "con",
+     413.775
+    ],
+    [
+     "cajas.",
+     414.175
+    ],
+    [
+     "Comprueba.",
+     414.832
+    ],
+    [
+     "Raya.",
+     416.015
+    ],
+    [
+     "Mide.",
+     416.645
+    ],
+    [
+     "Y",
+     417.275
+    ],
+    [
+     "deja",
+     417.675
+    ],
+    [
+     "pruebas.",
+     417.935
+    ]
+   ],
+   "oido": "0.97 Busca, separa, arma con cajas, con prueba, raya, midef y deja pruebas."
+  },
+  {
+   "id": "k3",
+   "v": "n",
+   "pan": 0,
+   "t": "Para empezar, pídeselo así a Claude Code:",
+   "ini": 419.175,
+   "fin": 421.971,
+   "wav": "k3-9ae7e4c9.wav",
+   "pal": [
+    [
+     "Para",
+     419.175
+    ],
+    [
+     "empezar,",
+     419.355
+    ],
+    [
+     "pídeselo",
+     419.894
+    ],
+    [
+     "así",
+     420.51
+    ],
+    [
+     "a",
+     420.741
+    ],
+    [
+     "Claude",
+     420.895
+    ],
+    [
+     "Code:",
+     421.315
+    ]
+   ],
+   "oido": "0.95 Para empezar, pídese lo hacía Claude Code."
+  },
+  {
+   "id": "k4",
+   "v": "n",
+   "pan": 0,
+   "t": "«Quiero una maqueta 3D de este edificio, para recorrerla en el navegador.",
+   "ini": 422.371,
+   "fin": 426.566,
+   "wav": "k4-dc6ba6aa.wav",
+   "pal": [
+    [
+     "«Quiero",
+     422.371
+    ],
+    [
+     "una",
+     422.691
+    ],
+    [
+     "maqueta",
+     422.851
+    ],
+    [
+     "3D",
+     423.291
+    ],
+    [
+     "de",
+     423.751
+    ],
+    [
+     "este",
+     423.831
+    ],
+    [
+     "edificio,",
+     424.031
+    ],
+    [
+     "para",
+     424.651
+    ],
+    [
+     "recorrerla",
+     424.911
+    ],
+    [
+     "en",
+     425.571
+    ],
+    [
+     "el",
+     425.671
+    ],
+    [
+     "navegador.",
+     425.771
+    ]
+   ],
+   "oido": "1.00 Quiero una maqueta 3D de este edificio para recorrerla en el navegador."
+  },
+  {
+   "id": "k5",
+   "v": "n",
+   "pan": 0,
+   "t": "Antes de modelar, busca su contorno en OpenStreetMap y los documentos públicos que existan.",
+   "ini": 426.816,
+   "fin": 432.816,
+   "wav": "k5-2878d4d2.wav",
+   "pal": [
+    [
+     "Antes",
+     426.816
+    ],
+    [
+     "de",
+     427.096
+    ],
+    [
+     "modelar,",
+     427.296
+    ],
+    [
+     "busca",
+     428.096
+    ],
+    [
+     "su",
+     428.296
+    ],
+    [
+     "contorno",
+     428.516
+    ],
+    [
+     "en",
+     429.056
+    ],
+    [
+     "OpenStreetMap",
+     429.196
+    ],
+    [
+     "y",
+     430.236
+    ],
+    [
+     "los",
+     430.656
+    ],
+    [
+     "documentos",
+     430.796
+    ],
+    [
+     "públicos",
+     431.436
+    ],
+    [
+     "que",
+     431.996
+    ],
+    [
+     "existan.",
+     432.096
+    ]
+   ],
+   "oido": "1.00 Antes de modelar, busca su contorno en OpenStreetMap y los documentos públicos que existan."
+  },
+  {
+   "id": "k6",
+   "v": "n",
+   "pan": 0,
+   "t": "Anota en un archivo qué está medido y qué es supuesto.",
+   "ini": 433.066,
+   "fin": 436.782,
+   "wav": "k6-84bbc9b3.wav",
+   "pal": [
+    [
+     "Anota",
+     433.066
+    ],
+    [
+     "en",
+     433.526
+    ],
+    [
+     "un",
+     433.626
+    ],
+    [
+     "archivo",
+     433.746
+    ],
+    [
+     "qué",
+     434.186
+    ],
+    [
+     "está",
+     434.366
+    ],
+    [
+     "medido",
+     434.626
+    ],
+    [
+     "y",
+     435.186
+    ],
+    [
+     "qué",
+     435.546
+    ],
+    [
+     "es",
+     435.726
+    ],
+    [
+     "supuesto.",
+     436.006
+    ]
+   ],
+   "oido": "0.99 anotar en un archivo que está medido y que es supuesto."
+  },
+  {
+   "id": "k7",
+   "v": "n",
+   "pan": 0,
+   "t": "Empieza con cajas a escala, muéstrame una captura y espera mis correcciones».",
+   "ini": 437.032,
+   "fin": 442.514,
+   "wav": "k7-09af2999.wav",
+   "pal": [
+    [
+     "Empieza",
+     437.032
+    ],
+    [
+     "con",
+     437.492
+    ],
+    [
+     "cajas",
+     437.712
+    ],
+    [
+     "a",
+     438.192
+    ],
+    [
+     "escala,",
+     438.292
+    ],
+    [
+     "muéstrame",
+     439.172
+    ],
+    [
+     "una",
+     439.712
+    ],
+    [
+     "captura",
+     439.912
+    ],
+    [
+     "y",
+     440.512
+    ],
+    [
+     "espera",
+     440.992
+    ],
+    [
+     "mis",
+     441.312
+    ],
+    [
+     "correcciones».",
+     441.572
+    ]
+   ],
+   "oido": "1.00 Empieza con cajas a escala, muéstrame una captura y espera mis correcciones."
+  },
+  {
+   "id": "k8",
+   "v": "n",
+   "pan": 0,
+   "t": "Lo dejamos en la descripción, para copiar y pegar.",
+   "ini": 443.114,
+   "fin": 446.02,
+   "wav": "k8-a730993d.wav",
+   "pal": [
+    [
+     "Lo",
+     443.114
+    ],
+    [
+     "dejamos",
+     443.254
+    ],
+    [
+     "en",
+     443.654
+    ],
+    [
+     "la",
+     443.834
+    ],
+    [
+     "descripción,",
+     443.914
+    ],
+    [
+     "para",
+     444.614
+    ],
+    [
+     "copiar",
+     444.894
+    ],
+    [
+     "y",
+     445.314
+    ],
+    [
+     "pegar.",
+     445.434
+    ]
+   ],
+   "oido": "1.00 lo dejamos en la descripción para copiar y pegar."
+  },
+  {
+   "id": "l1",
+   "v": "n",
+   "pan": 0,
+   "t": "Y antes de irte, cierra los ojos un segundo.",
+   "ini": 447.22,
+   "fin": 450.411,
+   "wav": "l1-e331b480.wav",
+   "pal": [
+    [
+     "Y",
+     447.22
+    ],
+    [
+     "antes",
+     447.4
+    ],
+    [
+     "de",
+     447.64
+    ],
+    [
+     "irte,",
+     447.86
+    ],
+    [
+     "cierra",
+     448.48
+    ],
+    [
+     "los",
+     448.82
+    ],
+    [
+     "ojos",
+     449.04
+    ],
+    [
+     "un",
+     449.34
+    ],
+    [
+     "segundo.",
+     449.62
+    ]
+   ],
+   "oido": "1.00 Y antes de irte, cierra los ojos un segundo."
+  },
+  {
+   "id": "l2",
+   "v": "r",
+   "pan": 0,
+   "t": "Estás en un lugar que conoces, mirando al frente.",
+   "ini": 452.011,
+   "fin": 455.2,
+   "wav": "l2-89d21b89.wav",
+   "pal": [
+    [
+     "Estás",
+     452.011
+    ],
+    [
+     "en",
+     452.391
+    ],
+    [
+     "un",
+     452.551
+    ],
+    [
+     "lugar",
+     452.671
+    ],
+    [
+     "que",
+     452.951
+    ],
+    [
+     "conoces,",
+     453.171
+    ],
+    [
+     "mirando",
+     453.991
+    ],
+    [
+     "al",
+     454.371
+    ],
+    [
+     "frente.",
+     454.511
+    ]
+   ],
+   "oido": "1.00 Estás en un lugar que conoces, mirando al frente."
+  },
+  {
+   "id": "l3",
+   "v": "r",
+   "pan": 0,
+   "t": "¿Qué hay cerca?",
+   "ini": 456.1,
+   "fin": 457.228,
+   "wav": "l3-24e185c9.wav",
+   "pal": [
+    [
+     "¿Qué",
+     456.1
+    ],
+    [
+     "hay",
+     456.48
+    ],
+    [
+     "cerca?",
+     456.56
+    ]
+   ],
+   "oido": "0.92 ¡Que la hay cerca!"
+  }
+ ]
+}

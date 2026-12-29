@@ -1,0 +1,869 @@
+{
+ "duracion": 75.904,
+ "escenas": [
+  {
+   "escena": "gancho",
+   "paso": null,
+   "ini": 0,
+   "fin": 5.265
+  },
+  {
+   "escena": "quien",
+   "paso": null,
+   "ini": 5.265,
+   "fin": 16.216
+  },
+  {
+   "escena": "raya",
+   "paso": null,
+   "ini": 16.216,
+   "fin": 26.8
+  },
+  {
+   "escena": "foto",
+   "paso": null,
+   "ini": 26.8,
+   "fin": 38.497
+  },
+  {
+   "escena": "suma",
+   "paso": null,
+   "ini": 38.497,
+   "fin": 48.322
+  },
+  {
+   "escena": "ojos",
+   "paso": null,
+   "ini": 48.322,
+   "fin": 65.535
+  },
+  {
+   "escena": "turno",
+   "paso": null,
+   "ini": 65.535,
+   "fin": 75.904
+  }
+ ],
+ "lineas": [
+  {
+   "id": "r1",
+   "v": "n",
+   "pan": 0,
+   "t": "Esta terraza no existe.",
+   "ini": 0.12,
+   "fin": 1.72,
+   "wav": "r1-cea91191.wav",
+   "pal": [
+    [
+     "Esta",
+     0.12
+    ],
+    [
+     "terraza",
+     0.36
+    ],
+    [
+     "no",
+     0.78
+    ],
+    [
+     "existe.",
+     0.98
+    ]
+   ],
+   "oido": "1.00 Esta terraza no existe."
+  },
+  {
+   "id": "r2",
+   "v": "n",
+   "pan": 0,
+   "t": "La inventó una inteligencia artificial.",
+   "ini": 1.97,
+   "fin": 4.915,
+   "wav": "r2-9e39396d.wav",
+   "pal": [
+    [
+     "La",
+     1.97
+    ],
+    [
+     "inventó",
+     2.09
+    ],
+    [
+     "una",
+     2.53
+    ],
+    [
+     "inteligencia",
+     2.83
+    ],
+    [
+     "artificial.",
+     3.93
+    ]
+   ],
+   "oido": "1.00 la invento una Inteligencia Artificial."
+  },
+  {
+   "id": "r3",
+   "v": "n",
+   "pan": 0,
+   "t": "Soy la maqueta 3D de una universidad. Me hicieron conversando con Claude Code, sin medidas en la mano.",
+   "ini": 5.265,
+   "fin": 12.745,
+   "wav": "r3-0d2aabd5.wav",
+   "pal": [
+    [
+     "Soy",
+     5.265
+    ],
+    [
+     "la",
+     5.545
+    ],
+    [
+     "maqueta",
+     5.705
+    ],
+    [
+     "3D",
+     6.125
+    ],
+    [
+     "de",
+     6.665
+    ],
+    [
+     "una",
+     7.265
+    ],
+    [
+     "universidad.",
+     7.445
+    ],
+    [
+     "Me",
+     8.605
+    ],
+    [
+     "hicieron",
+     8.845
+    ],
+    [
+     "conversando",
+     9.205
+    ],
+    [
+     "con",
+     9.925
+    ],
+    [
+     "Claude",
+     10.105
+    ],
+    [
+     "Code,",
+     10.657
+    ],
+    [
+     "sin",
+     11.025
+    ],
+    [
+     "medidas",
+     11.405
+    ],
+    [
+     "en",
+     11.865
+    ],
+    [
+     "la",
+     12.105
+    ],
+    [
+     "mano.",
+     12.185
+    ]
+   ],
+   "oido": "0.98 Soy la maqueta 3D de una universidad. Me hicieron conversando con Claude Cobb sin medidas en la mano."
+  },
+  {
+   "id": "r4",
+   "v": "n",
+   "pan": 0,
+   "t": "Salí con errores. Mira cómo se arreglan.",
+   "ini": 12.995,
+   "fin": 15.866,
+   "wav": "r4-f8485728.wav",
+   "pal": [
+    [
+     "Salí",
+     12.995
+    ],
+    [
+     "con",
+     13.335
+    ],
+    [
+     "errores.",
+     13.475
+    ],
+    [
+     "Mira",
+     14.335
+    ],
+    [
+     "cómo",
+     14.555
+    ],
+    [
+     "se",
+     14.895
+    ],
+    [
+     "arreglan.",
+     15.115
+    ]
+   ],
+   "oido": "1.00 Salí con errores. Mira cómo se arreglan."
+  },
+  {
+   "id": "r5",
+   "v": "n",
+   "pan": 0,
+   "t": "Uno: raya la imagen.",
+   "ini": 16.216,
+   "fin": 17.989,
+   "wav": "r5-b2450815.wav",
+   "pal": [
+    [
+     "Uno:",
+     16.216
+    ],
+    [
+     "raya",
+     16.836
+    ],
+    [
+     "la",
+     17.096
+    ],
+    [
+     "imagen.",
+     17.256
+    ]
+   ],
+   "oido": "1.00 Uno, raya la imagen."
+  },
+  {
+   "id": "r6",
+   "v": "n",
+   "pan": 0,
+   "t": "Unas flechas y una palabra.",
+   "ini": 18.889,
+   "fin": 20.925,
+   "wav": "r6-08a776cd.wav",
+   "pal": [
+    [
+     "Unas",
+     18.889
+    ],
+    [
+     "flechas",
+     19.109
+    ],
+    [
+     "y",
+     19.709
+    ],
+    [
+     "una",
+     19.929
+    ],
+    [
+     "palabra.",
+     20.089
+    ]
+   ],
+   "oido": "1.00 unas flechas y una palabra."
+  },
+  {
+   "id": "r7",
+   "v": "n",
+   "pan": 0,
+   "t": "La entrada era bajo la rampa. Terraza, afuera.",
+   "ini": 21.825,
+   "fin": 26.2,
+   "wav": "r7-5f56ffd9.wav",
+   "pal": [
+    [
+     "La",
+     21.825
+    ],
+    [
+     "entrada",
+     21.965
+    ],
+    [
+     "era",
+     22.325
+    ],
+    [
+     "bajo",
+     22.945
+    ],
+    [
+     "la",
+     23.285
+    ],
+    [
+     "rampa.",
+     23.805
+    ],
+    [
+     "Terraza,",
+     24.605
+    ],
+    [
+     "afuera.",
+     25.605
+    ]
+   ],
+   "oido": "1.00 La entrada era bajo la rampa, terraza, afuera."
+  },
+  {
+   "id": "r8",
+   "v": "n",
+   "pan": 0,
+   "t": "Dos: mide con una foto.",
+   "ini": 26.8,
+   "fin": 28.696,
+   "wav": "r8-2abec512.wav",
+   "pal": [
+    [
+     "Dos:",
+     26.8
+    ],
+    [
+     "mide",
+     27.36
+    ],
+    [
+     "con",
+     27.66
+    ],
+    [
+     "una",
+     27.88
+    ],
+    [
+     "foto.",
+     28.06
+    ]
+   ],
+   "oido": "0.88 2. Mide con una foto."
+  },
+  {
+   "id": "r9",
+   "v": "n",
+   "pan": 0,
+   "t": "Encuentra desde dónde se tomó",
+   "ini": 28.996,
+   "fin": 30.749,
+   "wav": "r9-946545bd.wav",
+   "pal": [
+    [
+     "Encuentra",
+     28.996
+    ],
+    [
+     "desde",
+     29.556
+    ],
+    [
+     "dónde",
+     29.756
+    ],
+    [
+     "se",
+     30.036
+    ],
+    [
+     "tomó",
+     30.236
+    ]
+   ],
+   "oido": "1.00 Encuentra desde donde se tomó."
+  },
+  {
+   "id": "r10",
+   "v": "n",
+   "pan": 0,
+   "t": "y la foto y la maqueta encajan.",
+   "ini": 31.749,
+   "fin": 34.121,
+   "wav": "r10-a1a68581.wav",
+   "pal": [
+    [
+     "y",
+     31.749
+    ],
+    [
+     "la",
+     31.869
+    ],
+    [
+     "foto",
+     31.969
+    ],
+    [
+     "y",
+     32.309
+    ],
+    [
+     "la",
+     32.769
+    ],
+    [
+     "maqueta",
+     32.889
+    ],
+    [
+     "encajan.",
+     33.329
+    ]
+   ],
+   "oido": "1.00 y la foto y la maqueta encajan."
+  },
+  {
+   "id": "r11",
+   "v": "n",
+   "pan": 0,
+   "t": "Así salió la altura de la torre.",
+   "ini": 35.821,
+   "fin": 37.997,
+   "wav": "r11-276a1810.wav",
+   "pal": [
+    [
+     "Así",
+     35.821
+    ],
+    [
+     "salió",
+     36.101
+    ],
+    [
+     "la",
+     36.541
+    ],
+    [
+     "altura",
+     36.661
+    ],
+    [
+     "de",
+     36.981
+    ],
+    [
+     "la",
+     37.241
+    ],
+    [
+     "torre.",
+     37.381
+    ]
+   ],
+   "oido": "1.00 Así salió la altura de la torre."
+  },
+  {
+   "id": "r12",
+   "v": "n",
+   "pan": 0,
+   "t": "Tres: busca un número oficial.",
+   "ini": 38.497,
+   "fin": 40.766,
+   "wav": "r12-50441571.wav",
+   "pal": [
+    [
+     "Tres:",
+     38.497
+    ],
+    [
+     "busca",
+     39.177
+    ],
+    [
+     "un",
+     39.457
+    ],
+    [
+     "número",
+     39.617
+    ],
+    [
+     "oficial.",
+     39.937
+    ]
+   ],
+   "oido": "0.89 3. Busca un número oficial."
+  },
+  {
+   "id": "r13",
+   "v": "n",
+   "pan": 0,
+   "t": "La universidad reporta 6011 metros construidos. Mis pisos suman 6045.",
+   "ini": 41.066,
+   "fin": 47.722,
+   "wav": "r13-bf814dde.wav",
+   "pal": [
+    [
+     "La",
+     41.066
+    ],
+    [
+     "universidad",
+     41.186
+    ],
+    [
+     "reporta",
+     41.946
+    ],
+    [
+     "6011",
+     42.862
+    ],
+    [
+     "metros",
+     43.386
+    ],
+    [
+     "construidos.",
+     43.726
+    ],
+    [
+     "Mis",
+     44.986
+    ],
+    [
+     "pisos",
+     45.206
+    ],
+    [
+     "suman",
+     45.606
+    ],
+    [
+     "6045.",
+     46.781
+    ]
+   ],
+   "oido": "1.00 La universidad reporta 6 .011 metros construidos, mis pisos suman 6 .045."
+  },
+  {
+   "id": "r14",
+   "v": "n",
+   "pan": 0,
+   "t": "Y cuatro: cierra los ojos.",
+   "ini": 48.322,
+   "fin": 50.436,
+   "wav": "r14-3475ffee.wav",
+   "pal": [
+    [
+     "Y",
+     48.322
+    ],
+    [
+     "cuatro:",
+     48.537
+    ],
+    [
+     "cierra",
+     49.182
+    ],
+    [
+     "los",
+     49.582
+    ],
+    [
+     "ojos.",
+     49.762
+    ]
+   ],
+   "oido": "0.80 y 4. Cierra los ojos."
+  },
+  {
+   "id": "r15",
+   "v": "r",
+   "pan": -0.5,
+   "t": "Rampa en zigzag, a la izquierda.",
+   "ini": 51.236,
+   "fin": 53.693,
+   "wav": "r15-7ac1787e.wav",
+   "pal": [
+    [
+     "Rampa",
+     51.236
+    ],
+    [
+     "en",
+     51.676
+    ],
+    [
+     "zigzag,",
+     51.776
+    ],
+    [
+     "a",
+     52.296
+    ],
+    [
+     "la",
+     52.716
+    ],
+    [
+     "izquierda.",
+     52.796
+    ]
+   ],
+   "oido": "1.00 rampa en zigzag a la izquierda."
+  },
+  {
+   "id": "r16",
+   "v": "n",
+   "pan": 0,
+   "t": "Pediste la cafetería, y te anuncié al vecino. Ese error solo se oye. Ahora una prueba lo vigila.",
+   "ini": 54.193,
+   "fin": 61.404,
+   "wav": "r16-a8e890ea.wav",
+   "pal": [
+    [
+     "Pediste",
+     54.193
+    ],
+    [
+     "la",
+     54.593
+    ],
+    [
+     "cafetería,",
+     54.733
+    ],
+    [
+     "y",
+     55.433
+    ],
+    [
+     "te",
+     55.853
+    ],
+    [
+     "anuncié",
+     55.993
+    ],
+    [
+     "al",
+     56.513
+    ],
+    [
+     "vecino.",
+     56.693
+    ],
+    [
+     "Ese",
+     57.593
+    ],
+    [
+     "error",
+     57.793
+    ],
+    [
+     "solo",
+     58.053
+    ],
+    [
+     "se",
+     58.393
+    ],
+    [
+     "oye.",
+     58.613
+    ],
+    [
+     "Ahora",
+     59.273
+    ],
+    [
+     "una",
+     59.593
+    ],
+    [
+     "prueba",
+     60.153
+    ],
+    [
+     "lo",
+     60.513
+    ],
+    [
+     "vigila.",
+     60.736
+    ]
+   ],
+   "oido": "0.99 pediste la cafetería y te anuncié al vecino, ese error solo se oye, ahora una prueba lo visila."
+  },
+  {
+   "id": "r17",
+   "v": "r",
+   "pan": 0,
+   "t": "Cafetería. En la planta baja del Bloque B.",
+   "ini": 61.904,
+   "fin": 65.035,
+   "wav": "r17-4cef949e.wav",
+   "pal": [
+    [
+     "Cafetería.",
+     61.904
+    ],
+    [
+     "En",
+     63.064
+    ],
+    [
+     "la",
+     63.224
+    ],
+    [
+     "planta",
+     63.324
+    ],
+    [
+     "baja",
+     63.804
+    ],
+    [
+     "del",
+     64.004
+    ],
+    [
+     "Bloque",
+     64.264
+    ],
+    [
+     "B.",
+     64.544
+    ]
+   ],
+   "oido": "1.00 Cafetería, en la planta baja del bloque B."
+  },
+  {
+   "id": "r18",
+   "v": "n",
+   "pan": 0,
+   "t": "Ahora tú. Elige un edificio, busca su contorno en OpenStreetMap, pide cajas a escala",
+   "ini": 65.535,
+   "fin": 72.047,
+   "wav": "r18-a2eb18c6.wav",
+   "pal": [
+    [
+     "Ahora",
+     65.535
+    ],
+    [
+     "tú.",
+     65.795
+    ],
+    [
+     "Elige",
+     66.515
+    ],
+    [
+     "un",
+     66.875
+    ],
+    [
+     "edificio,",
+     67.215
+    ],
+    [
+     "busca",
+     68.075
+    ],
+    [
+     "su",
+     68.315
+    ],
+    [
+     "contorno",
+     68.555
+    ],
+    [
+     "en",
+     69.095
+    ],
+    [
+     "OpenStreetMap,",
+     69.215
+    ],
+    [
+     "pide",
+     70.515
+    ],
+    [
+     "cajas",
+     70.795
+    ],
+    [
+     "a",
+     71.235
+    ],
+    [
+     "escala",
+     71.335
+    ]
+   ],
+   "oido": "1.00 Ahora tú, elige un edificio, busca su contorno en OpenStreetMap, pide cajas a escala."
+  },
+  {
+   "id": "r19",
+   "v": "n",
+   "pan": 0,
+   "t": "y raya todo lo que no exista.",
+   "ini": 72.347,
+   "fin": 74.304,
+   "wav": "r19-75424bb4.wav",
+   "pal": [
+    [
+     "y",
+     72.347
+    ],
+    [
+     "raya",
+     72.467
+    ],
+    [
+     "todo",
+     72.747
+    ],
+    [
+     "lo",
+     72.987
+    ],
+    [
+     "que",
+     73.227
+    ],
+    [
+     "no",
+     73.367
+    ],
+    [
+     "exista.",
+     73.547
+    ]
+   ],
+   "oido": "1.00 y raya todo lo que no exista."
+  }
+ ]
+}

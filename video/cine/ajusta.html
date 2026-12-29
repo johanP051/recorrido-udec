@@ -1,0 +1,64 @@
+<!doctype html><link rel="icon" href="data:,"><body style="margin:0;background:#000"><script type="module">
+// Encuentra la cámara de una captura: compara la imagen con lo que dibuja la misma versión de la maqueta.
+const q = new URLSearchParams(location.search)
+const ref = new Image(); ref.src = `publico/img/ref-${q.get('n')}.png`; await ref.decode()
+const f = document.createElement('iframe'); f.style.border = 0; document.body.append(f)
+f.width = 320; f.height = Math.round(320 * ref.height / ref.width); f.src = `publico/${q.get('v')}/director.html?ss=1`
+while (!f.contentWindow?.M) await new Promise((r) => setTimeout(r, 50))
+const M = f.contentWindow.M
+const c = document.createElement('canvas'); const g = c.getContext('2d', { willReadFrequently: true })
+function firma(img, w, h) {
+  c.width = w; c.height = h; g.imageSmoothingQuality = 'high'; g.filter = 'none'; g.drawImage(img, 0, 0, w, h)
+  const d = g.getImageData(0, 0, w, h).data; const a = new Float32Array(w * h * 3)
+  for (let i = 0; i < w * h; i++) for (let k = 0; k < 3; k++) a[i * 3 + k] = d[i * 4 + k] / 255
+  return a
+}
+export function dibuja([x, y, z, rumbo, cab, foc, dx, dy]) {
+  const cam = M.view.camera
+  M.camara({ ojo: [x, y, z], mira: [x + Math.sin(rumbo) * Math.cos(cab), y + Math.sin(cab), z - Math.cos(rumbo) * Math.cos(cab)], fov: 2 * Math.atan(0.5 / foc) * 180 / Math.PI })
+  cam.projectionMatrix.elements[8] = dx; cam.projectionMatrix.elements[9] = dy; cam.projectionMatrixInverse.copy(cam.projectionMatrix).invert()
+  return M.pinta(0)
+}
+const escala = [3, 1.2, 3, 0.15, 0.08, 0.12, 0.1, 0.1]
+window.busca = async (centro, amplio, segundos, fijaY) => {
+  const alto = (w) => Math.round(w * ref.height / ref.width)
+  const costo = (p, w, R) => {
+    if (p[5] < 0.35 || p[5] > 2.5) return 9
+    const a = firma(dibuja(p), w, alto(w)); let s = 0
+    for (let i = 0; i < a.length; i++) { const e = Math.abs(a[i] - R[i]); s += Math.min(e, 0.35) }
+    return s / a.length + 0.004 * (Math.abs(p[6]) + Math.abs(p[7]))
+  }
+  let azar = 7; const rnd = () => { azar = (azar * 16807) % 2147483647; return azar / 2147483647 }
+  const fin = Date.now() + segundos * 1000
+  const libres = [0, 1, 2, 3, 4, 5, 6, 7].filter((i) => !(fijaY && i === 1))
+  let R = firma(ref, 48, alto(48)); let mejores = []
+  while (Date.now() < fin - segundos * 600) {
+    const p = centro.map((v, i) => libres.includes(i) ? v + (rnd() * 2 - 1) * escala[i] * amplio : v)
+    mejores.push([costo(p, 48, R), p]); if (mejores.length > 60) { mejores.sort((a, b) => a[0] - b[0]); mejores.length = 8 }
+  }
+  mejores.sort((a, b) => a[0] - b[0]); let [k, p] = mejores[0]
+  for (const [w, hasta] of [[64, 0.35], [120, 0.18], [240, 0]]) {
+    R = firma(ref, w, alto(w)); let paso = w === 64 ? 0.6 : w === 120 ? 0.12 : 0.03
+    const arranques = w === 64 ? mejores.slice(0, 4).map((m) => m[1]) : [p]
+    const res = arranques.map((p0) => {
+      let P = p0, K = costo(P, w, R), s = paso, falla = 0
+      const lim = Date.now() + (fin - segundos * 1000 * hasta - Date.now()) / arranques.length
+      while (Date.now() < lim) {
+        const n = P.map((v, i) => libres.includes(i) && rnd() < 0.5 ? v + (rnd() + rnd() + rnd() - 1.5) * escala[i] * s : v)
+        const kn = costo(n, w, R)
+        if (kn < K) { K = kn; P = n; falla = 0; s *= 1.15 } else if (++falla > 14) { s = Math.max(0.0008, s * 0.75); falla = 0 }
+      }
+      return [K, P]
+    }).sort((a, b) => a[0] - b[0])
+    ;[k, p] = res[0]
+  }
+  return { k, p: p.map((v) => +v.toFixed(4)) }
+}
+window.compara = async (p) => {
+  f.width = 960; f.height = Math.round(960 * ref.height / ref.width); await new Promise((r) => setTimeout(r, 300))
+  const o = document.createElement('canvas'); o.width = 1920; o.height = +f.height; const k = o.getContext('2d')
+  k.drawImage(ref, 0, 0, 960, o.height); k.drawImage(dibuja(p), 960, 0, 960, o.height); k.globalAlpha = 0.5; k.drawImage(dibuja(p), 0, 0, 960, o.height)
+  return o.toDataURL('image/jpeg', 0.85)
+}
+window.listo = true
+</script>

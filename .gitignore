@@ -28,3 +28,12 @@ test-results
 playwright-report
 capturas
 referencias
+
+# Salidas al regenerar los videos
+video/taller/
+video/cine/publico/
+video/entrega/
+video/audio/*.wav
+video/audio/*.npy
+video/audio/voz/
+__pycache__/
