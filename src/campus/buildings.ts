@@ -1,6 +1,8 @@
 import { pt, toWorld, type Frame, type Point } from './geo.ts'
 
-export type Roof = 'curvo' | 'plano'
+/** 'media bóveda': alta contra el edificio, al norte, y curva hacia abajo hasta el alero sur. */
+export type Roof = 'curvo' | 'plano' | 'media bóveda'
+const RISE: Record<Roof, number> = { curvo: 1.35, plano: 0, 'media bóveda': 2.2 }
 export type Wall = 'ladrillo' | 'bloque'
 
 /** Caja en los ejes del edificio. Un bloque real se arma con varias. */
@@ -8,12 +10,16 @@ export interface Volume {
   u: [number, number]
   v: [number, number]
   floors: number
+  /** Altura del muro cuando no es la de sus pisos. */
+  height?: number
   roof: Roof
   roofColor: number
   /** Lados cuyo último piso va pintado de mostaza. */
   accentTop?: Side[]
   /** Corredor de columnas en la planta baja del costado norte, con esta profundidad. */
   arcade?: number
+  /** Lados con una sola ventana ancha por piso, y el alto de esa ventana. */
+  slits?: Partial<Record<Side, number>>
   /** Lados sin ventanas. */
   blind?: Side[]
   /** Lados con ventanitas agrupadas en cruz sobre un paño naranja. */
@@ -46,10 +52,11 @@ export const BUILDINGS: Building[] = [
   {
     id: 'bloque-b', osmId: 1356055261, frame: { origin: pt(-7.3, -7.6), angle: 8.05 * deg }, floorHeight: 3.1, wall: 'ladrillo',
     volumes: [
-      { u: [-29.7, 0], v: [-4.8, 8.4], floors: 4, roof: 'curvo', roofColor: GREEN, accentTop: ['norte', 'sur'], arcade: 2.6, blind: ['oeste'] },
-      { u: [0, 31.4], v: [0, 14.4], floors: 4, roof: 'curvo', roofColor: GREEN, accentTop: ['norte', 'sur'], arcade: 2.6 },
-      { u: [-4.7, 0], v: [8.4, 14.4], floors: 4, roof: 'plano', roofColor: GREY },
-      { u: [6, 31.4], v: [14.4, 22.8], floors: 2, roof: 'plano', roofColor: PALE },
+      { u: [-29.7, 0], v: [-4.8, 8.4], floors: 4, roof: 'curvo', roofColor: GREEN, accentTop: ['norte', 'sur'], greySides: ['este'], arcade: 2.6, blind: ['oeste'] },
+      { u: [0, 31.4], v: [0, 14.4], floors: 4, roof: 'curvo', roofColor: GREEN, accentTop: ['norte', 'sur'], arcade: 2.6, slits: { este: 1.7 } },
+      { u: [-4.7, 0], v: [8.4, 14.4], floors: 4, roof: 'plano', roofColor: GREY, greySides: ['oeste', 'sur'], slits: { oeste: 0.54 } },
+      // Biblioteca: un solo nivel alto. Las alturas se estimaron contra la fachada en la vista aérea.
+      { u: [6, 31.4], v: [14.4, 22.8], floors: 1, height: 4, roof: 'media bóveda', roofColor: PALE, greySides: ALL },
     ],
   },
   {
@@ -92,7 +99,8 @@ export function volumeOutline(building: Building, { u, v }: Volume): Point[] {
   return [at(u[0], v[0]), at(u[1], v[0]), at(u[1], v[1]), at(u[0], v[1])]
 }
 
-export const heightOf = (building: Building, volume: Volume): number => building.floorHeight * volume.floors
+export const heightOf = (building: Building, volume: Volume): number => volume.height ?? building.floorHeight * volume.floors
+export const riseOf = ({ roof }: Volume): number => RISE[roof]
 
 /** Lo que ocupa a ras de piso: con corredor, el muro queda más adentro. */
 export const atGround = (volume: Volume): Volume => ({ ...volume, v: [volume.v[0] + (volume.arcade ?? 0), volume.v[1]] })

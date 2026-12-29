@@ -8,7 +8,6 @@ import { distance, pt, type Point } from '../campus/geo.ts'
 import { createRng } from '../campus/rng.ts'
 import { LOT, NEIGHBOURS } from '../campus/terrain.ts'
 import type { Materials } from './buildings.ts'
-import { createCafeteria } from './cafeteria.ts'
 import { createCourts } from './courts.ts'
 import { boxes, fuse } from './pieces.ts'
 import { createWorksite } from './worksite.ts'
@@ -116,7 +115,7 @@ function benches(materials: Materials): Group {
 export function createScenery(materials: Materials): Group {
   const group = new Group()
   const own = [...fence(materials), booths(materials), statue(materials), benches(materials),
-    createCourts(materials), createZigzag(materials), createCafeteria(materials), createWorksite(materials)]
+    createCourts(materials), createZigzag(materials), createWorksite(materials)]
   const drain = new Mesh(new CircleGeometry(0.7, 32).rotateX(-Math.PI / 2), materials.concrete)
   drain.position.set(47, 0.015, 2.6)
   const loose = new Group()

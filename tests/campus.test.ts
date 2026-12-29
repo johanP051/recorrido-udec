@@ -4,7 +4,7 @@ import { area, contains, distance, pt, toWorld, type Point } from '../src/campus
 import { obstacles } from '../src/campus/obstacles.ts'
 import { bearing, cardinal, describe, side } from '../src/campus/orientation.ts'
 import { nearestPoint, PLACES } from '../src/campus/places.ts'
-import { corners, COURTS, COURTS_OUTLINE, LAB, ZIGZAG } from '../src/campus/structures.ts'
+import { CAFETERIA, corners, COURTS, COURTS_OUTLINE, LAB, ZIGZAG } from '../src/campus/structures.ts'
 import { INNER, LOT, outline } from '../src/campus/terrain.ts'
 import { resolve, Walker } from '../src/campus/walker.ts'
 
@@ -22,7 +22,7 @@ group('la maqueta coincide con las fuentes', () => {
   })
   it('el área construida se acerca a la oficial (6 011 m²)', () => {
     const total = builtArea(true).reduce((a, b) => a + b)
-    expect(Math.abs(total - 6011) / 6011, `${Math.round(total)} m²`).toBeLessThan(0.05)
+    expect(Math.abs(total - 6011) / 6011, `${Math.round(total)} m²`).toBeLessThan(0.03)
   })
   it('el lote se acerca al oficial (12 577 m²) y contiene todo', () => {
     expect(Math.abs(area(LOT) - 12577) / 12577).toBeLessThan(0.05)
@@ -75,6 +75,11 @@ group('caminar', () => {
     const [from, to] = [toWorld(frame, -28, west.v[0] + 1.5), toWorld(frame, -3, west.v[0] + 1.5)]
     const w = walk(from, bearing(from, to), 4)
     expect(distance(from, w.position)).toBeGreaterThan(20)
+  })
+  it('se llega a la puerta de la cafetería por el andén bajo la rampa', () => {
+    const door = PLACES.find((p) => p.id === 'cafeteria')!
+    const w = walk(door.arrival, bearing(door.arrival, toWorld(CAFETERIA.frame, -30.7, 0.9)), 0.8)
+    expect(distance(nearestPoint(door, w.position), w.position)).toBeLessThan(1.3)
   })
   it('desde el sendero se cruza la cancha hasta las gradas', () => {
     const w = walk(toWorld(COURTS.frame, 36, 15.5), bearing(toWorld(COURTS.frame, 36, 15.5), toWorld(COURTS.frame, 0, 15.5)), 12)

@@ -40,8 +40,10 @@ export const ZIGZAG = {
   lane: 1.5, floorHeight: 3.1, floors: 3,
 }
 
-/** Terraza cubierta de la cafetería: esquina suroccidental del Bloque B, n.º 11 del plano oficial. */
-export const CAFETERIA: Box = { frame: B, u: [-29.7, -19.5], v: [8.4, 11.7] }
+/** Puerta de la cafetería: planta baja del Bloque B, bajo la rampa. La marcó el usuario sobre la maqueta. */
+export const CAFETERIA: Box = { frame: B, u: [-29.7, -28.7], v: [-0.7, 2.5] }
+/** Andén entre la rampa y la fachada: por aquí se llega a la cafetería. */
+export const PASSAGE: Box = { frame: B, u: [-31.7, -29.7], v: [-10, 11.3] }
 
 /** Laboratorio de hidráulica y suelos: 128,67 m² en un piso, a 4,75 m del Bloque A. El cerco encierra la zona intervenida. */
 export const LAB = {

@@ -1,7 +1,7 @@
 import osm from './osm.json'
 import { BUILDINGS, volumeOutline } from './buildings.ts'
 import { circle, contains, distanceToLine, fromPairs, pt, type Point } from './geo.ts'
-import { BLEACHERS, CAFETERIA, corners, COURTS_OUTLINE, LAB, SHED, ZIGZAG } from './structures.ts'
+import { BLEACHERS, corners, COURTS_OUTLINE, LAB, PASSAGE, SHED, ZIGZAG } from './structures.ts'
 
 export type Surface = 'pasto' | 'asfalto' | 'concreto' | 'ladrillo' | 'cancha'
 export type Patch = { surface: Surface } & ({ polygon: Point[] } | { line: Point[]; width: number })
@@ -39,7 +39,7 @@ export const INNER: Patch[] = [
   { surface: 'ladrillo', line: fromPairs([[-10, -26.6], [19.5, -29.2]]), width: 2.8 },
   { surface: 'ladrillo', polygon: circle(PLAZA.center, PLAZA.radius, 40) },
   { surface: 'cancha', polygon: COURTS_OUTLINE },
-  ...[BLEACHERS, CAFETERIA, SHED, LAB.building, ZIGZAG.box, ZIGZAG.bridge].map((box): Patch => ({ surface: 'concreto', polygon: corners(box) })),
+  ...[BLEACHERS, PASSAGE, SHED, LAB.building, ZIGZAG.box].map((box): Patch => ({ surface: 'concreto', polygon: corners(box) })),
 ]
 
 const ROAD_WIDTH: Record<string, number> = {

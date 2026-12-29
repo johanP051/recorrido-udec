@@ -4,7 +4,7 @@
 | --- | --- | --- |
 | Lote, plantas de edificios, calles y vecinos | [OpenStreetMap](https://www.openstreetmap.org/way/290627388), licencia ODbL | Buena; error probable de uno o dos metros |
 | Qué hay en cada bloque | [Plan de Desarrollo Físico](https://www.ucundinamarca.edu.co/documents/secretaria-general/Plan-Desarrollo-Fisico.pdf), pág. 81 | Buena; puede haber cambiado desde 2020-2023 |
-| Número de pisos | Contados en fotos propias y publicadas: A y B, cuatro niveles; Administrativo, tres | Buena, salvo el volumen bajo del costado sur del B |
+| Número de pisos | Contados en fotos propias y publicadas: A y B, cuatro niveles; Administrativo, tres | Buena; la biblioteca se toma como un solo nivel |
 | Corredor de columnas, remate mostaza del B y esquina gris del A | Fotos propias y publicadas | Buena; profundidad del corredor (2,6 m) supuesta |
 | Altura de piso (3,1 m) y de la torre | Supuesto | **Sin medir** |
 | Ventanas, puertas, cubiertas | Interpretadas de fotos | Aproximada: ni cantidad ni posición exactas |
@@ -12,7 +12,9 @@
 | Laboratorio en obra: sitio y tamaño | [Localización](https://www.ucundinamarca.edu.co/documents/contratacion/invitaciones/2025/039_ANEXO-LOCALIZACION.pdf) y [descripción](https://www.ucundinamarca.edu.co/documents/contratacion/invitaciones/2025/039_ANEXO-DESCRIPCION.pdf) de la invitación 039 de 2025: 128,67 m² en un piso, a 4,75 m del Bloque A | Buena: en las fotos el cerco aguamarina está en ese sitio. El avance dibujado es ilustrativo |
 | Rampa en zigzag del Bloque B | Planta: el mismo plano, superpuesto a la maqueta. Forma, sentido y tres tramos: fotos propias | Buena (1 a 2 m); pendiente de 9 % calculada, sin medir |
 | Canchas, gradas, reja y caseta blanca | Vista aérea rectificada y fotos propias del sitio | Media: 2 a 3 m |
-| Cafetería | N.º 11 del plano de la pág. 81: esquina suroccidental del Bloque B | Media; mostrador, cubierta y mesas supuestos |
+| Cafetería | Puerta marcada por el usuario sobre la maqueta: planta baja, extremo occidental, bajo la rampa. Coincide con el n.º 11 del plano de la pág. 81 | Buena; interior sin modelar |
+| Biblioteca | Anexo del costado sur del Bloque B, señalado también por el usuario; techo curvo visto en una foto y en la vista aérea | Buena en planta; alturas (4 a 6,2 m) y puerta sin confirmar |
+| Cuerpo de bloque gris del B | Foto propia: une las dos mitades por el sur, con ventanas alargadas al occidente | Buena por descarte; confirmarlo en la visita |
 | Torre: sentido de la rampa y ventanilla de la base | Fotos propias del sitio | Buena |
 | Cerros del fondo | Inventados | Decorado |
 
@@ -25,9 +27,7 @@
 - La flecha de norte del plano de la pág. 81 está al revés: comparado con el mapa, la portería queda al oriente.
 - OpenStreetMap trae una construcción de unos 475 m² junto a las canchas, dibujada en febrero de 2025. No es el
   laboratorio (su contratación es de septiembre de 2025) y en las fotos ese sitio es pasto: se quitó de la maqueta.
-- Hay una fachada de bloque gris con cuatro ventanas alargadas, junto a un anexo bajo de techo curvo, que no se ha podido
-  ubicar con seguridad. No está en la maqueta.
-- La base de la torre tiene una ventanilla de atención. No se sabe si es la cafetería, otra venta o algo cerrado.
+- La base de la torre tiene una ventanilla de atención. No es la cafetería; no se sabe qué funciona ahí.
 
 ## Modelo fotogramétrico previo
 Existe un [trabajo de grado de 2026](https://repositorio.ucundinamarca.edu.co/handle/20.500.12558/7220) con un modelo hecho con

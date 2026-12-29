@@ -4,7 +4,7 @@ import { PLACES } from '../campus/places.ts'
 import type { CampusView } from '../render/view.ts'
 
 /** Los espacios dentro de un bloque no llevan rótulo en la maqueta: se amontonan. */
-const HIDDEN = new Set(['biblioteca', 'auditorios', 'cafeteria', 'parqueadero'])
+const HIDDEN = new Set(['auditorios', 'cafeteria', 'parqueadero'])
 
 const STEM = 18
 
